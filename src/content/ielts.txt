@@ -1,0 +1,191 @@
+== know | Start here | Know the test | Band | Understand the four parts and how bands work
++ band = a score from 0 to 9 on this test
++ examiner = the person who gives the test and marks it
++ candidate = a person who takes an exam
++ task = a piece of work you are given to do
++ criteria = the standards used to judge something ; One is a criterion.
++ coherence = how clearly ideas connect ; say: koh-HEER-unss
++ fluency = the ability to speak smoothly without long stops
++ paraphrase = to say the same thing in different words
+> Read the question carefully [before|after|during|until] you answer = Give the first rule of any exam
+~ Before you answer read the question carefully
+> You will hear each recording only [once|one|ones|first] = Warn that the audio is not repeated
+> Try to [paraphrase|repeat|copy|memorize] the question in your own words = Advise someone not to reuse the wording of the question
+> There is no penalty [for|of|to|by] wrong answers = Explain why you should always guess
+> Your essay must be at [least|less|last|lowest] 250 words = State the lower word limit for the essay
+! The four parts
+Listening: about 30 minutes, 40 questions. Reading: 60 minutes, 40 questions.
+Writing: 60 minutes, two tasks. Write at least 150 words for Task 1 and 250 for Task 2. Task 2 counts for twice as much.
+Speaking: 11 to 14 minutes with an examiner.
+Academic and General Training share Listening and Speaking. Reading and Writing are different.
+# How marking works
+- Each of the four parts receives a band from 0 to 9, and the overall band is the average of the four.
+- In Writing and Speaking, examiners judge several things separately, such as vocabulary, grammar and how well ideas connect.
+- A candidate with perfect grammar who does not answer the question will therefore lose marks.
+? How is the overall band decided? = It is the average of four parts | The best part counts | The examiner chooses it | Writing alone decides it
+? Why might someone with perfect grammar lose marks? = They did not answer the question | They wrote too neatly | They spoke fast | Grammar is not judged
+? What do examiners judge separately in Speaking? = Vocabulary, grammar and connection of ideas | Accent, age and confidence | Handwriting and spelling | Opinions and facts
+
+== listening | Listening | Catch the detail | Listen for | Follow names, numbers and changes of mind
++ venue = the place where an event happens ; say: VEN-yoo
++ deposit = part of a price that you pay first
++ enquiry = a question to get information
++ accommodation = a place to live or stay ; Double c, double m. Often misspelled.
++ postcode = letters and numbers at the end of a UK address
++ vacancy = a room or job that is free
++ surname = your family name
++ fortnight = a period of two weeks
+> The course starts [on|in|at|by] the thirteenth of May = Give the first day as 13 May
+> Sorry, did you say fifteen [or|and|but|to] fifty? = Check a number that you did not hear well
+> The tour was at ten, but it has [been|be|being|was] moved to eleven = Correct the starting time from 10 to 11
+> Could you [spell|write|say|letter] that for me, please? = Ask for the letters of a name
+> Students get a ten [percent|percents|percentage|percentages] discount = Say the price is 10% lower for students
+! Traps in Listening
+Speakers often correct themselves: "It's on Tuesday, no, sorry, Wednesday." The last version is the answer.
+Obey the word limit. "No more than two words" means three words score nothing.
+Spelling counts, so check plurals and double letters at the end.
+@ Booking a room by phone
+- Good morning, Park Hall. How can I help?
+* I'd like to make an enquiry about hiring a room. | I'd like to do an enquiry for hire room. | I want enquire of a room hiring. = Say you want information about renting a room
+- Certainly. What date did you have in mind?
+* The thirtieth of June, for about forty people. | The thirty June, for about forty peoples. | At thirtieth June, for forty person. = Give the date 30 June and the number 40
+- That's fine. There's a deposit of fifty pounds.
+* Sorry, was that fifteen or fifty? | Sorry, it was fifteen and fifty? | Sorry, fifteen fifty was? = Check whether it is 15 or 50
+
+== reading | Reading | Read fast and find proof | Skim | Skim, scan and judge True, False or Not Given
++ skim = to read quickly for the main idea
++ scan = to look quickly for one detail
++ passage = a short piece of writing
++ statement = a sentence that says something is a fact
++ contradict = to say the opposite of something
++ heading = a title at the top of a section
++ decline = to become smaller or weaker
++ widespread = existing in many places
+> The number of bees has fallen [sharply|sharp|sharper|sharpness] = Say there are far fewer bees, very suddenly
+> The text does not [mention|mentions|mentioned|mentioning] the price = Say there is no information about cost
+> This statement contradicts [what|that|which|who] the writer says = Say the writer says the opposite
+> Only a [few|little|less|much] scientists agree with this view = Say the number of scientists who agree is small
+> The theory has been widely [accepted|accept|accepting|accepts] = Say most people believe the theory
+! True, False, Not Given
+True: the text says the same thing in other words.
+False: the text says the opposite.
+Not Given: the text does not tell you. You may know the answer from life, but that does not count.
+Look for limiting words such as all, only, most and never. They often decide the answer.
+# The return of the beaver
+- Beavers were hunted to extinction in Britain about four hundred years ago for their fur.
+- Since 2009, small groups have been released in Scotland and, later, in parts of England.
+- Their dams slow rivers down, and in one valley in Devon the risk of flooding in the village below has dropped.
+- Some farmers complain that the animals flood fields and damage trees, and a few have asked for payment.
+? Beavers disappeared from Britain because of hunting. = True | False | Not Given
+? All farmers welcome the beavers. = False | True | Not Given
+? The beavers in Scotland came from Norway. = Not Given | True | False
+? Dams have made flooding worse in the Devon village. = False | True | Not Given
+
+== charts | Writing | Task 1: describe data | Trend | Describe charts with exact language
++ trend = the general direction of a change
++ peak = the highest point
++ steady = regular, without sudden changes
++ fluctuate = to go up and down many times ; say: FLUK-choo-ate
++ slightly = by a small amount
++ dramatically = by a very large amount
++ overall = in general, looking at everything
++ proportion = a part of a whole
+> Sales rose [from|to|by|of] 20 to 45 units = Give the start and end figures of a rise
+> The figure [peaked|peaks|was peak|peaking] at 80% in 2015 = Say the highest value came in 2015 and was 80%
+> There was a [slight|slightly|slighter|slightest] fall in prices = Say prices went down a little
+> Car use remained [stable|stably|stability|stabilized to] over the period = Say car use did not change
+> Overall, more people chose trains [than|then|that|from] buses = Sum up the main comparison: trains were ahead of buses
+! A Task 1 plan
+1. Paraphrase the question in one sentence.
+2. Give an overview: the two or three biggest patterns, without numbers. Examiners look for this.
+3. Write two paragraphs of detail with figures.
+Do not give opinions or reasons. Report what the chart shows.
+Rise by means the difference. Rise to means the final figure.
+# A model Task 1 answer
+- The chart compares how people in one city travelled to work in 2000 and 2020.
+- Overall, public transport became more popular over the period, while driving declined.
+- In 2000, just over half of commuters drove, compared with 38% in 2020. By contrast, the proportion using the metro doubled, from 15% to 30%.
+- Cycling remained the least common choice in both years, although it rose slightly to 7%.
+? Which sentence is the overview? = The second | The first | The third | The fourth
+? What share of commuters used the metro in 2020? = 30% | 15% | 38% | 7%
+? What does the writer avoid giving? = Reasons for the changes | Any numbers | A comparison | The years
+
+== essay | Writing | Task 2: build an essay | Argument | Plan and write a clear argument
++ argument = a set of reasons that support an opinion ; In essays this does not mean a fight.
++ furthermore = in addition, used to add a point formally
++ whereas = but in contrast
++ outweigh = to be more important than something else
++ inevitable = certain to happen
++ beneficial = having a good effect
++ drawback = a disadvantage
++ tackle = to try to solve a problem
+> The benefits [outweigh|outweighs|are outweigh|outweighing] the drawbacks = Say the good points are stronger than the bad ones
+> This essay will discuss [both|either|each|two] views = Tell the reader you will cover the two sides
+> Governments [should|should to|ought|must to] invest in public transport = Recommend that governments spend on buses and trains
+> It is often [argued|argue|arguing|argues] that exams are unfair = Introduce a common opinion about exams, without saying who holds it
+> Some people live to work, [whereas|despite|because|unless] others work to live = Contrast two kinds of people
+! A Task 2 plan
+Introduction: paraphrase the topic and state your position.
+Body 1 and 2: one main idea each. Say it, explain it, then give an example.
+Conclusion: restate your position. Add no new ideas.
+Answer every part of the question. "Discuss both views and give your opinion" has three parts.
+# Judging an opening paragraph
+- Question: Some people think children should start school at four. Others believe seven is better. Discuss both views and give your opinion.
+- Opening: There is disagreement about the right age for children to begin formal education.
+- While an early start can support working parents, I believe that waiting until seven brings greater benefits for learning.
+? What is the writer's position? = Seven is a better age | Four is a better age | Both are equal | The writer gives no position
+? What does the first sentence do? = It paraphrases the topic | It gives an example | It concludes | It tells a story
+? What is still needed in the essay? = Both views discussed with support | A new topic | A chart | A list of schools
+
+== speaking1 | Speaking | Part 1 and 2: talk about yourself | Describe | Give full answers and speak for two minutes
++ hometown = the place where you grew up
++ leisure = free time ; British LEZH-er, American LEE-zher.
++ memorable = easy to remember because it is special
++ to be honest = a phrase to introduce your true opinion
++ keen on = very interested in, liking
++ atmosphere = the feeling of a place ; say: AT-mus-feer
++ influence = to change how someone thinks or acts
++ cue card = the card with your topic in Speaking Part 2
+> I am really [keen|like|interest|enjoy] on photography = Say photography interests you a lot
+> What I like [most|more|much|best of] is the food = Say food is your favourite part
+> It is not as busy [as|than|like|that] it used to be = Say the place was busier in the past
+> I would like to [talk|say|tell|discuss] about my grandmother = Begin a Part 2 answer about a family member
+> The reason I chose it is [that|because of|for|so] it changed my life = Explain your choice of something important
+! Making answers longer
+Part 1: answer, add a reason, add a detail. Two or three sentences are enough.
+Part 2: you have one minute to prepare and one to two minutes to talk. Note a word for each point on the card, not full sentences.
+If you need time, use a natural phrase: "That's an interesting question. I suppose..."
+@ Speaking Part 1
+- Let's talk about your hometown. Where do you come from?
+* I come from Ranchi, a green city in eastern India. | I am coming from Ranchi in this moment. | Ranchi. = Name your city and add a detail
+- What do you like about it?
+* What I like most is the weather, because it's never too hot. | I like weather it. | Weather is like by me. = Give one thing and a reason
+- Do you enjoy cooking?
+* To be honest, not really. I'd rather eat what my sister makes! | No. | To be honesty, I am not enjoying cook. = Say no in a full, natural way
+
+== speaking3 | Speaking | Part 3: discuss ideas | Society | Give, support and balance opinions
++ society = people living together with shared rules
++ generation = people born at around the same time
++ tend to = to usually do something
++ to some extent = partly, but not completely
++ gap = a difference between two groups
++ on the whole = in general
++ adapt = to change to suit a new situation
++ impact = a strong effect
+> Young people tend [to|for|on|that] spend more time online = Describe a usual habit of young people today
+> It depends [on|of|from|in] the situation = Say there is no single answer
+> I agree to some [extent|amount|size|length] = Say you partly agree
+> If schools taught cooking, people [would|will|are|had] eat better = Imagine the result of cooking lessons in schools
+~ People would eat better if schools taught cooking
+> It has had a huge impact [on|to|in|for] family life = Say family life has changed a lot because of it
+! From personal to general
+Part 3 is about society, not about you. Move from "I" to "people", "many families", "in my country".
+A good pattern: opinion, reason, example, other side.
+Correcting yourself once is fine. It shows control.
+@ Speaking Part 3
+- Do you think technology has brought families closer?
+* To some extent, yes. Video calls help relatives who live far apart. | Technology is good. | Yes, technology it brought closer. = Partly agree and give an example
+- Are there any drawbacks?
+* Certainly. People tend to look at their phones even at dinner. | Drawbacks there are. | Certainly, people are tend to phones. = Agree and describe a habit
+- How might this change in the future?
+* It's hard to predict, but I'd expect clearer rules at home. | In the future will be robots. | It hard to predict, but rules. = Be careful, then make a prediction

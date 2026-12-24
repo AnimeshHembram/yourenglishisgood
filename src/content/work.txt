@@ -1,0 +1,239 @@
+== email | Everyday work | Emails that get answers | Follow up | Write short, polite and clear emails
++ follow up = to contact someone again about the same thing
++ attached = joined to the email as a file
++ deadline = ⏰ the latest time something must be finished
++ update = the newest information about something
++ confirm = to say that something is definitely true or agreed
++ on behalf of = as a representative of
++ briefly = in a few words
++ kind regards = a polite phrase to end a work email
+> Please [find|see to|look|finding] the report attached = Point the reader to a file you are sending
+> I am writing to follow [up|on|out|after] on my last email = Politely remind someone who has not replied
+> Could you send it [by|until|till|in] Friday? = Make Friday the final day for receiving it
+> Thank you for your quick [reply|replying|replies to|answer me] = Show you are happy with a fast answer
+> Please let me know if you [have|has|are having|will having] any questions = Invite the reader to ask
+! One email, one job
+Put the request in the first two lines: what, who and by when.
+Write a subject that says what you need: "Approval needed by Thursday: March budget".
+Avoid "Do the needful", "Kindly revert" and "Please do the same". Outside South Asia they confuse people. Say exactly what you want: "Please reply by Tuesday."
+# Two versions of one email
+- Version A: Dear Sir, I hope this mail finds you in the pink of health. Kindly do the needful regarding the below matter and revert at the earliest.
+- Version B: Hi Tom, Could you approve the attached quote by Thursday? The supplier will hold the price until then. Thanks, Neha
+? Why does Version B work better? = It says what to do and by when | It is more formal | It is longer | It has no greeting
+? What does Neha need? = Approval of a quote | A new supplier | A health check | A meeting on Thursday
+? Why is Thursday important? = The price may change after it | Tom goes on leave | Neha is leaving | The email expires
+
+== meetings | Everyday work | Meetings | Agenda | Speak up, agree, disagree and close
++ agenda = 📋 the list of things to discuss
++ minutes = the written notes of a meeting
++ action item = a task someone agrees to do after a meeting
++ postpone = to move an event to a later time
++ attend = to be present at an event
++ consensus = general agreement in a group ; say: kun-SEN-sus
++ brainstorm = to think of many ideas together
++ wrap up = to finish, informally
+> Can we move [on|in|out|off] to the next point? = Ask the group to start the next topic
+> Sorry to [interrupt|interrupting|interrupted|interruption], but I have a question = Break in politely while someone is speaking
+> I suggest [meeting|to meet|met|meets] again on Tuesday = Propose another session on Tuesday
+> Who is going to take the [minutes|minute|hours|timings]? = Ask who will write the notes
+> Let's [discuss|discuss about|discussing|discuss on] the budget = Start talking about money plans
+! Disagreeing without friction
+Accept something first, then add your point: "I see why that's attractive. My concern is the cost."
+Use questions: "Have we considered what happens if it's late?"
+Discuss takes no about: discuss the plan. Talk does: talk about the plan.
+End each item by saying the task, the person and the date aloud.
+@ In a project meeting
+- So we all agree to launch in May?
+* Sorry to interrupt, but I have a concern about testing. | Stop, testing is a problem. | Sorry for interrupt, I concern testing. = Break in politely and raise testing
+- Go ahead. What is it?
+* We'd only have a week. Could we push the launch to June? | We only week have. June launch we push. | One week only, so June do. = Explain the time problem and propose June
+- That's fair. Can you send us a revised plan?
+* Sure, I'll share it by Wednesday. | Sure, I share it until Wednesday. | Sure, I'm sharing it since Wednesday. = Promise it for Wednesday at the latest
+
+== calls | Everyday work | Calls and video meetings | You're on mute | Handle sound problems and difficult callers
++ mute = 🔇 to turn off the sound
++ connection = the link that lets a call work
++ available = free to talk or meet
++ extension = a short number for one phone in an office
++ message = information you leave for someone who is not there
++ hold = to wait on the phone
++ background noise = sounds around you that make a call hard to hear
++ call back = to phone someone who called you before
+> I think you are [on|in|at|by] mute = Tell a speaker that nobody can hear them
+> Could you please speak [up|on|out of|high]? = Ask someone to talk louder
+> May I ask who is [calling|call|called|calls]? = Find out politely who is on the phone
+> I will [put|take|get|do] you through to the sales team = Say you are connecting the caller to sales
+> She is in a meeting. Can I [take|make|do|get] a message? = Offer to write down information for a colleague
+! When you did not catch it
+Do not pretend. Say "Sorry, the line dropped for a second. Could you repeat the last part?"
+Check numbers by repeating them: "So that's fifteen, one five?"
+On video, say names before questions: "Ravi, what do you think?" Otherwise two people answer at once.
+@ A customer on the phone
+- Hello, I ordered a printer two weeks ago and it still isn't here!
+* I'm sorry to hear that. May I have your order number? | It's not my fault. Number? | I sorry you. Say order. = Apologize and ask for the order number
+- It's 4 0 7 double 2.
+* Let me check that: four, zero, seven, two, two? | Four hundred and something? | Checking me the number. = Repeat the number to be sure
+- That's right.
+* Thank you. It left today and should arrive tomorrow. | Thank you. It left today and arrived tomorrow. | Thank you. It will left tomorrow. = Say it is on the way and give the expected day
+
+== interview | Your career | Job interviews | Strengths | Talk about your experience with proof
++ strength = something you are good at
++ weakness = something you are not good at
++ background = your past education and work
++ responsible for = having the duty to look after something
++ accomplishment = something good you achieved with effort
++ notice period = the time you must keep working after you resign
++ teamwork = 🤝 working well together as a group
++ salary = 💰 fixed pay for a job, usually given monthly
+> I have [been|be|being|was] working in design for two years = Say you started in design two years ago and still do it
+> I was responsible [for|of|to|about] a team of five = Say you led five people
+> I am good [at|in|on|with doing] solving problems = Name problem solving as your strength
+> I [led|lead|leaded|have lead] a project that doubled our sales = Describe a past success with a result
+> What would success look [like|as|how|alike] in this role? = Ask the interviewer what a good result is
+! Tell it as a STAR
+Situation: where and when. Task: what was needed. Action: what you did. Result: what changed, with a number if you have one.
+Spend most of your time on the action, and say I, not only we.
+For a weakness, choose a real one that is not central to the job and say what you do about it.
+Never invent a result. A small true number beats a large false one.
+@ A first interview
+- Tell me a little about yourself.
+* I'm a computer science graduate who loves building simple tools. | Myself Arjun and I am passed out computers. | I was born in a small town and then I went to school. = Give your degree and interest in one line
+- Can you give an example of solving a problem?
+* Sure. Our app was slow, so I found the cause and cut loading time by half. | Sure. Problems I solve always. | Sure. We was slow and then fast. = Tell a short story with a result
+- Do you have any questions for us?
+* Yes. What would you want me to achieve in the first three months? | No, nothing. | Yes. How many holidays I get? = Ask about early goals
+
+== cv | Your career | Resumes and networking | Profile | Present yourself in writing and in person
++ skill = an ability you learned by practice
++ hire = to give someone a job
++ apply = to ask formally for a job
++ reference = a person who can say that you are a good worker
++ network = the group of people you know through work
++ entrepreneur = a person who starts a business ; say: on-truh-pruh-NUR
++ freelance = working for different companies, not as an employee
++ portfolio = 📁 a collection of your best work
+> I would like to apply [for|to|at|on] the analyst position = Say which job you want
+> I [managed|manage|managing|am manage] social media accounts for three clients last year = Write a line about a job in the past
+> I came [across|over to|along|through at] your profile on LinkedIn = Explain how you found someone online
+> I would love to hear more [about|on to|of|for] your work = Show interest in someone's job
+> She is looking for a job [in|on|at to|by] marketing = Say which field she wants to work in
+! Strong resume lines
+Start with a verb: built, led, reduced, designed, taught.
+Add what and how much: "Reduced reply time from two days to four hours."
+Leave out I and my. Use the past form for old jobs and the present form for your current one.
+A message to a stranger should be short: who you are, why them, one small question.
+# A message that worked
+- Hi Farah, I'm a final-year student in Pune, and I came across your talk on pricing for small shops.
+- I tried your three-price idea at my uncle's bakery, and cake sales went up by a fifth in a month.
+- If you have ten minutes this month, I'd love to ask how you moved from engineering into pricing. No problem if you're busy. Dev
+? Why did Dev write to Farah? = To ask about her career move | To sell cakes | To ask for a job | To invite her to a talk
+? What makes the message strong? = He used her idea and shows a result | It is very long | It praises her looks | He asks for an hour
+? How much time does he ask for? = Ten minutes | A month | One fifth of an hour | A day
+
+== present | Your career | Presentations | Walk you through | Open, guide and close a talk
++ audience = 👥 the people who watch or listen to a talk
++ slide = one page of a presentation
++ overview = a short description of the whole thing
++ highlight = to draw attention to something important
++ figure = a number in a report
++ key takeaway = the main thing to remember from a talk
++ handout = a paper you give to people at a talk
++ walk through = to explain something step by step
+> Let me walk you [through|over|by|along] the numbers = Offer to explain the figures one by one
+> As you can [see|look|watch|seeing] from this chart, costs fell = Point to a chart that shows lower costs
+> I will be happy to [take|make|do|answer to] questions at the end = Tell people when to ask
+~ At the end I will be happy to take questions
+> To sum [up|in|on|out], we need a new supplier = Give your final conclusion about suppliers
+> That is [a|the|an|one] great question, and I will find out = Respond well when you do not know the answer
+! Guide your listeners
+Open with why it matters to them, not with your life story: "This change saves each of you two hours a week."
+Tell them the shape: "I'll cover three things."
+Signal each move: "That's the problem. Now, the options."
+If you do not know an answer, say so, and say when you will send it.
+@ Question time
+- Your chart shows costs falling, but didn't you also hire less?
+* That's a fair point. About a third of the fall comes from hiring. | No, you are wrong. | That's a fair. Hiring is point. = Accept the point and give an honest share
+- And the rest?
+* The rest comes from a cheaper supplier, as you can see here. | The rest is resting. | Rest from supplier cheap you can see. = Explain the other cause and point to the chart
+- What about next year?
+* I don't have that figure with me. I'll email it to you today. | I don't know. Next question. | I will figure you today. = Admit you lack the number and promise it
+
+== negotiate | Business | Negotiating and selling | Deal | Discuss price and terms with confidence
++ negotiate = to discuss in order to reach an agreement ; say: ni-GOH-shee-ate
++ offer = a price or thing you propose
++ quote = a statement of what a job will cost
++ discount = a reduction in price
++ contract = 📝 a legal written agreement
++ terms = the conditions of an agreement
++ compromise = an agreement where each side gives up something ; say: KOM-pruh-mize
++ invoice = 🧾 a bill for goods or services
+> We [could|can to|could to|are] offer five percent if you order today = Give a small price cut with a condition
+> That is more [than|then|that|as] we planned to spend = Say the price is above your budget
+> Would you be willing [to|for|in|that] sign for two years? = Ask if they accept a longer contract
+> Let's meet [halfway|half|in half|the half] = Suggest a compromise between two prices
+> The invoice is payable [within|until|since|during to] thirty days = Say the customer has 30 days to pay
+! Give, but get
+Never drop your price for nothing. Link it: "If you can pay in advance, we can take off 5%."
+Would and could make a firm position sound polite: "That would be difficult for us."
+Silence is fine. After you name a price, stop talking.
+Before you close, repeat the terms: price, scope, dates and payment.
+@ Agreeing a price
+- Your quote is higher than we expected. Can you do 40,000?
+* That would be difficult. What part matters most to you? | No. Impossible. | It would difficult. Which matters part? = Resist politely and ask about their priority
+- Speed, really. We need it by March.
+* If we drop the second video, we could do 45,000 by March. | If we would drop video, 45,000 we did. | We drop, you pay, March. = Offer less work for 45,000 by March
+- That could work. What about payment?
+* Half in advance and half on delivery. | Half before advanced and half at delivered. | A half and half when. = Ask for 50% at the start and 50% at the end
+
+== finance | Business | Money, reports and strategy | Revenue | Read and discuss how a business is doing
++ revenue = all the money a business receives
++ profit = money left after all costs are paid
++ loss = when a business spends more than it earns
++ budget = a plan for how to spend money
++ forecast = a statement of what will probably happen
++ stakeholder = anyone affected by a business or project
++ quarter = three months of a business year
++ competitor = a company that sells similar things to yours
+> Revenue grew [by|to by|with|at] 12% last year = Give the size of last year's growth
+> We are [on|in|at|by] track to meet our target = Say progress is as planned
+> The project went [over|above of|out|up] budget = Say the project cost too much
+> Profits are expected to [rise|raise|rising|be rise] next quarter = Predict better profits
+> Costs fell, [so|because|although|but] our margin improved = Explain a better margin through lower costs
+! Words that are often mixed up
+Revenue is all the money coming in. Profit is what remains after costs. A company can have high revenue and no profit.
+Rise needs no object: prices rose. Raise needs one: we raised prices.
+Say "up by 12%" for the change and "up to 12%" for the new level.
+# Quarterly note to staff
+- Revenue for the third quarter was 8.2 million, up 6% on last year, thanks mainly to repeat customers.
+- Profit, however, fell slightly, because we opened two stores and hired forty people.
+- We expect both stores to cover their own costs by spring.
+- No changes to pay or jobs are planned. Your manager will share your team's budget next week.
+? What happened to profit? = It fell a little | It rose 6% | It doubled | It was not mentioned
+? Why did it change? = New stores and staff cost money | Customers left | Prices fell | Pay was cut
+? What will managers share? = Team budgets | Job cuts | New prices | Store keys
+
+== culture | Business | Working across cultures | Diplomatic | Be clear and kind with colleagues everywhere
++ diplomatic = careful not to upset people
++ colleague = a person you work with ; say: KOL-eeg
++ feedback = opinions about how well something was done
++ assumption = something you believe without checking
++ misunderstanding = when people take a meaning wrongly
++ deadline extension = extra time to finish work
++ remote = working away from the office
++ time zone = 🌍 an area of the world that shares the same clock
+> I am afraid we [won't|don't will|willn't|not] be able to finish on time = Give bad news about timing politely
+> Would you [mind|like|want|care] checking this again? = Ask a colleague gently to look a second time
+> There seems to [be|is|being|have] a small mistake here = Point out an error in a soft way
+> I would really appreciate [your|you|yours|you're] feedback = Ask for opinions on your work
+> Let's agree on a time that [suits|suit|suiting|is suit] everyone = Look for an hour that works for the whole team
+! Softening and saying no
+Small phrases make hard news easier: I'm afraid, it seems, a little, perhaps we could.
+Be soft in tone but clear in content. "It might be a bit late" can hide "It will be two weeks late". Say the date.
+"Yes" can mean "I heard you" in some places and "I agree" in others. Check: "So you'll send it on Monday?"
+@ Giving feedback
+- So, what did you think of my draft?
+* The research is strong. The opening could be a little shorter. | It's bad at start. | The draft is good but no. = Praise one thing and suggest a change
+- Oh. Is it really too long?
+* It takes two pages to reach the main point. Would you mind cutting it? | Yes. | Two pages long, cut you must. = Give a specific reason and a gentle request
+- Sure. When do you need it?
+* Would Thursday suit you? That's when the client call is. | You need Thursday. | Thursday you suit? = Suggest Thursday politely, with the reason

@@ -1,0 +1,193 @@
+== know | Start here | Know the test | Adaptive | Learn the format used since January 2026
++ adaptive = changing in difficulty depending on your answers
++ section = one of the main parts of a test
++ module = a separate part of a course or test
++ item = one question or task in a test
++ response = an answer or reaction
++ score report = the document that shows your results
++ time limit = the longest time you are allowed
++ microphone = 🎤 a device that you speak into
+> The test [takes|take|taking|is take] about ninety minutes = Give the approximate length of the test
+> You [cannot|don't can|not can|cannot to] replay the audio = Say the sound plays a single time
+> Answer every item, even if you [are|will be|be|were] not sure = Tell someone to guess rather than leave a gap
+> Speak clearly [into|onto|through to|at to] the microphone = Tell someone how to record their voice
+> Scores now run [from|between|since|of] one to six = Describe the new scale
+! The four sections
+Reading, about 30 minutes: Complete the Words, Read in Daily Life, Read an Academic Passage.
+Listening, about 29 minutes: Choose a Response, Conversation, Announcement, Academic Talk.
+Writing, about 23 minutes: Build a Sentence, Write an Email, Write for an Academic Discussion.
+Speaking, about 8 minutes: Listen and Repeat, Take an Interview.
+Scores use a 1 to 6 scale. Reports also show the old 0 to 120 scale for the first two years.
+Older books and videos may describe the previous test.
+# A notice for test takers
+- Please arrive thirty minutes before your appointment with the same ID you used to register.
+- Phones and watches must be left in a locker. Water is allowed outside the testing room only.
+- If you arrive late, you may not be admitted and your fee may not be refunded.
+? What should test takers bring? = The ID used to register | A phone | A watch | A bottle of water for the room
+? What might happen to someone who is late? = They could lose their fee | They get extra time | They take a shorter test | They can wait in the locker room
+? Where can test takers drink water? = Outside the testing room | At their desk | Nowhere in the building | In the locker
+
+== words | Reading | Academic word power | Significant | Learn words you must recognize and complete
++ significant = large or important enough to matter
++ analyze = to study something in detail ; British spelling: analyse.
+~ analyse
++ process = a series of steps that leads to a result
++ factor = one of the things that causes a result
++ derive = to get something from a source
++ sufficient = enough for a purpose ; say: suh-FISH-unt
++ establish = to start something that will last
++ phenomenon = something that happens and can be observed ; The plural is phenomena.
+> Several factors [contribute|contributes|contributing|is contribute] to climate change = Say climate change has more than one cause
+> The results were [consistent|consist|consistence|consistently] with the theory = Say the results matched the theory
+> The word is [derived|deriving|derive|derives] from Latin = Give the origin of a word
+> Plants need sufficient [light|lights|lighting up|lighted] to grow = Say what plants must have enough of
+> The city was [established|establish|establishing|establishes] in 1820 = Say when the city began
+! Complete the Words
+You see a short paragraph in which some words are missing their last letters: The res___ was sur______.
+First decide the part of speech. After the, expect a noun. After was, expect an adjective or participle.
+Then check the ending: plural -s, past -ed, adverb -ly.
+Word scramble and Spelling in Games train the same skill.
+# Why leaves change color
+- In summer, leaves look green because they contain a large amount of chlorophyll, which plants use to turn sunlight into food.
+- As days grow shorter, trees stop producing it, and the green fades.
+- Yellow and orange pigments, which were present all along, then become visible.
+- Red is different: many trees produce it only in autumn, and scientists still debate why.
+? Why do yellow colors appear in autumn? = The green that hid them fades | Trees make new yellow pigment | The sun is stronger | The soil changes
+? How is red different? = It is often produced only in autumn | It is always present | It comes from chlorophyll | It is never seen
+? The word "fades" is closest in meaning to = gradually disappears | grows stronger | turns wet | falls down
+
+== daily | Reading | Read in daily life | Notice | Understand emails, notices and schedules on campus
++ campus = the land and buildings of a college
++ semester = half of a school year
++ enroll = to officially join a course ; British spelling: enrol.
+~ enrol
++ syllabus = the plan of topics for a course
++ due = expected or required by a certain time
++ tuition = money paid for teaching
++ dormitory = 🛏️ a building where students live ; Usually shortened to dorm.
++ waive = to officially not require something, such as a fee
+> The assignment is [due|owe|until|late] on Monday = Say Monday is the last day to hand it in
+> The library will be closed [until|by|since|from] further notice = Say nobody knows when the library will reopen
+> Students must register [by|until|since|at] Friday = Give Friday as the last day to sign up
+> The fee will be [waived|waive|waiving|waves] for new members = Say new members do not pay
+> Please [bring|bringing|to bring|brought] your ID card with you = Ask people to carry their identification
+! By and until
+By Friday means at any time up to Friday, once: Submit it by Friday.
+Until Friday means continuing up to Friday: The office is open until Friday.
+In short texts, look first for who wrote it, who it is for and what they must do.
+# An email from housing
+- Subject: Heating repairs in Lincoln Hall
+- Heating will be shut off on Thursday from 9 a.m. to 4 p.m. while workers replace two pipes.
+- Portable heaters may be borrowed from the front desk with a student ID. Please return them by Friday noon.
+- Residents of the third floor should also move furniture away from the windows before Thursday.
+? Why was this email sent? = To warn residents about repairs | To sell heaters | To close the hall for good | To collect fees
+? What do third-floor residents have to do? = Move their furniture | Leave the building | Pay for the pipes | Return their ID
+? When must heaters be returned? = By noon on Friday | On Thursday at 9 | By 4 p.m. on Thursday | Next semester
+
+== listen | Listening | Conversations and talks | Main idea | Choose good replies and follow a short talk
++ lecture = a talk to teach a group of students
++ professor = a teacher of high rank at a university
++ announcement = public information given to many people
++ assume = to think something is true without proof
++ clarify = to make something easier to understand
++ in other words = a phrase used before saying it again differently
++ on the other hand = a phrase used to introduce the opposite view
++ make up = to do something later that you missed, such as a test
+> [Would|Will|Are|Did] you mind if I sat here? = Ask politely for the seat
+> What the professor means [is|are|be|it is] that data can mislead = Explain the professor's point about data
+> I was wondering [if|that|what|so] you could help me = Ask very politely for help
+> Let me give you [an|a|some|one of] example = Prepare listeners for a case that shows your point
+> That brings us [to|at|on|for] our next topic = Move from one subject to another in a talk
+! Listen for signposts
+Speakers tell you where they are going: "The key point is", "By contrast", "So, to sum up".
+In Choose a Response, the best reply is often indirect. "Is the lab open?" "I just saw the lights go off." means probably not.
+"Would you mind...?" is a yes or no trap. "Not at all" means yes, go ahead.
+@ At office hours
+- Come in. What can I do for you?
+* Hi, Professor. I was wondering if I could make up the quiz I missed. | Hi, Professor. Give me the quiz I missed. | Hi, Professor. I wonder I miss the quiz. = Ask politely to take a missed quiz later
+- That depends. Why were you absent?
+* I had a doctor's appointment. I can bring a note. | I was have a doctor. I can note. | Because of I had doctor. = Give the reason and offer proof
+- All right. Would Thursday at two work?
+* Thursday works perfectly. Thank you. | Thursday is working me. | I would Thursday. = Accept the time
+
+== email | Writing | Build sentences and write emails | Regarding | Arrange sentences and send a clear request
++ regarding = about, used in formal messages
++ request = to ask for something politely or formally
++ attach = 📎 to add a file to an email
++ inform = to tell someone, in a formal way
++ appreciate = to be grateful for something
++ inconvenience = trouble or difficulty caused to someone
++ sincerely = a formal word to end a letter, before your name
++ at your earliest convenience = a formal phrase meaning as soon as you can
+> Do you know what time the seminar [starts|start|does start|is start]? = Ask politely for the beginning of the seminar
+> I am writing [to|for|because of|about to] request an extension = Give the purpose of an email: you need more time
+> I would appreciate it if you [could|can to|are|did can] reply soon = Ask formally for a quick answer
+> The book I [ordered|order it|ordered it|was ordered] has not arrived = Report a missing book that you paid for
+> Please let me know if you [need|needs|will needing|needed to] more information = Offer to send further details
+! A good test email
+You are given a situation and points to cover. Cover all of them.
+Greeting, reason for writing, details, request, closing. Leave a minute to check.
+Match the tone to the reader: "Dear Professor Lee" and "Sincerely", but "Hi Sam" and "Best" for a classmate.
+In Build a Sentence, find the main verb first, then its subject. After "do you know", use normal word order.
+# A model email
+- Dear Ms. Alvarez, I am writing regarding the photography workshop on May 3.
+- I registered last week, but I have since learned that I have an exam at the same time.
+- Would it be possible to move to the May 10 session instead? If it is full, I would appreciate a refund.
+- Thank you for your help. Sincerely, Dana Cho
+? What is Dana's first request? = To change to another date | To get a refund | To cancel the exam | To teach the workshop
+? When does Dana want a refund? = If the other session is full | In every case | Before May 3 | After the exam
+? Which part gives the reason? = The second line | The first line | The third line | The last line
+
+== discuss | Writing | Join an academic discussion | Perspective | Write a post that adds something new
++ perspective = a particular way of seeing something
++ valid = based on good reasons
++ overlook = to fail to notice or consider
++ emphasize = to give special importance to ; British spelling: emphasise.
+~ emphasise
++ consequently = as a result
++ investment = money or effort put in to get a benefit later
++ policy = an official plan or set of rules
++ burden = something heavy or difficult that you must carry
+> While I see Paul's point, I [believe|am believe|believing|believes] cost matters more = Accept a classmate's idea, then give your own
+> This would [allow|allow to|let to|allowing] students to work part time = Give a benefit: students could have small jobs
+> One thing Claire overlooks [is|are|be|has] the effect on families = Point to something missing in Claire's post
+> [Consequently|Although|Whereas|Unless], fewer people would drive = State a result: less driving
+> I would add [that|what|which|it] small towns are different = Add your own point about small towns
+! What a strong post does
+Aim for at least 100 words in your own voice.
+State your opinion, mention a classmate briefly, then add a new reason with a real example.
+Do not just repeat what others said. New content scores better than agreement.
+@ Class discussion
+- Should colleges make attendance optional? I think adults should decide for themselves.
+* I see your point, but structure helps many first-year students. | You are wrong because wrong. | I see your point is no good. = Disagree politely with a reason
+- Couldn't they learn from recordings?
+* They could, but they would lose the chance to ask questions. | They can lose recordings questions. | They could lost the chance ask. = Accept partly and give a drawback
+- So what would you suggest?
+* I'd make attendance count for a small part of the grade. | I suggest to attendance the grade. | I'd making attendance count. = Offer a compromise about grades
+
+== speak | Speaking | Repeat and be interviewed | Interview | Repeat exactly and answer without preparation
++ interview = a meeting in which someone asks you questions
++ pronounce = to make the sound of a word
++ stress = extra force on one part of a word
++ intonation = the rise and fall of your voice
++ pause = to stop for a moment
++ spontaneous = done without planning ; say: spon-TAY-nee-us
++ specific = exact and clear, not general
++ elaborate = to add more detail ; As a verb, say: i-LAB-uh-rate
+> The student center is [open|opened up|opening|opens] every day until nine = Give the daily closing time of the student center
+> Please return the books to the desk [near|nearly|next|close] the entrance = Say where returned books go
+> I usually study in the library because [it's|is|its|it] quiet = Explain your favorite place to work
+> For [example|instant|sample|case], last week I cooked for ten people = Support a point with something that happened
+> If I [could|can|will|am] change one thing, I would start classes later = Imagine improving your school timetable
+! Speaking without preparation
+Listen and Repeat: hold the sentence in chunks, such as "Please return the books / to the desk / near the entrance". Copy the rhythm as well as the words.
+Take an Interview: there is no preparation time. Answer in the first sentence, then give one reason and one specific example.
+Do not learn full answers by heart. They sound flat and may not fit the question.
+Say it aloud in Games is the best training here.
+@ Take an interview
+- Thanks for joining our study on city life. Do you live in a city now?
+* Yes, I live in Bengaluru, and I've been here for about a year. | Yes, I live Bengaluru since a year. | Yes. = Name your city and say how long
+- What do you find most stressful about it?
+* Definitely the traffic. It takes me an hour to go eight kilometers. | Traffic is stress me. | The stressful is traffic hour. = Name one thing and give a specific detail
+- Should cities ban private cars in the center?
+* I think so, as long as there are enough buses. | I think ban yes bus. | It is should ban. = Agree, with one condition

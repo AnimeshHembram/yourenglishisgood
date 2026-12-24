@@ -1,0 +1,167 @@
+import { useSyncExternalStore } from 'react'
+import { CODES } from '../content'
+import { review, type Card } from './srs'
+import type { Course, CourseCode, Item, Lesson, Skill, Unit } from './types'
+
+export const PASS = 0.8
+export const LESSON_PASS = 0.7
+
+export interface CourseState {
+  /** Best first-try score per lesson, 0 to 1. */
+  best: Record<string, number>
+  /** Units the placement test showed the learner already knows. */
+  placed: string[]
+  cards: Record<string, Card>
+  skills: Partial<Record<Skill, { recent: number[] }>>
+  mistakes: { id: string; at: number }[]
+}
+/** One lesson or one round of a game. Everything the dashboard says about time and games comes from these. */
+export interface Entry {
+  id: number
+  day: string
+  course: CourseCode
+  kind: 'game' | 'lesson'
+  /** The game id, or the lesson id. */
+  key: string
+  title: string
+  right: number
+  total: number
+  seconds: number
+  done: boolean
+}
+export type Accent = 'auto' | 'en-US' | 'en-GB' | 'en-IN' | 'en-AU'
+export interface State {
+  v: 1
+  course?: CourseCode
+  courses: Partial<Record<CourseCode, CourseState>>
+  /** Questions answered per local day. */
+  days: Record<string, number>
+  points: number
+  log: Entry[]
+  settings: { accent: Accent; rate: number; textSize: number; goal: number; theme: 'system' | 'light' | 'dark' }
+}
+const KEY = 'your-english-is-good'
+export const blank = (): State => ({ v: 1, courses: {}, days: {}, points: 0, log: [], settings: { accent: 'auto', rate: 0.9, textSize: 1, goal: 20, theme: 'system' } })
+export const blankCourse = (): CourseState => ({ best: {}, placed: [], cards: {}, skills: {}, mistakes: [] })
+
+export function isState(x: unknown): x is State {
+  const s = x as State
+  return !!s && s.v === 1 && !!s.courses && typeof s.courses === 'object' && !!s.days && typeof s.days === 'object' && !!s.settings && typeof s.settings === 'object' && Array.isArray(s.log)
+}
+function merge(s: State): State {
+  const b = blank()
+  const courses: State['courses'] = {}
+  for (const k of CODES) if (s.courses[k]) courses[k] = { ...blankCourse(), ...s.courses[k] }
+  return {
+    ...b, ...s, courses, course: s.course && CODES.includes(s.course) ? s.course : undefined, points: Number(s.points) || 0,
+    log: s.log.filter((e) => e && CODES.includes(e.course) && typeof e.title === 'string'), settings: { ...b.settings, ...s.settings },
+  }
+}
+function load(): State {
+  try { const s = JSON.parse(localStorage.getItem(KEY) ?? 'null'); return isState(s) ? merge(s) : blank() } catch { return blank() }
+}
+let state = load()
+let saveFailed = false
+const subs = new Set<() => void>()
+export function set(fn: (s: State) => State) {
+  state = fn(state)
+  try { localStorage.setItem(KEY, JSON.stringify(state)); saveFailed = false } catch { saveFailed = true }
+  subs.forEach((f) => f())
+}
+// A second open tab must not overwrite this one's progress with stale data.
+if (typeof window !== 'undefined') window.addEventListener('storage', (e) => { if (e.key === KEY || e.key === null) { state = load(); subs.forEach((f) => f()) } })
+export const get = () => state
+export const didSaveFail = () => saveFailed
+export function useStore(): State { return useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f) }, () => state) }
+
+export const courseState = (s: State): CourseState => (s.course && s.courses[s.course]) || blankCourse()
+function patch(fn: (l: CourseState) => CourseState) {
+  set((s) => (s.course ? { ...s, courses: { ...s.courses, [s.course]: fn(courseState(s)) } } : s))
+}
+export const setCourse = (course: CourseCode) => set((s) => ({ ...s, course, courses: { ...s.courses, [course]: s.courses[course] ?? blankCourse() } }))
+export const setSettings = (p: Partial<State['settings']>) => set((s) => ({ ...s, settings: { ...s.settings, ...p } }))
+export const setPlaced = (ids: string[]) => patch((l) => ({ ...l, placed: ids }))
+export const replaceState = (next: State) => set(() => merge(next))
+
+export const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+export const dayBefore = (d = new Date(), n = 1) => new Date(d.getFullYear(), d.getMonth(), d.getDate() - n)
+
+/** Record one graded answer: points, skill accuracy, revision schedule, mistakes and today's count. */
+export function record(skill: Skill, items: Item[], correct: boolean, now = Date.now()) {
+  patch((l) => {
+    const cards = { ...l.cards }
+    for (const i of items) cards[i.id] = review(cards[i.id], correct, now)
+    const ids = new Set(items.map((i) => i.id))
+    // A right answer clears a mistake; a wrong one puts it at the end of the list.
+    const mistakes = l.mistakes.filter((m) => !ids.has(m.id))
+    if (!correct) mistakes.push(...items.map((i) => ({ id: i.id, at: now })))
+    return { ...l, cards, mistakes: mistakes.slice(-60), skills: { ...l.skills, [skill]: { recent: [...(l.skills[skill]?.recent ?? []), Number(correct)].slice(-30) } } }
+  })
+  const day = dayKey(new Date(now))
+  set((s) => ({ ...s, points: s.points + (correct ? 10 : 2), days: { ...s.days, [day]: (s.days[day] ?? 0) + 1 } }))
+}
+/** Add or update one session in the log. */
+export function logSession(e: Entry) {
+  set((s) => {
+    const at = s.log.findIndex((x) => x.id === e.id)
+    return { ...s, log: at < 0 ? [...s.log, e].slice(-4000) : s.log.map((x, i) => (i === at ? e : x)) }
+  })
+}
+export function finishLesson(lesson: Lesson, score: number) {
+  patch((l) => ({ ...l, best: { ...l.best, [lesson.id]: Math.max(l.best[lesson.id] ?? 0, score) } }))
+}
+
+// What the dashboard shows.
+/** Level 2 needs 100 points, level 3 needs 300, level 4 needs 600: each level is 100 longer than the last. */
+export function levelOf(points: number): { level: number; into: number; need: number } {
+  let level = 1, from = 0
+  while (points >= from + level * 100) { from += level * 100; level++ }
+  return { level, into: points - from, need: level * 100 }
+}
+export function streak(days: Record<string, number>, today = new Date()): number {
+  // Today still counts as open, so an unfinished day does not break the run.
+  let back = days[dayKey(today)] ? 0 : 1
+  let n = 0
+  while (days[dayKey(dayBefore(today, back))]) { n++; back++ }
+  return n
+}
+export interface GameTotal { key: string; title: string; rounds: number; seconds: number; right: number; total: number }
+export function gameTotals(log: Entry[]): GameTotal[] {
+  const m = new Map<string, GameTotal>()
+  for (const e of log) {
+    if (e.kind !== 'game') continue
+    const g = m.get(e.key) ?? { key: e.key, title: e.title, rounds: 0, seconds: 0, right: 0, total: 0 }
+    g.rounds++; g.seconds += e.seconds; g.right += e.right; g.total += e.total; g.title = e.title
+    m.set(e.key, g)
+  }
+  return [...m.values()].sort((a, b) => b.rounds - a.rounds || b.seconds - a.seconds)
+}
+/** A day's work, with repeated rounds of the same thing joined. */
+export function dayTotals(log: Entry[], day: string): (GameTotal & { kind: Entry['kind']; course: CourseCode })[] {
+  const m = new Map<string, GameTotal & { kind: Entry['kind']; course: CourseCode }>()
+  for (const e of log) {
+    if (e.day !== day) continue
+    const k = `${e.course}/${e.kind}/${e.key}`
+    const g = m.get(k) ?? { key: k, title: e.title, kind: e.kind, course: e.course, rounds: 0, seconds: 0, right: 0, total: 0 }
+    g.rounds++; g.seconds += e.seconds; g.right += e.right; g.total += e.total
+    m.set(k, g)
+  }
+  return [...m.values()].sort((a, b) => b.seconds - a.seconds)
+}
+export const minutes = (sec: number) => (sec < 60 ? 'under a minute' : sec < 5400 ? `${Math.round(sec / 60)} min` : `${(sec / 3600).toFixed(1)} hours`)
+
+// What is open and what comes next.
+export const lessonDone = (l: CourseState, x: Lesson) => (l.best[x.id] ?? 0) >= (x.kind === 'check' || x.kind === 'exam' ? PASS : LESSON_PASS)
+export const unitDone = (l: CourseState, u: Unit) => l.placed.includes(u.id) || lessonDone(l, u.lessons[u.lessons.length - 1])
+export const unitOpen = (l: CourseState, c: Course, i: number) => !c.inOrder || i === 0 || unitDone(l, c.units[i - 1]) || unitDone(l, c.units[i])
+export function nextLesson(l: CourseState, units: Unit[]): { unit: Unit; lesson: Lesson } | undefined {
+  const unit = units.find((u) => !unitDone(l, u))
+  return unit && { unit, lesson: unit.lessons.find((x) => !lessonDone(l, x)) ?? unit.lessons[unit.lessons.length - 1] }
+}
+export const dueIds = (l: CourseState, now = Date.now()) =>
+  Object.entries(l.cards).filter(([, c]) => c.due <= now).sort((a, b) => a[1].due - b[1].due).map(([id]) => id)
+/** Where the learner stands in a course: a level such as A2, or units finished. */
+export const courseStage = (l: CourseState, c: Course) => {
+  const next = nextLesson(l, c.units)?.unit
+  return !next ? 'Finished' : c.inOrder ? next.section : `${c.units.filter((u) => unitDone(l, u)).length} of ${c.units.length} units`
+}

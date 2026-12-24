@@ -1,0 +1,4 @@
+/* Andika by SIL, made for people learning to read. Atkinson Hyperlegible Next by the Braille Institute. Both SIL Open Font License 1.1. */
+@font-face { font-family: 'Andika'; font-weight: 400; font-display: swap; src: url('@fontsource/andika/files/andika-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Andika'; font-weight: 700; font-display: swap; src: url('@fontsource/andika/files/andika-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Atkinson'; font-weight: 200 800; font-display: swap; src: url('@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2') format('woff2-variations'); }
