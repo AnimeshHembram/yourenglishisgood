@@ -38,10 +38,12 @@ export interface State {
   days: Record<string, number>
   points: number
   log: Entry[]
-  settings: { accent: Accent; rate: number; textSize: number; goal: number; theme: 'system' | 'light' | 'dark' }
+  /** Quests whose reward was collected, per day. */
+  claimed: Record<string, string[]>
+  settings: { accent: Accent; rate: number; textSize: number; goal: number; theme: 'system' | 'light' | 'dark'; effects: boolean }
 }
 const KEY = 'your-english-is-good'
-export const blank = (): State => ({ v: 1, courses: {}, days: {}, points: 0, log: [], settings: { accent: 'auto', rate: 0.9, textSize: 1, goal: 20, theme: 'system' } })
+export const blank = (): State => ({ v: 1, courses: {}, days: {}, points: 0, log: [], claimed: {}, settings: { accent: 'auto', rate: 0.9, textSize: 1, goal: 20, theme: 'system', effects: true } })
 export const blankCourse = (): CourseState => ({ best: {}, placed: [], cards: {}, skills: {}, mistakes: [] })
 
 export function isState(x: unknown): x is State {
@@ -53,7 +55,7 @@ function merge(s: State): State {
   const courses: State['courses'] = {}
   for (const k of CODES) if (s.courses[k]) courses[k] = { ...blankCourse(), ...s.courses[k] }
   return {
-    ...b, ...s, courses, course: s.course && CODES.includes(s.course) ? s.course : undefined, points: Number(s.points) || 0,
+    ...b, ...s, claimed: s.claimed && typeof s.claimed === 'object' ? s.claimed : {}, courses, course: s.course && CODES.includes(s.course) ? s.course : undefined, points: Number(s.points) || 0,
     log: s.log.filter((e) => e && CODES.includes(e.course) && typeof e.title === 'string'), settings: { ...b.settings, ...s.settings },
   }
 }
@@ -109,6 +111,25 @@ export function logSession(e: Entry) {
 }
 export function finishLesson(lesson: Lesson, score: number) {
   patch((l) => ({ ...l, best: { ...l.best, [lesson.id]: Math.max(l.best[lesson.id] ?? 0, score) } }))
+}
+
+export interface Quest { id: string; title: string; have: number; need: number; reward: number; claimed: boolean }
+/** Three small goals that start again every day. */
+export function quests(s: State, day = dayKey()): Quest[] {
+  const today = s.log.filter((e) => e.day === day && e.done)
+  const claimed = s.claimed[day] ?? []
+  const make = (id: string, title: string, have: number, need: number, reward: number): Quest => ({ id, title, have: Math.min(have, need), need, reward, claimed: claimed.includes(id) })
+  return [
+    make('answers', `Answer ${s.settings.goal} questions`, s.days[day] ?? 0, s.settings.goal, 20),
+    make('lesson', 'Finish a lesson', today.filter((e) => e.kind === 'lesson').length, 1, 30),
+    make('games', 'Play 3 rounds of any game', today.filter((e) => e.kind === 'game').length, 3, 20),
+  ]
+}
+export function claim(id: string, day = dayKey()) {
+  set((s) => {
+    const q = quests(s, day).find((x) => x.id === id)
+    return !q || q.claimed || q.have < q.need ? s : { ...s, points: s.points + q.reward, claimed: { [day]: [...(s.claimed[day] ?? []), id] } }
+  })
 }
 
 // What the dashboard shows.

@@ -3,13 +3,14 @@ import { CODES, COURSES, LEVELS } from '../content'
 import { ex, sample } from '../engine/exercises'
 import { setCourse, setPlaced } from '../engine/store'
 import { Bar, Ruled } from './common'
+import { Confetti, Pip, Says } from './Fun'
 import { StepView } from './Steps'
 
 export function Welcome({ onReady, onTest }: { onReady: () => void; onTest: () => void }) {
   const [pro, setPro] = useState(false)
   if (pro) return (
     <main className="welcome">
-      <h1>How much English do you know?</h1>
+      <Says mood="think"><h1>How much English do you know?</h1></Says>
       <div className="starts">
         <button autoFocus onClick={() => { setCourse('pro'); onReady() }}><b>I am new to it</b><span>Start with the letters.</span></button>
         <button onClick={() => { setCourse('pro'); onTest() }}><b>I know some</b><span>Answer a few questions to find your level. It takes about 4 minutes.</span></button>
@@ -19,8 +20,7 @@ export function Welcome({ onReady, onTest }: { onReady: () => void; onTest: () =
   )
   return (
     <main className="welcome">
-      <h1>What do you want English for?</h1>
-      <p className="lead">Pick a course. You can switch at any time, and each one keeps its own progress.</p>
+      <Says><h1>Hi, I'm Pip! What do you want English for?</h1><p>Pick a notebook. You can switch at any time.</p></Says>
       <div className="covers">
         {CODES.map((c) => (
           <button key={c} className="cover" data-book={c} onClick={() => { if (c === 'pro') setPro(true); else { setCourse(c); onReady() } }}>
@@ -62,6 +62,7 @@ export function Placement({ onDone }: { onDone: () => void }) {
     const lv = levels[end]
     return (
       <main className="welcome">
+        {end > 0 && <Confetti />}<Pip mood={end > 0 ? 'cheer' : 'happy'} />
         <h1>{lv ? `Start at ${lv}: ${LEVELS[lv]}` : 'You passed every level here'}</h1>
         <p className="lead">{end === 0 ? 'Beginning with the letters will give you the firmest footing.' : 'The levels before this stay open if you want to go back. This is a short check, not an official result.'}</p>
         <button className="primary" autoFocus onClick={onDone}>Go to my course</button>

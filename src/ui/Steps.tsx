@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
 import { canPlay, play, stop } from '../engine/audio'
 import { checkOrder, checkTyped } from '../engine/check'
+import { sfx } from '../engine/effects'
 import { shuffle } from '../engine/exercises'
 import { record } from '../engine/store'
 import type { Exercise, Item } from '../engine/types'
@@ -89,7 +90,7 @@ function Choice({ step, answered, onAnswer }: Props<'choice'>) {
       <div className={`options ${emoji || step.options.every((o) => o.label.length < 13) ? 'tight' : ''} ${emoji ? 'emoji' : ''}`}>
         {step.options.map((o, i) => (
           <button key={i} disabled={answered} onClick={() => pick(i)} aria-label={o.name}
-            className={`${o.english ? 'english' : ''} ${answered || picked !== undefined ? (i === step.answer ? 'right' : i === picked ? 'wrong' : 'dim') : ''}`}>{o.label}</button>
+            className={`${o.english ? 'english' : ''} ${answered || picked !== undefined ? (i === step.answer ? 'right' : i === picked ? 'wrong' : 'dim') : ''}`}>{!emoji && <kbd aria-hidden="true">{i + 1}</kbd>}<span>{o.label}</span></button>
         ))}
       </div>
     </div>
@@ -113,6 +114,7 @@ function Match({ step, answered, onAnswer }: Props<'match'>) {
     if (x !== y) { setMiss([x, y]); setSlips((s) => [...new Set([...s, x])]); return }
     const next = [...done, x]
     setDone(next)
+    sfx.tap()
     if (next.length === step.items.length) {
       const missed = step.items.filter((i) => slips.includes(i.id))
       onAnswer({ ok: missed.length === 0, message: missed.length ? `Look again at: ${missed.map((i) => i.s).join(', ')}.` : undefined })
@@ -146,7 +148,7 @@ function Tiles({ step, answered, onAnswer }: Props<'build' | 'scramble'>) {
         {picked.map((i, k) => <button key={i} className="english" disabled={answered} onClick={() => setPicked(picked.filter((_, x) => x !== k))}>{step.tiles[i]}</button>)}
       </div>
       <div className="tiles">
-        {step.tiles.map((t, i) => <button key={i} disabled={answered || picked.includes(i)} className={`english ${picked.includes(i) ? 'used' : ''}`} onClick={() => setPicked([...picked, i])}>{t}</button>)}
+        {step.tiles.map((t, i) => <button key={i} disabled={answered || picked.includes(i)} className={`english ${picked.includes(i) ? 'used' : ''}`} onClick={() => { sfx.tap(); setPicked([...picked, i]) }}>{t}</button>)}
       </div>
       {!answered && <button className="primary" disabled={picked.length !== step.tiles.length} onClick={check}>Check</button>}
     </div>

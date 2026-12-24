@@ -3,7 +3,7 @@ import { allItems, CODES, COURSES } from '../src/content'
 import { checkOrder, checkTyped, normalize, pieces, tokens } from '../src/engine/check'
 import { lessonSteps } from '../src/engine/exercises'
 import { DAY, review } from '../src/engine/srs'
-import { blankCourse, dayTotals, gameTotals, levelOf, nextLesson, streak, unitOpen, type Entry } from '../src/engine/store'
+import { blankCourse, dayTotals, gameTotals, levelOf, nextLesson, quests, blank, streak, unitOpen, type Entry } from '../src/engine/store'
 import type { Exercise } from '../src/engine/types'
 import { games } from '../src/engine/games'
 
@@ -52,6 +52,10 @@ describe('dashboard', () => {
   it('finds the most played game and leaves lessons out', () => {
     const t = gameTotals([e({}), e({}), e({ key: 'match', title: 'Match the words', seconds: 900 }), e({ kind: 'lesson', key: 'greetings.1' }), e({ kind: 'lesson', key: 'greetings.1' }), e({ kind: 'lesson', key: 'greetings.1' })])
     expect(t.map((g) => [g.key, g.rounds, g.seconds])).toEqual([['scramble', 2, 180], ['match', 1, 900]])
+  })
+  it('fills quests from today only', () => {
+    const s = { ...blank(), days: { '2026-12-23': 25 }, log: [e({}), e({}), e({ done: false }), e({ day: '2026-12-22' })], claimed: { '2026-12-23': ['answers'], '2026-12-22': ['games'] } }
+    expect(quests(s, '2026-12-23').map((q) => [q.id, q.have, q.need, q.claimed])).toEqual([['answers', 20, 20, true], ['lesson', 0, 1, false], ['games', 2, 3, false]])
   })
   it('sums up one day only', () => {
     const t = dayTotals([e({}), e({}), e({ day: '2026-12-22' }), e({ course: 'ielts' })], '2026-12-23')

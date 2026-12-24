@@ -41,7 +41,8 @@ To put it online, upload the contents of `dist/` to any static host with HTTPS, 
 - `src/content/*.txt`: lessons, one plain-text file per course. See `docs/EDITING-LESSONS.md`
 - `src/content/letters.ts`: the alphabet
 - `src/engine/`: answer checking, revision schedule, exercises, the game list, storage, sound
-- `src/ui/`: Home, Games, Settings and the exercise screens
+- `src/engine/effects.ts`: the game sounds
+- `src/ui/`: Learner (`Home.tsx`), Games and Settings (`pages.tsx`), the exercise screens, and Pip and the confetti (`Fun.tsx`)
 - `tests/`: checks that every lesson and game in every course is well formed
 
-Fonts: Andika by SIL and Atkinson Hyperlegible Next by the Braille Institute, both SIL Open Font License 1.1.
+Fonts: Andika by SIL and Baloo 2 by Ek Type, both SIL Open Font License 1.1.
