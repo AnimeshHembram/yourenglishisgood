@@ -42,7 +42,7 @@ To put it online, upload the contents of `dist/` to any static host with HTTPS, 
 - `src/content/letters.ts`: the alphabet
 - `src/engine/`: answer checking, revision schedule, exercises, the game list, storage, sound
 - `src/engine/effects.ts`: the game sounds
-- `src/ui/`: Learner (`Home.tsx`), Games and Settings (`pages.tsx`), the exercise screens, and Pip and the confetti (`Fun.tsx`)
+- `src/ui/`: Dashboard and Learner (`Home.tsx`), Games and Settings (`pages.tsx`), the exercise screens, and Pip and the confetti (`Fun.tsx`)
 - `tests/`: checks that every lesson and game in every course is well formed
 
 Fonts: Andika by SIL and Baloo 2 by Ek Type, both SIL Open Font License 1.1.

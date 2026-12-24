@@ -3,17 +3,17 @@ import { COURSES } from './content'
 import { courseStage, courseState, levelOf, useStore } from './engine/store'
 import type { Course } from './engine/types'
 import { Icon } from './ui/common'
-import { Home } from './ui/Home'
+import { Dashboard, Learner } from './ui/Home'
 import { Games, Settings } from './ui/pages'
 import { Player, type Session } from './ui/Player'
 import { Placement, Welcome } from './ui/Welcome'
 
-const PAGES = { home: Home, games: Games, settings: Settings }
+const PAGES = { home: Dashboard, learn: Learner, games: Games, settings: Settings }
 type Page = keyof typeof PAGES
-const NAV: [Page, string][] = [['home', 'Learner'], ['games', 'Games'], ['settings', 'Settings']]
+const NAV: [Page, string][] = [['home', 'Dashboard'], ['learn', 'Learner'], ['games', 'Games'], ['settings', 'Settings']]
 const here = () => window.location.hash.replace(/^#\//, '') || 'home'
 
-/** A closed notebook spine with a menu button. Opening it shows the cover, with the label and the three sections. */
+/** A closed notebook spine with a menu button. Opening it shows the cover, with the label and the sections. */
 function Menu({ page, course }: { page: Page; course: Course }) {
   const s = useStore()
   const [open, setOpen] = useState(false)
@@ -64,9 +64,9 @@ export function App() {
     go('session')
   }, [go])
 
-  if (!s.course) return <Welcome onReady={() => go('home')} onTest={() => go('placement')} />
+  if (!s.course) return <Welcome onReady={() => go('learn')} onTest={() => go('placement')} />
   const course = COURSES[s.course]
-  if (path === 'placement') return <Placement onDone={() => go('home')} />
+  if (path === 'placement') return <Placement onDone={() => go('learn')} />
   if (path === 'session' && active) return <Player key={active.key} session={active.session} course={s.course} onClose={() => window.history.back()} onAgain={() => setActive({ ...active, session: active.make(), key: Date.now() })} />
   const page: Page = path in PAGES ? (path as Page) : 'home'
   const View = PAGES[page]

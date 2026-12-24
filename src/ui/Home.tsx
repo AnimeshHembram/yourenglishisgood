@@ -15,32 +15,38 @@ const lessonSession = (course: Course, unit: Unit, lesson: Lesson) => (): Sessio
   ({ title: lesson.kind === 'exam' ? unit.title : `${unit.title}: ${lesson.title}`, lesson, steps: lessonSteps(course, lesson, canPlay()) })
 const times = (n: number) => `${n} ${n === 1 ? 'round' : 'rounds'}`
 
-export function Home({ course, start, go }: PageProps) {
+function Chips() {
+  const s = useStore()
+  return (
+    <ul className="chips">
+      <li className={`flame ${s.days[dayKey()] ? '' : 'cold'}`}><Icon name="flame" solid /><b>{streak(s.days)}</b><span className="sr">day streak</span></li>
+      <li className="xp"><Icon name="bolt" solid /><b>{s.points}</b> XP</li>
+      <li className="lvl"><Icon name="star" solid />Level <b>{levelOf(s.points).level}</b></li>
+    </ul>
+  )
+}
+
+export function Dashboard({ course, start, go }: PageProps) {
   const s = useStore()
   const l = courseState(s)
-  const [tab, setTab] = useState<'path' | 'stats'>('path')
-  const run = streak(s.days)
   const lv = levelOf(s.points)
+  const next = nextLesson(l, course.units)
   const passed = course.units.filter((u) => unitDone(l, u)).length
   const today = s.days[dayKey()] ?? 0
   return (
-    <div className="page learner">
-      <h1 className="sr">Learner</h1>
-      <div className="topline">
-        <Books />
-        <ul className="chips">
-          <li className={`flame ${today ? '' : 'cold'}`}><Icon name="flame" solid /><b>{run}</b><span className="sr">day streak</span></li>
-          <li className="xp"><Icon name="bolt" solid /><b>{s.points}</b> XP</li>
-          <li className="lvl"><Icon name="star" solid />Level <b>{lv.level}</b></li>
-        </ul>
-      </div>
-      <SoundNotice />
-      <div className="seg" role="group" aria-label="Show"><button aria-pressed={tab === 'path'} onClick={() => setTab('path')}>Lessons</button><button aria-pressed={tab === 'stats'} onClick={() => setTab('stats')}>My stats</button></div>
-      <div className="split" data-tab={tab}>
-        <Path key={course.code} course={course} l={l} start={start} go={go} />
-        <aside aria-label="My stats">
+    <div className="page dash">
+      <div className="topline"><h1>Dashboard</h1><Chips /></div>
+      <section className="next">
+        <Pip mood={today ? 'cheer' : 'happy'} size={104} />
+        <div>
+          <p>{next ? `${course.name}: ${next.unit.title}` : course.name}</p>
+          <h2>{next ? next.lesson.title : 'You finished every lesson!'}</h2>
+        </div>
+        {next ? <button onClick={() => start(lessonSession(course, next.unit, next.lesson))}>{Object.keys(l.best).length ? 'Continue' : 'Start'}</button> : <button onClick={() => go('games')}>Go to games</button>}
+      </section>
+      <div className="cards">
+        <div>
           <Quests />
-          <StreakCard run={run} />
           <section className="card">
             <h2>Level {lv.level}</h2>
             <Bar value={lv.into / lv.need} label="Progress to the next level" />
@@ -50,9 +56,24 @@ export function Home({ course, start, go }: PageProps) {
             <p>{Math.round((passed / course.units.length) * 100)}% done, {passed} of {course.units.length} units passed</p>
           </section>
           <Yesterday go={go} />
+        </div>
+        <div>
+          <StreakCard run={streak(s.days)} />
           <MostPlayed go={go} />
-        </aside>
+        </div>
       </div>
+    </div>
+  )
+}
+
+export function Learner({ course, start, go }: PageProps) {
+  const l = courseState(useStore())
+  return (
+    <div className="page learner">
+      <h1 className="sr">Learner</h1>
+      <div className="topline"><Books /><Chips /></div>
+      <SoundNotice />
+      <Path key={course.code} course={course} l={l} start={start} go={go} />
     </div>
   )
 }
