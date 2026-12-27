@@ -11,7 +11,8 @@ export interface Device {
   kept(key: string): Promise<string | null>
   /** Report the voices now and whenever they change. */
   voices(tell: (list: Voice[]) => void): void
-  speak(text: string, voice: Voice, rate: number): void
+  /** Settles when the voice has finished, or was stopped. */
+  speak(text: string, voice: Voice, rate: number, pitch?: number): Promise<void>
   hush(): void
   /** Open the system page for adding a voice, if there is one. */
   addVoice?(): void

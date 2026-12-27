@@ -19,7 +19,7 @@ npm run build           # remakes index.html, and the website in dist/
 npm run build:android   # puts the newest code into the Android project
 ```
 
-To put the website online, upload the contents of `dist/` to any static host with HTTPS, such as Cloudflare Pages.
+To put the website online, see [docs/WEBSITE.md](docs/WEBSITE.md).
 
 ## Courses
 
@@ -30,6 +30,10 @@ To put the website online, upload the contents of `dist/` to any static host wit
 | TOEFL | The format used since January 2026, by section |
 | American English | Words, spelling, sounds, small talk, restaurants, idioms, errands |
 | Business and profession | Email, meetings, calls, interviews, resumes, presentations, negotiating, finance, culture |
+
+## Practice tests
+
+Two for IELTS, two for TOEFL and one job interview, on the Games page. Each part has its own clock. Listening and reading are marked; writing and speaking come back with a model answer and a checklist. They are short versions and give no official score.
 
 ## Where things are
 
@@ -47,8 +51,8 @@ To put the website online, upload the contents of `dist/` to any static host wit
 
 ## Not built
 
-- Full timed mock tests, and marking of essays or speech
-- Long listening recordings. Sound comes from the device's own English voices
+- Full-length exams, and marking of essays or speech
+- Studio recordings. Sound comes from the device's own English voices
 - Meanings in other languages. Everything is explained in simple English, with pictures for first words
 - Sign-in and syncing. A backup file moves progress between devices
 

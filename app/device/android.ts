@@ -33,7 +33,7 @@ export const device: Device = {
     // Someone may leave to install a voice and come back.
     quiet(App.addListener('resume', () => { if (!found) void read(3) }))
   },
-  speak(text, voice, rate) { quiet(TextToSpeech.speak({ text, lang: voice.lang, voice: Number(voice.id), rate })) },
+  speak(text, voice, rate, pitch = 1) { return TextToSpeech.speak({ text, lang: voice.lang, voice: Number(voice.id), rate, pitch }).catch(() => {}) },
   hush() { quiet(TextToSpeech.stop()) },
   addVoice() { quiet(TextToSpeech.openInstall()) },
 

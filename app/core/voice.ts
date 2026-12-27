@@ -25,9 +25,27 @@ export function voice(): Voice | undefined {
   return list.find((v) => v.good) ?? list[0]
 }
 export const canPlay = () => !!voice()
-export const stop = () => device.hush()
+let turn = 0
+export const stop = () => { turn++; device.hush() }
 export function play(text: string, slow = false) {
   const v = voice()
-  device.hush()
-  if (v) device.speak(text, v, get().settings.rate * (slow ? 0.6 : 1))
+  stop()
+  if (v) void device.speak(text, v, get().settings.rate * (slow ? 0.6 : 1))
+}
+/** Read a script aloud, a different voice for each speaker. Resolves true at the end, false if it was stopped. */
+export async function playTalk(lines: string[]): Promise<boolean> {
+  const first = voice()
+  stop()
+  if (!first) return false
+  const mine = turn
+  const second = voices.find((v) => v.lang === first.lang && v.id !== first.id) ?? voices.find((v) => v.id !== first.id)
+  for (const line of lines) {
+    const b = line.startsWith('b: ')
+    // With a single voice on the device, a lower pitch tells the speakers apart.
+    await device.speak(line.slice(3), b && second ? second : first, 0.95, b && !second ? 0.75 : 1)
+    if (turn !== mine) return false
+    await new Promise((r) => setTimeout(r, 350))
+    if (turn !== mine) return false
+  }
+  return true
 }

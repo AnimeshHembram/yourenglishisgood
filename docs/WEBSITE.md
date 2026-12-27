@@ -1,0 +1,22 @@
+# Putting the website online
+
+The website is a set of plain files with no server behind it, so free hosting is enough. It must be served over HTTPS, or browsers block the microphone.
+
+## Cloudflare Pages, updated on every push
+
+1. In the Cloudflare dashboard, create a Pages project and connect it to the GitHub repository.
+2. Build command: `npm run build`
+3. Build output directory: `dist`
+4. Save and deploy.
+
+The `.node-version` file tells it to use Node.js 24. After this, every push to `main` updates the site.
+
+## Any other host
+
+Run `npm run build` and upload the contents of `dist/`. It also works inside a subfolder of a site.
+
+## What to know
+
+- Progress is stored in each visitor's browser for that address. Changing the address starts everyone again, unless they move a backup file from Settings.
+- Voices come from the visitor's device, so they sound different from one device to the next.
+- Browsers too old to run the site show a message asking for an update.

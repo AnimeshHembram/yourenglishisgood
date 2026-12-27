@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { allItems, CODES, COURSES } from '../app/content'
+import { MOCKS } from '../app/content/mocks'
 import { checkOrder, checkTyped, normalize, pieces, tokens } from '../app/core/check'
 import { lessonSteps } from '../app/core/exercises'
 import { DAY, review } from '../app/core/srs'
@@ -136,5 +137,23 @@ describe.each(CODES)('%s course', (code) => {
     expect(unitOpen(l, course, 1)).toBe(code !== 'pro')
     l.best[`${course.units[0].id}.check`] = 0.8
     expect(unitOpen(l, course, 1)).toBe(true)
+  })
+})
+
+describe.each(MOCKS)('$title', (m) => {
+  it('is complete and well formed', () => {
+    expect(new Set(m.parts.map((p) => p.kind)).size).toBe(m.parts.length)
+    for (const p of m.parts) {
+      if (p.kind === 'listen' || p.kind === 'read') for (const q of p.questions) {
+        expect(q.options.length, q.q).toBeGreaterThan(2)
+        expect(new Set(q.options).size, q.q).toBe(q.options.length)
+        if (q.options.includes('Not Given')) expect([...q.options].sort()).toEqual(['False', 'Not Given', 'True'])
+      }
+      if (p.kind === 'listen') for (const l of p.lines) { expect(l).toMatch(/^[ab]: /); expect(l.length, l).toBeLessThan(260) }
+      if (p.kind === 'write') {
+        expect(p.model.join(' ').split(/\s+/).length, p.title).toBeGreaterThanOrEqual(p.words)
+        for (const r of p.table ?? []) expect(r.length).toBe(p.table![0].length)
+      }
+    }
   })
 })

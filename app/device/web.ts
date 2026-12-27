@@ -11,13 +11,19 @@ export const device: Device = {
     read()
     synth.addEventListener?.('voiceschanged', read)
   },
-  speak(text, voice, rate) {
-    if (!synth) return
+  speak(text, voice, rate, pitch = 1) {
+    if (!synth) return Promise.resolve()
     const u = new SpeechSynthesisUtterance(text)
     u.voice = synth.getVoices().find((v) => v.voiceURI === voice.id) ?? null
     u.lang = voice.lang
     u.rate = rate
-    synth.speak(u)
+    u.pitch = pitch
+    return new Promise((done) => {
+      // Some browsers never report the end, so stop waiting well after it should have come.
+      const late = setTimeout(done, 4000 + (text.length * 130) / rate)
+      u.onend = u.onerror = () => { clearTimeout(late); done() }
+      synth.speak(u)
+    })
   },
   hush() { synth?.cancel() },
   canBuzz: false,

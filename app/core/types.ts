@@ -50,6 +50,16 @@ export interface Course {
   units: Unit[]
 }
 
+export interface TestQuestion { q: string; options: string[] }
+/** One timed part of a practice test. Listening lines start with "a: " or "b: " for the speaker. */
+export type TestPart = { title: string } & (
+  | { kind: 'listen'; minutes: number; intro: string; lines: string[]; questions: TestQuestion[] }
+  | { kind: 'read'; minutes: number; text: string[]; questions: TestQuestion[] }
+  | { kind: 'write'; minutes: number; words: number; task: string[]; table?: string[][]; checklist: string[]; model: string[] }
+  | { kind: 'speak'; prompts: { q: string; prep?: number; seconds: number; model: string }[]; checklist: string[] }
+)
+export interface Mock { id: string; course: CourseCode; title: string; about: string; parts: TestPart[] }
+
 export type Exercise =
   | { kind: 'intro'; item: Item }
   | { kind: 'note'; note: Note }

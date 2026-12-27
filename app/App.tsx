@@ -6,12 +6,13 @@ import { COURSES } from './content'
 import { goBack } from './core/back'
 import { planReminders } from './core/reminders'
 import { courseStage, courseState, get, levelOf, save, useStore } from './core/store'
-import type { Course } from './core/types'
+import type { Course, Mock } from './core/types'
 import { Player, type Session } from './player/Player'
 import { Dashboard } from './screens/Dashboard'
 import { Games } from './screens/Games'
 import { Learner } from './screens/Learner'
 import { Settings } from './screens/Settings'
+import { Test } from './screens/Test'
 import { Placement, Welcome } from './screens/Welcome'
 
 const PAGES = { home: Dashboard, learn: Learner, games: Games, settings: Settings }
@@ -48,6 +49,8 @@ export function App() {
   const [path, setPath] = useState(here)
   const [active, setActive] = useState<{ make: () => Session; session: Session; key: number }>()
 
+  const [test, setTest] = useState<{ mock: Mock; key: number }>()
+
   useEffect(() => {
     const f = () => { setPath(here()); window.scrollTo(0, 0) }
     window.addEventListener('hashchange', f)
@@ -66,7 +69,7 @@ export function App() {
   }, [theme, textSize, s.course])
   useEffect(() => { void device.reminders?.plan(planReminders(get())) }, [reminder])
   // The tabs have a coloured bar behind the clock; lessons and the welcome page do not.
-  const onCover = !!s.course && path !== 'placement' && !(path === 'session' && active)
+  const onCover = !!s.course && path !== 'placement' && !(path === 'session' && active) && !(path === 'test' && test)
   useEffect(() => {
     const dark = matchMedia('(prefers-color-scheme: dark)')
     const paint = () => device.barText(onCover || theme === 'dark' || (theme === 'system' && dark.matches) ? 'light' : 'dark')
@@ -81,17 +84,20 @@ export function App() {
     go('session')
   }, [])
 
+  const openTest = useCallback((mock: Mock) => { setTest({ mock, key: Date.now() }); go('test') }, [])
+
   if (!s.course) return <Welcome onReady={() => go('learn')} onTest={() => go('placement')} />
   const course = COURSES[s.course]
   if (path === 'placement') return <Placement onDone={() => go('learn')} />
   if (path === 'session' && active) return <Player key={active.key} session={active.session} course={s.course} onClose={() => window.history.back()} onAgain={() => setActive({ ...active, session: active.make(), key: Date.now() })} />
+  if (path === 'test' && test) return <Test key={test.key} mock={test.mock} onClose={() => window.history.back()} />
   const page: Page = path in PAGES ? (path as Page) : 'home'
   const View = PAGES[page]
   return (
     <div className="shell">
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }}>Skip to content</a>
       <Menu page={page} course={course} />
-      <main id="main" tabIndex={-1}><View course={course} start={start} go={go} /></main>
+      <main id="main" tabIndex={-1}><View course={course} start={start} go={go} openTest={openTest} /></main>
     </div>
   )
 }
