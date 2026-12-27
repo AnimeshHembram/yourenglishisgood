@@ -1,24 +1,25 @@
 # Your English Is Good
 
-A web app that teaches English from the first letter to IELTS, TOEFL and work. It runs in the browser. Progress stays in that browser; there are no accounts and no server.
+Learn English from the first letter to IELTS, TOEFL and work, as a website and as an Android app. Progress stays on the learner's device; there are no accounts and no server.
 
-## Run it
+## Try it
 
-Double-click `index.html`. The whole app is inside that one file, so nothing needs installing.
+- **Website:** double-click `index.html`. The whole site is inside that one file.
+- **Android:** see [docs/ANDROID.md](docs/ANDROID.md).
 
-It is made from the files in `src/`. After changing those, run `npm run build` to remake it.
+## Work on it
 
-To run the web version on Windows, double-click `start-app.bat` (needs [Node.js](https://nodejs.org) 22 or newer). Or:
+Needs [Node.js](https://nodejs.org) 24 or newer.
 
 ```
 npm install
-npm run dev       # while editing
-npm run build     # remakes index.html and the website in dist/
-npm run preview   # opens the finished website
+npm run dev             # the website, while editing
 npm test
+npm run build           # remakes index.html, and the website in dist/
+npm run build:android   # puts the newest code into the Android project
 ```
 
-To put it online, upload the contents of `dist/` to any static host with HTTPS, such as Cloudflare Pages.
+To put the website online, upload the contents of `dist/` to any static host with HTTPS, such as Cloudflare Pages.
 
 ## Courses
 
@@ -30,19 +31,25 @@ To put it online, upload the contents of `dist/` to any static host with HTTPS, 
 | American English | Words, spelling, sounds, small talk, restaurants, idioms, errands |
 | Business and profession | Email, meetings, calls, interviews, resumes, presentations, negotiating, finance, culture |
 
+## Where things are
+
+| Folder | What is in it |
+|---|---|
+| `app/content/` | Lessons, one text file per course. See [docs/EDITING-LESSONS.md](docs/EDITING-LESSONS.md) |
+| `app/core/` | Checking answers, building exercises, revision, games, progress, sounds, reminders |
+| `app/device/` | The only code that differs between the website and Android |
+| `app/screens/` | Dashboard, Learner, Games, Settings, Welcome |
+| `app/player/` | The lesson and game screen, one file per kind of exercise |
+| `app/components/` | Pip, icons, the ruled paper, the slide-up sheet, the top bar |
+| `app/styles/` | Styles, written for a phone first and widened from 900 pixels |
+| `android/` | The Android project |
+| `tests/` | Checks the logic, and that every lesson and game in every course is well formed |
+
 ## Not built
 
 - Full timed mock tests, and marking of essays or speech
 - Long listening recordings. Sound comes from the device's own English voices
 - Meanings in other languages. Everything is explained in simple English, with pictures for first words
+- Sign-in and syncing. A backup file moves progress between devices
 
-## Where things are
-
-- `src/content/*.txt`: lessons, one plain-text file per course. See `docs/EDITING-LESSONS.md`
-- `src/content/letters.ts`: the alphabet
-- `src/engine/`: answer checking, revision schedule, exercises, the game list, storage, sound
-- `src/engine/effects.ts`: the game sounds
-- `src/ui/`: Dashboard and Learner (`Home.tsx`), Games and Settings (`pages.tsx`), the exercise screens, and Pip and the confetti (`Fun.tsx`)
-- `tests/`: checks that every lesson and game in every course is well formed
-
-Fonts: Andika by SIL and Baloo 2 by Ek Type, both SIL Open Font License 1.1.
+Fonts: Baloo 2 by Ek Type and Andika by SIL, both SIL Open Font License 1.1.

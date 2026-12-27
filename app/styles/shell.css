@@ -1,0 +1,79 @@
+/* Phone first: a coloured bar on top, tabs within reach of a thumb below. */
+.shell > main { padding-bottom: calc(var(--tabs) + var(--bottom)); }
+.page { max-width: 68rem; margin: 0 auto; padding: 0 1rem 2rem; display: grid; gap: 1.1rem; grid-template-columns: minmax(0, 1fr); }
+.topbar { position: sticky; top: 0; z-index: 5; margin: 0 -1rem; padding: calc(var(--top) + 0.5rem) 0.8rem 0.5rem; background: var(--cover); color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; }
+.topbar h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.course { --up: 0px; min-width: 0; min-height: 44px; padding: 0.2rem 0.7rem 0.2rem 0.95rem; gap: 0.2rem; background: rgb(255 255 255 / 0.17); border: 0; box-shadow: none; font-size: 1.05rem; }
+.course span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chips { flex: none; display: flex; gap: 0.8rem; font-size: 1.05rem; font-weight: 700; }
+.chips li { display: flex; align-items: center; gap: 0.15rem; }
+.chips b { font-weight: 800; }
+.chips .icon { width: 1.3em; height: 1.3em; }
+.topbar .flame .icon { color: #ff9a4d; stroke: #fff; }
+.topbar .flame.cold .icon { color: rgb(255 255 255 / 0.35); }
+.topbar .xp .icon, .topbar .lvl .icon { color: var(--sun); }
+.unit-name { display: none; white-space: pre; }
+
+nav { position: fixed; inset: auto 0 0; z-index: 6; background: var(--surface); border-top: 2px solid var(--rule); display: grid; grid-template-columns: repeat(4, 1fr); padding: 0.35rem 0.4rem calc(0.35rem + var(--bottom)); }
+nav a { display: grid; justify-items: center; align-content: center; gap: 0.05rem; min-height: 3.5rem; border-radius: 14px; color: var(--soft); text-decoration: none; font-weight: 700; font-size: 0.85rem; line-height: 1.2; user-select: none; -webkit-user-select: none; }
+nav a .icon { width: 1.75rem; height: 1.75rem; }
+nav a:active .icon { scale: 0.88; }
+nav a[aria-current] { color: var(--line); background: color-mix(in srgb, var(--line) 13%, var(--surface)); }
+nav a[aria-current] .icon { animation: pop 0.3s; }
+.burger, nav .label { display: none; }
+.scrim { display: none; }
+
+.sheet { border: 0; padding: 0; margin: auto 0 0; width: 100%; max-width: none; max-height: 88dvh; background: var(--surface); color: var(--ink); border-radius: 24px 24px 0 0; animation: rise 0.25s cubic-bezier(0.25, 1.2, 0.5, 1); }
+.sheet::backdrop { background: rgb(10 16 30 / 0.5); }
+.sheet > div { padding: 1.4rem 1.2rem calc(1.4rem + var(--bottom)); display: grid; gap: 0.85rem; }
+.sheet h2 { font-size: 1.55rem; font-weight: 800; }
+.sheet p { font-size: 1.1rem; }
+.sheet > div > button { min-height: 56px; font-size: 1.15rem; }
+.sheet.tinted { background: var(--line); color: var(--on-line); }
+.sheet.tinted > div > button { background: #fff; color: #1a2338; border-color: #fff; box-shadow: 0 var(--up) 0 rgb(0 0 0 / 0.25); margin-top: 0.3rem; }
+.books { display: grid; gap: 0.7rem; }
+.books button { width: 100%; justify-content: space-between; text-align: left; min-height: 60px; border-left: 12px solid var(--cover); padding-left: 1rem; }
+.books b, .books small { display: block; line-height: 1.25; }
+.books b { font-size: 1.12rem; }
+.books small { font-weight: 500; }
+.books button[aria-pressed='true'] { background: var(--cover); border-color: var(--cover); color: #fff; box-shadow: 0 var(--up) 0 color-mix(in srgb, var(--cover) 72%, #000); }
+.books button[aria-pressed='true'] small { color: inherit; }
+
+@media (min-width: 900px) {
+  .shell { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); min-height: 100dvh; }
+  .shell > main { padding-bottom: 0; }
+  .page { padding: 0 2.5rem 4rem; gap: 1.4rem; width: 100%; }
+  .topbar { position: static; margin: 0; padding: 1.5rem 0 0; background: none; color: var(--ink); justify-content: flex-start; gap: 1.1rem; }
+  .topbar h1 { position: static; width: auto; height: auto; clip-path: none; font-size: 2.2rem; }
+  .course { --up: 4px; background: var(--cover); color: #fff; box-shadow: 0 var(--up) 0 color-mix(in srgb, var(--cover) 72%, #000); }
+  .chips { margin-left: auto; gap: 1.2rem; font-size: 1.12rem; }
+  .topbar .flame .icon { color: var(--fire); stroke: currentColor; }
+  .topbar .flame.cold .icon { color: var(--soft); opacity: 0.6; }
+  .topbar .xp .icon, .topbar .lvl .icon { stroke: var(--sun-edge); }
+  .unit-name { display: inline; }
+
+  /* The spine of the notebook. Its menu button opens the cover. */
+  nav { position: sticky; inset: 0 auto auto 0; height: 100dvh; width: 4.25rem; border: 0; background: var(--cover); color: #fff; padding: 0.75rem; display: flex; flex-direction: column; gap: 0.3rem; z-index: 8; overflow: hidden auto; transition: width 0.18s ease-out; }
+  nav.open { width: 16rem; }
+  nav:not(.open) a { display: none; }
+  nav a { display: flex; align-items: center; gap: 0.75rem; min-height: 0; padding: 0.7rem 0.85rem; color: #fff; font-size: 1.12rem; }
+  nav a .icon { width: 1.4em; height: 1.4em; }
+  nav a span { white-space: nowrap; }
+  nav a:hover { background: rgb(255 255 255 / 0.16); }
+  nav a[aria-current] { background: #fff; color: var(--cover); }
+  nav .settings { margin-top: auto; }
+  nav :focus-visible { outline-color: #fff; outline-offset: -3px; }
+  .burger { display: inline-flex; --up: 0px; flex: none; width: 2.75rem; padding: 0; border: 0; background: none; box-shadow: none; color: #fff; font-size: 1.15rem; margin-bottom: 0.75rem; }
+  .burger:hover { background: rgb(255 255 255 / 0.16); }
+  .scrim { display: block; position: fixed; inset: 0; z-index: 7; background: rgb(10 16 30 / 0.4); }
+  nav.open .label { display: block; margin-bottom: 1rem; min-width: 14.5rem; }
+  nav .label > b { display: block; font: 700 1.05rem/1.25 'Andika', sans-serif; text-align: center; padding-bottom: 0.35rem; }
+  nav dl { display: grid; grid-template-columns: auto 1fr; font-size: 0.92rem; }
+  nav dt, nav dd { padding: 0.25rem 0 0; border-bottom: 1px solid #8fb4e3; }
+  nav dt { color: #55607a; padding-right: 0.6rem; }
+  nav dd { font-weight: 700; }
+
+  .sheet { margin: auto; width: 26rem; border-radius: 24px; animation: pop 0.2s; }
+  .sheet > div { padding: 1.6rem; }
+}
+.label { background: #fff; color: #1a2338; border-radius: 10px; padding: 0.8rem 0.85rem 0.7rem; box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 5px var(--cover); }

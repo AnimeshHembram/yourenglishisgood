@@ -1,0 +1,54 @@
+apply plugin: 'com.android.application'
+
+def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
+def androidxCoordinatorLayoutVersion = rootProject.ext.androidxCoordinatorLayoutVersion
+def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
+
+// The version name comes from package.json. The build number comes from GitHub, and must go up with every release.
+def appVersion = new groovy.json.JsonSlurper().parse(file('../../package.json')).version
+def keyFile = System.getenv('ANDROID_KEY_FILE')
+
+android {
+    namespace = "dev.animeshhembram.yourenglishisgood"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "dev.animeshhembram.yourenglishisgood"
+        minSdkVersion rootProject.ext.minSdkVersion
+        versionCode((System.getenv('BUILD_NUMBER') ?: '1').toInteger())
+        versionName appVersion
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        if (keyFile) {
+            release {
+                storeFile = file(keyFile)
+                storeType = 'pkcs12'
+                storePassword = System.getenv('ANDROID_KEY_PASSWORD')
+                keyAlias = 'upload'
+                keyPassword = System.getenv('ANDROID_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            // Without your own key the APK is signed with a throwaway one: fine for trying out, not for sharing.
+            signingConfig = keyFile ? signingConfigs.release : signingConfigs.debug
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+}
+
+apply from: 'capacitor.build.gradle'

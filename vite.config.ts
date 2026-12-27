@@ -22,7 +22,7 @@ function singleFile(): Plugin {
       html = html
         .replace(/\s*<script type="module"[^>]*><\/script>/, '').replace(/\s*<link rel="stylesheet"[^>]*>/, '')
         .replaceAll('"./icon.svg"', '"./public/icon.svg"').replaceAll('"./apple-touch-icon.png"', '"./public/apple-touch-icon.png"')
-        .replace('<!doctype html>', '<!doctype html>\n<!-- Made by "npm run build". Edit the files in src/, not this one. -->')
+        .replace('<!doctype html>', '<!doctype html>\n<!-- Made by "npm run build". Edit the files in app/, not this one. -->')
         .replace('</head>', () => `<style>${css.replaceAll('</style', '<\\/style')}</style>\n  </head>`)
         .replace('</body>', () => `<script type="module">${js.replaceAll('</script', '<\\/script')}</script>\n  </body>`)
       writeFileSync(resolve(here, 'index.html'), html)
@@ -32,14 +32,17 @@ function singleFile(): Plugin {
 
 export default defineConfig(({ mode }): ViteUserConfig => {
   const single = mode === 'single'
+  // The Android app and the website share everything except this one file.
+  const device = resolve(here, 'app/device', mode === 'android' ? 'android.ts' : 'web.ts')
   return {
-    root: 'src',
+    root: 'app',
     // Relative paths let the built app work from any folder or host.
     base: './',
+    resolve: { alias: { '#device': device } },
     publicDir: single ? false : resolve(here, 'public'),
     build: single
       ? { outDir: resolve(here, 'node_modules/.single'), emptyOutDir: true, assetsInlineLimit: 10_000_000, modulePreload: false }
-      : { outDir: resolve(here, 'dist'), emptyOutDir: true },
+      : { outDir: resolve(here, mode === 'android' ? 'dist-android' : 'dist'), emptyOutDir: true },
     plugins: [
       react(),
       ...(single ? [singleFile()] : []),

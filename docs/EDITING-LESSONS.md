@@ -1,6 +1,6 @@
 # Editing lessons
 
-Each course is one file in `src/content/`: `pro.txt`, `ielts.txt`, `toefl.txt`, `us.txt`, `work.txt`. Any text editor works; save as UTF-8.
+Each course is one file in `app/content/`: `pro.txt`, `ielts.txt`, `toefl.txt`, `us.txt`, `work.txt`. Any text editor works; save as UTF-8.
 
 | Line starts with | Meaning |
 |---|---|
@@ -14,4 +14,4 @@ Each course is one file in `src/content/`: `pro.txt`, `ielts.txt`, `toefl.txt`, 
 
 Add `say: KOFF` in a note to show how a tricky word sounds.
 
-Each unit has 8 words, 5 sentences, 1 note, and a conversation or a reading text. A word may appear only once in a course, and its meaning must not contain the word itself. Run `npm test` after editing; it names the line or the word if something is wrong. Then run `npm run build`.
+Each unit has 8 words, 5 sentences, 1 note, and a conversation or a reading text. A word may appear only once in a course, and its meaning must not contain the word itself. Run `npm test` after editing; it names the line or the word if something is wrong. Then run `npm run build` for the website and `npm run build:android` for the app.
