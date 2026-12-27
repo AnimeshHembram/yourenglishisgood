@@ -5,7 +5,7 @@ import { Icon } from '../components/Icon'
 import { Bar } from '../components/Paper'
 import { Pip } from '../components/Pip'
 import { Sheet } from '../components/Sheet'
-import { useBack, useBrowserBack } from '../core/back'
+import { useBrowserBack } from '../core/back'
 import { sfx } from '../core/effects'
 import { dayKey, finishLesson, get, LESSON_PASS, levelOf, logSession, minutes, PASS, record, streak } from '../core/store'
 import type { CourseCode, Exercise, Item, Lesson } from '../core/types'
@@ -80,7 +80,6 @@ export function Player({ session, course, onAgain }: { session: Session; course:
   const leave = () => { saveRound(); onClose() }
   // Back leaves at once when nothing would be lost, and asks otherwise.
   const back = () => (risk ? setLeaving(true) : leave())
-  useBack(back)
 
   if (over) {
     const need = strict ? PASS : LESSON_PASS

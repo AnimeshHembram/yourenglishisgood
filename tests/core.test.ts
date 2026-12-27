@@ -6,7 +6,6 @@ import { lessonSteps } from '../app/core/exercises'
 import { DAY, review } from '../app/core/srs'
 import { blankCourse, dayTotals, gameTotals, levelOf, compact, nextLesson, quests, blank, streak, unitOpen, type Entry } from '../app/core/store'
 import type { Exercise } from '../app/core/types'
-import { planReminders } from '../app/core/reminders'
 import { games } from '../app/core/games'
 
 const good = (s: Exercise, where: string) => {
@@ -82,20 +81,6 @@ describe('dashboard', () => {
     expect(s.log).toHaveLength(1)
     expect(gameTotals(s.log, s.past)[0]).toMatchObject({ key: 'scramble', rounds: 2, seconds: 180 })
     expect(compact(s, new Date(2026, 11, 23))).toBe(s)
-  })
-  it('plans a week of reminders and skips a day that is done', () => {
-    const now = new Date(2026, 11, 27, 10)
-    const s = { ...blank(), days: { '2026-12-25': 1, '2026-12-26': 1 } }
-    expect(planReminders(s, now)).toEqual([])
-    s.settings = { ...s.settings, reminder: { on: true, time: '19:00' } }
-    const open = planReminders(s, now)
-    expect(open).toHaveLength(7)
-    expect(open[0]).toMatchObject({ at: new Date(2026, 11, 27, 19), title: 'Keep your 2-day streak' })
-    expect(open[1].title).toBe('Time for some English')
-    const done = planReminders({ ...s, days: { ...s.days, '2026-12-27': 4 } }, now)
-    expect(done).toHaveLength(6)
-    expect(done[0]).toMatchObject({ at: new Date(2026, 11, 28, 19), title: 'Keep your 3-day streak' })
-    expect(planReminders(s, new Date(2026, 11, 27, 20))).toHaveLength(6)
   })
   it('sums up one day only', () => {
     const t = dayTotals([e({}), e({}), e({ day: '2026-12-22' }), e({ course: 'ielts' })], '2026-12-23')

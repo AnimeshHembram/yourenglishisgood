@@ -1,4 +1,4 @@
-import { device } from '#device'
+import { desktop } from '../core/device'
 import { canPlay, play, useVoices } from '../core/voice'
 import { Icon } from './Icon'
 
@@ -17,7 +17,7 @@ export function SoundNotice() {
   return (
     <div className="notice">
       <Icon name="sound" />
-      <p>{device.home === 'phone' ? 'This phone has no English voice yet, so listening questions are left out.' : 'No English voice was found in this browser, so listening questions are left out. Check the speech settings, or open the site in Microsoft Edge or Chrome.'} {device.addVoice && <button className="link" onClick={device.addVoice}>Add a voice</button>}</p>
+      <p>{desktop ? 'This computer has no English voice yet, so listening questions are left out.' : 'No English voice was found in this browser, so listening questions are left out. Check the speech settings, or open the site in Microsoft Edge or Chrome.'} {desktop?.addVoice && <button className="link" onClick={desktop.addVoice}>Add a voice</button>}</p>
     </div>
   )
 }

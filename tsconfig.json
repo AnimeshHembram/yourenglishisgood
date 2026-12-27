@@ -17,17 +17,11 @@
       "vite/client",
       "node"
     ],
-    "noEmit": true,
-    "paths": {
-      "#device": [
-        "./app/device/web.ts"
-      ]
-    }
+    "noEmit": true
   },
   "include": [
     "app",
     "tests",
-    "vite.config.ts",
-    "capacitor.config.ts"
+    "vite.config.ts"
   ]
 }

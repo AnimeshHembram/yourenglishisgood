@@ -1,0 +1,58 @@
+# Builds the Windows app, installs it on a real Windows computer, uses it and lets it update itself.
+# Every push is checked. "npm run release" also publishes the version, and installed copies pick it up.
+name: Desktop app
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - name: The tag and package.json must agree
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm ci
+      - run: npm test
+      - run: npm run make-installer
+      - name: Open it and use it
+        run: node desktop/try.mjs "out/win-unpacked/Your English Is Good.exe"
+      - name: Install it and let it update itself
+        run: node desktop/try-update.mjs
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows-app
+          path: |
+            out/Your-English-Is-Good-Setup.exe
+            out/Your-English-Is-Good-Setup.exe.blockmap
+            out/latest.yml
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: pictures
+          path: out/pictures/
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { name: windows-app, path: out }
+      - run: gh release create "$GITHUB_REF_NAME" out/* --repo "$GITHUB_REPOSITORY" --title "Your English Is Good $GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

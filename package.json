@@ -2,43 +2,90 @@
   "name": "your-english-is-good",
   "private": true,
   "version": "1.0.0",
+  "description": "Learn English from the first letter to IELTS, TOEFL and work.",
+  "author": "Animesh Hembram",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AnimeshHembram/yourenglishisgood.git"
+  },
   "type": "module",
+  "main": "desktop/main.mjs",
   "scripts": {
+    "start": "npm run build && electron .",
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && vite build --mode single",
-    "build:android": "tsc --noEmit && vite build --mode android && cap sync android",
-    "android": "npm run build:android && cap run android",
-    "preview": "vite preview",
     "test": "vitest run",
-    "make-key": "node tools/make-key.mjs",
-    "open:android": "cap open android"
+    "build": "tsc --noEmit && vite build && vite build --mode single",
+    "make-installer": "npm run build && electron-builder --publish never",
+    "try-installed": "node desktop/try.mjs",
+    "release": "node desktop/release.mjs"
   },
   "dependencies": {
-    "@capacitor-community/text-to-speech": "^9.0.1",
-    "@capacitor/android": "^9.2.1",
-    "@capacitor/app": "^9.0.3",
-    "@capacitor/core": "^9.2.1",
-    "@capacitor/filesystem": "^9.0.0",
-    "@capacitor/haptics": "^9.0.0",
-    "@capacitor/local-notifications": "^9.0.1",
-    "@capacitor/preferences": "^9.0.3",
-    "@capacitor/share": "^9.0.3",
-    "@fontsource-variable/baloo-2": "^5.3.1",
-    "@fontsource/andika": "^5.3.1",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "electron-updater": "^6.8.11"
   },
   "devDependencies": {
-    "@capacitor/cli": "^9.2.1",
+    "@fontsource-variable/baloo-2": "^5.3.1",
+    "@fontsource/andika": "^5.3.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "playwright-core": "^1.50.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "typescript": "^7.1.2",
     "vite": "^8.4.5",
     "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=24"
+  },
+  "build": {
+    "appId": "dev.animeshhembram.yourenglishisgood",
+    "productName": "Your English Is Good",
+    "directories": {
+      "output": "out",
+      "buildResources": "desktop"
+    },
+    "files": [
+      "dist/**",
+      "desktop/main.mjs",
+      "desktop/preload.cjs",
+      "desktop/updates.mjs"
+    ],
+    "icon": "public/icon-512.png",
+    "publish": {
+      "provider": "github",
+      "owner": "AnimeshHembram",
+      "repo": "yourenglishisgood"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Your-English-Is-Good-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Education",
+      "artifactName": "Your-English-Is-Good.${ext}"
+    },
+    "electronLanguages": [
+      "en-US"
+    ]
   }
 }

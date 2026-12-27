@@ -1,9 +1,0 @@
-<!-- Small icon for reminders. Android draws it in one colour. -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
-  <group android:scaleX="0.18" android:scaleY="0.18" android:translateX="3" android:translateY="0.2">
-    <path android:strokeColor="#FFFFFF" android:strokeWidth="5" android:strokeLineCap="round" android:pathData="M28 66Q14 58 11 42" />
-    <path android:strokeColor="#FFFFFF" android:strokeWidth="5" android:strokeLineCap="round" android:pathData="M72 66q14-8 17-24" />
-    <path android:fillColor="#FFFFFF" android:pathData="M28 22V16q0-10 10-10h24q10 0 10 10v6z" />
-    <path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M28 29h44v61L50 126L28 90zM34 52a7 7 0 1 0 14 0a7 7 0 1 0 -14 0zM53 52a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z" />
-  </group>
-</vector>

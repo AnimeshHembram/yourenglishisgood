@@ -1,5 +1,7 @@
 # Putting the website online
 
+This is optional. The desktop app does not need it.
+
 The website is a set of plain files with no server behind it, so free hosting is enough. It must be served over HTTPS, or browsers block the microphone.
 
 ## Cloudflare Pages, updated on every push
@@ -21,7 +23,7 @@ Links you share show a picture. Cloudflare Pages needs nothing for this. For you
 
 ## What to know
 
-- After the first visit the site also opens without a connection, and phones offer to add it to the home screen. New versions arrive on the next visit.
+- After the first visit the site also opens without a connection. New versions arrive on the next visit.
 
 - Progress is stored in each visitor's browser for that address. Changing the address starts everyone again, unless they move a backup file from Settings.
 - Voices come from the visitor's device, so they sound different from one device to the next.

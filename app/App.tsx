@@ -1,11 +1,9 @@
-import { device } from '#device'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Go, Page } from './app-types'
 import { Icon } from './components/Icon'
+import { UpdateReady } from './components/Updates'
 import { COURSES } from './content'
-import { goBack } from './core/back'
-import { planReminders } from './core/reminders'
-import { courseStage, courseState, get, levelOf, save, useStore } from './core/store'
+import { courseStage, courseState, levelOf, useStore } from './core/store'
 import type { Course, Mock } from './core/types'
 import { Player, type Session } from './player/Player'
 import { Dashboard } from './screens/Dashboard'
@@ -54,12 +52,9 @@ export function App() {
   useEffect(() => {
     const f = () => { setPath(here()); window.scrollTo(0, 0) }
     window.addEventListener('hashchange', f)
-    // Android: close what is open, then go to the dashboard, then leave the app.
-    device.onBack(() => { if (goBack()) return; if (here() === 'home' || !get().course) device.leave(); else go('home') })
-    device.onHide(() => { save(); void device.reminders?.plan(planReminders(get())) })
     return () => window.removeEventListener('hashchange', f)
   }, [])
-  const { theme, textSize, reminder } = s.settings
+  const { theme, textSize } = s.settings
   useEffect(() => {
     const root = document.documentElement
     root.style.fontSize = `${textSize * 100}%`
@@ -67,16 +62,6 @@ export function App() {
     else root.dataset.theme = theme
     root.dataset.book = s.course ?? 'pro'
   }, [theme, textSize, s.course])
-  useEffect(() => { void device.reminders?.plan(planReminders(get())) }, [reminder])
-  // The tabs have a coloured bar behind the clock; lessons and the welcome page do not.
-  const onCover = !!s.course && path !== 'placement' && !(path === 'session' && active) && !(path === 'test' && test)
-  useEffect(() => {
-    const dark = matchMedia('(prefers-color-scheme: dark)')
-    const paint = () => device.barText(onCover || theme === 'dark' || (theme === 'system' && dark.matches) ? 'light' : 'dark')
-    paint()
-    dark.addEventListener('change', paint)
-    return () => dark.removeEventListener('change', paint)
-  }, [onCover, theme])
 
   const start = useCallback((make: () => Session) => {
     void navigator.storage?.persist?.()
@@ -98,6 +83,7 @@ export function App() {
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }}>Skip to content</a>
       <Menu page={page} course={course} />
       <main id="main" tabIndex={-1}><View course={course} start={start} go={go} openTest={openTest} /></main>
+      <UpdateReady />
     </div>
   )
 }

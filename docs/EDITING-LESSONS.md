@@ -20,7 +20,7 @@ Add `say: KOFF` in a note to show how a tricky word sounds.
 
 ## Rules for a unit
 
-Each unit has 8 words, 5 sentences, 1 note, and a conversation or a reading text. A word may appear only once in a course, and its meaning must not contain the word itself. Run `npm test` after editing; it names the line or the word if something is wrong. Then run `npm run build` for the website and `npm run build:android` for the app.
+Each unit has 8 words, 5 sentences, 1 note, and a conversation or a reading text. A word may appear only once in a course, and its meaning must not contain the word itself. Run `npm test` after editing; it names the line or the word if something is wrong. Then `npm start` shows it in the app, and `npm run release` sends it to everyone.
 
 ## Practice tests
 

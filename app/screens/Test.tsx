@@ -3,7 +3,7 @@ import { Confetti, Count } from '../components/Celebrate'
 import { Icon, type IconName } from '../components/Icon'
 import { Pip } from '../components/Pip'
 import { Sheet } from '../components/Sheet'
-import { useBack, useBrowserBack } from '../core/back'
+import { useBrowserBack } from '../core/back'
 import { sfx } from '../core/effects'
 import { isRight, rightAnswer } from '../core/check'
 import { shuffle } from '../core/exercises'
@@ -60,7 +60,6 @@ export function Test({ mock }: { mock: Mock }) {
   const active = useActiveTime(running && begun, 10 * 60_000)
   const onClose = useBrowserBack(running, () => setLeaving(true))
   const back = () => (running ? setLeaving(true) : onClose())
-  useBack(back)
   useEffect(() => stop, [at, begun])
   useEffect(() => {
     if (!running) return

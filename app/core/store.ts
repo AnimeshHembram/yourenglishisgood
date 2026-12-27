@@ -1,6 +1,6 @@
-import { device } from '#device'
 import { useSyncExternalStore } from 'react'
 import { CODES } from '../content'
+import { desktop } from './device'
 import { review, type Card } from './srs'
 import type { Course, CourseCode, Item, Lesson, Skill, Unit } from './types'
 
@@ -45,10 +45,10 @@ export interface State {
   tests: Record<string, { right: number; total: number }>
   /** Quests whose reward was collected, per day. */
   claimed: Record<string, string[]>
-  settings: { accent: Accent; rate: number; textSize: number; goal: number; theme: 'system' | 'light' | 'dark'; effects: boolean; buzz: boolean; hindi: boolean; reminder: { on: boolean; time: string } }
+  settings: { accent: Accent; rate: number; textSize: number; goal: number; theme: 'system' | 'light' | 'dark'; effects: boolean; hindi: boolean }
 }
 const KEY = 'your-english-is-good'
-export const blank = (): State => ({ v: 1, courses: {}, days: {}, points: 0, log: [], past: [], tests: {}, claimed: {}, settings: { accent: 'auto', rate: 0.9, textSize: 1, goal: 20, theme: 'system', effects: true, buzz: true, hindi: true, reminder: { on: false, time: '19:00' } } })
+export const blank = (): State => ({ v: 1, courses: {}, days: {}, points: 0, log: [], past: [], tests: {}, claimed: {}, settings: { accent: 'auto', rate: 0.9, textSize: 1, goal: 20, theme: 'system', effects: true, hindi: true } })
 export const blankCourse = (): CourseState => ({ best: {}, placed: [], cards: {}, skills: {}, mistakes: [] })
 
 export function isState(x: unknown): x is State {
@@ -68,7 +68,7 @@ function merge(s: State): State {
     tests: { ...Object.fromEntries(s.log.filter((e) => e?.key?.startsWith('test:')).map((e) => [e.key.slice(5), { right: e.right, total: e.total }])), ...s.tests },
     past: Array.isArray(s.past) ? s.past : [],
     log: s.log.filter((e) => e && CODES.includes(e.course) && typeof e.title === 'string'),
-    settings: { ...b.settings, ...s.settings, reminder: { ...b.settings.reminder, ...s.settings.reminder } },
+    settings: { ...b.settings, ...s.settings },
   })
 }
 /** Keep 45 days of detail and fold older rounds into totals, so saving stays quick on a phone after years of use. */
@@ -94,16 +94,16 @@ export function save() {
   timer = undefined
   const text = JSON.stringify(state)
   try { localStorage.setItem(KEY, text); saveFailed = false } catch { saveFailed = true }
-  device.keep(KEY, text)
+  desktop?.keep(text)
 }
 export function set(fn: (s: State) => State) {
   state = fn(state)
   timer ??= setTimeout(save, 300)
   tell()
 }
-/** Load saved progress. On Android a second copy is kept, in case the system clears the web storage. */
-export async function boot() {
-  state = parse(readLocal()) ?? parse(await device.kept(KEY)) ?? blank()
+/** Load saved progress. The desktop app has a second copy in a file, in case the first is ever lost. */
+export function boot() {
+  state = parse(readLocal()) ?? parse(desktop?.kept() ?? null) ?? blank()
   const flush = () => { if (timer) save() }
   window.addEventListener('pagehide', flush)
   document.addEventListener('visibilitychange', () => { if (document.hidden) flush() })

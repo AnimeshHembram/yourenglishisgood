@@ -54,20 +54,17 @@ function website(): Plugin {
 
 export default defineConfig(({ mode }): ViteUserConfig => {
   const single = mode === 'single'
-  // The Android app and the website share everything except this one file.
-  const device = resolve(here, 'app/device', mode === 'android' ? 'android.ts' : 'web.ts')
   return {
     root: 'app',
     // Relative paths let the built app work from any folder or host.
     base: './',
-    resolve: { alias: { '#device': device } },
     publicDir: single ? false : resolve(here, 'public'),
     build: single
       ? { outDir: resolve(here, 'node_modules/.single'), emptyOutDir: true, assetsInlineLimit: 10_000_000, modulePreload: false }
-      : { outDir: resolve(here, mode === 'android' ? 'dist-android' : 'dist'), emptyOutDir: true },
+      : { outDir: resolve(here, 'dist'), emptyOutDir: true },
     plugins: [
       react(),
-      ...(single ? [singleFile()] : mode === 'android' ? [] : [website()]),
+      single ? singleFile() : website(),
     ],
     test: { root: here, include: ['tests/**/*.test.ts'] },
   }
