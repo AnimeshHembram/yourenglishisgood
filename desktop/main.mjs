@@ -26,7 +26,8 @@ const read = (path) => { try { return readFileSync(path, 'utf8') } catch { retur
 
 function servePages() {
   // Only this app's own code may run, and nothing is loaded from the internet.
-  const inline = [...readFileSync(join(PAGES, 'index.html'), 'utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => `'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`)
+  // Files made on Windows end their lines differently, and Chromium evens that out before it checks a script.
+  const inline = [...readFileSync(join(PAGES, 'index.html'), 'utf8').replace(/\r\n?/g, '\n').matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => `'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`)
   const rules = `default-src 'self'; script-src 'self' ${inline.join(' ')}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'`
   protocol.handle('app', async (request) => {
     const url = new URL(request.url)

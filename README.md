@@ -1,10 +1,16 @@
 # Your English Is Good
 
-Learn English from the first letter to IELTS, TOEFL and work, in an app for Windows computers. It works without the internet, updates itself, and keeps progress on the computer. There are no accounts and no server.
+Learn English from the first letter to IELTS, TOEFL and work. Free, with no account.
 
-## Get it
+### [▶ Open the web app](https://animeshhembram.github.io/yourenglishisgood/)
 
-[Download for Windows 10 and 11](https://github.com/AnimeshHembram/yourenglishisgood/releases/latest/download/Your-English-Is-Good-Setup.exe), then open the file. If Windows shows a blue warning, press **More info** and **Run anyway**. [Why it does that](docs/DESKTOP.md).
+Nothing to install. To keep this page open, hold **Ctrl** (**Cmd** on a Mac) while you press the link, and it opens in a new tab.
+
+### [⬇ Download the Windows app](https://github.com/AnimeshHembram/yourenglishisgood/releases/latest/download/Your-English-Is-Good-Setup.exe)
+
+For Windows 10 and 11. It works without the internet and updates itself. If Windows shows a blue warning, press **More info** and **Run anyway** ([why it does that](docs/DESKTOP.md)).
+
+Progress stays on your own computer: in the browser for the web app, in the app for the Windows app. A backup file in Settings moves it from one to the other.
 
 ## Work on it
 
@@ -18,7 +24,7 @@ npm test
 npm run release     # sends a new version to everyone who has the app
 ```
 
-[docs/DESKTOP.md](docs/DESKTOP.md) explains releases and updates. The same pages also run in a browser: `npm run build` remakes `index.html`, which opens with a double-click, and [docs/WEBSITE.md](docs/WEBSITE.md) covers putting them online.
+[docs/DESKTOP.md](docs/DESKTOP.md) explains releases and updates. `npm run build` remakes `index.html`, which is the whole web app in one file. It opens with a double-click, and every push to `main` updates it online. See [docs/WEBSITE.md](docs/WEBSITE.md).
 
 ## Courses
 

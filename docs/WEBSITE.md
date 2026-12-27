@@ -4,6 +4,16 @@ This is optional. The desktop app does not need it.
 
 The website is a set of plain files with no server behind it, so free hosting is enough. It must be served over HTTPS, or browsers block the microphone.
 
+## GitHub Pages, the simplest way
+
+The repository already holds the finished page, `index.html`, so GitHub can show it as it is.
+
+1. On GitHub, open the repository's **Settings**, then **Pages**.
+2. Under **Source**, choose **Deploy from a branch**.
+3. Choose the branch `main` and the folder `/ (root)`, then **Save**.
+
+After a minute or two the app is at https://animeshhembram.github.io/yourenglishisgood/. Run `npm run build` before you push, because this page shows the `index.html` you pushed. This version is one file, so it needs a connection to open; the Cloudflare version below also opens offline.
+
 ## Cloudflare Pages, updated on every push
 
 1. In the Cloudflare dashboard, create a Pages project and connect it to the GitHub repository.

@@ -16,6 +16,8 @@ async function open() {
   page.setDefaultTimeout(15_000)
   page.on('pageerror', (e) => wrong.push(e.message))
   page.on('console', (m) => { if (m.type() === 'error') wrong.push(m.text()) })
+  // The page may have started before anyone was listening, so load it once more and hear everything.
+  await page.reload()
   return { run, page }
 }
 const shot = (page, name) => page.screenshot({ path: `out/pictures/${name}.png` })
