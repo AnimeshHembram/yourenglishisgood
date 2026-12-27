@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain, Menu, net, protocol, screen, session, shell } from 'electron'
+import { app, BrowserWindow, dialog, ipcMain, Menu, net, protocol, screen, session, shell } from 'electron'
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { join, normalize, sep } from 'node:path'
@@ -54,6 +54,18 @@ function openWindow() {
   if (last.maximized) win.maximize()
   win.once('ready-to-show', () => win.show())
   win.on('close', () => writeSafely(inData('window.json'), JSON.stringify({ ...win.getNormalBounds(), maximized: win.isMaximized() })))
+  // A practice test asks before it is closed. A browser shows that question itself, but here the window would just stay open.
+  let shuttingDown = false
+  win.on('query-session-end', () => { shuttingDown = true })
+  win.webContents.on('will-prevent-unload', (e) => {
+    const close = shuttingDown || dialog.showMessageBoxSync(win, {
+      type: 'question', title: 'Your English Is Good', message: 'Close the app and leave the test?',
+      detail: 'Your answers so far will not be marked. Anything you wrote is kept for next time.',
+      buttons: ['Keep going', 'Close'], defaultId: 0, cancelId: 0, noLink: true,
+    }) === 1
+    // Here, preventDefault means: do not let the page stop the window from closing.
+    if (close) e.preventDefault()
+  })
   // Links to other sites open in the person's own browser, never inside the app.
   win.webContents.setWindowOpenHandler(({ url }) => { if (url.startsWith('https://')) void shell.openExternal(url); return { action: 'deny' } })
   win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith(HOME)) e.preventDefault() })
