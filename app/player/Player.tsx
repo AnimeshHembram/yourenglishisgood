@@ -1,15 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Confetti, Count } from '../components/Celebrate'
+import { Hindi } from '../components/Hindi'
 import { Icon } from '../components/Icon'
 import { Bar } from '../components/Paper'
 import { Pip } from '../components/Pip'
 import { Sheet } from '../components/Sheet'
-import { useBack } from '../core/back'
+import { useBack, useBrowserBack } from '../core/back'
 import { sfx } from '../core/effects'
 import { dayKey, finishLesson, get, LESSON_PASS, levelOf, logSession, minutes, PASS, record, streak } from '../core/store'
 import type { CourseCode, Exercise, Item, Lesson } from '../core/types'
 import { StepView } from './StepView'
 import type { Result } from './types'
+import { useActiveTime } from './useActiveTime'
 
 /** A lesson, or one round of a game. `game` is the id the dashboard counts it under. */
 export interface Session { title: string; steps: Exercise[]; lesson?: Lesson; game?: string; clock?: number }
@@ -17,24 +19,7 @@ type Queued = { step: Exercise; again?: boolean }
 
 const itemsOf = (s: Exercise): Item[] => (s.kind === 'match' ? s.items : 'item' in s && s.item ? [s.item] : [])
 const CHEERS = ['Correct!', 'Nice!', 'Great!', 'You got it!', 'Well done!']
-const IDLE = 60_000
-
-/** Counts seconds while the page is visible and the learner is doing something. */
-function useActiveTime(running: boolean) {
-  const seconds = useRef(0)
-  useEffect(() => {
-    if (!running) return
-    let last = Date.now()
-    const touch = () => { last = Date.now() }
-    const events = ['pointerdown', 'keydown', 'scroll'] as const
-    events.forEach((e) => window.addEventListener(e, touch, { passive: true }))
-    const t = setInterval(() => { if (!document.hidden && Date.now() - last < IDLE) seconds.current++ }, 1000)
-    return () => { clearInterval(t); events.forEach((e) => window.removeEventListener(e, touch)) }
-  }, [running])
-  return seconds
-}
-
-export function Player({ session, course, onClose, onAgain }: { session: Session; course: CourseCode; onClose: () => void; onAgain: () => void }) {
+export function Player({ session, course, onAgain }: { session: Session; course: CourseCode; onAgain: () => void }) {
   const [queue, setQueue] = useState<Queued[]>(() => session.steps.map((step) => ({ step })))
   const [at, setAt] = useState(0)
   const [result, setResult] = useState<Result>()
@@ -90,9 +75,11 @@ export function Player({ session, course, onClose, onAgain }: { session: Session
     if (!session.clock && !strict) setQueue((q) => [...q, { step: s, again: true }])
   }
   const advance = () => { setResult(undefined); setAt((x) => x + 1); window.scrollTo(0, 0) }
+  const risk = !over && (at > 0 || !!result)
+  const onClose = useBrowserBack(risk, () => setLeaving(true))
   const leave = () => { saveRound(); onClose() }
   // Back leaves at once when nothing would be lost, and asks otherwise.
-  const back = () => (over || (at === 0 && !result) ? leave() : setLeaving(true))
+  const back = () => (risk ? setLeaving(true) : leave())
   useBack(back)
 
   if (over) {
@@ -148,6 +135,7 @@ export function Player({ session, course, onClose, onAgain }: { session: Session
           <div>
             <b>{result.ok ? CHEERS[(at + combo) % CHEERS.length] : 'Not quite'}</b>{result.ok && 'skill' in now.step && !now.again && <span className="plus">+10 XP</span>}
             {result.message && <p>{result.message}</p>}
+            {!result.ok && item && now.step.kind !== 'match' && <Hindi>{item.hi}</Hindi>}
             {item && now.step.kind !== 'match' && item.note && <p>{item.note}</p>}
           </div>
           <button ref={next} className="primary" onClick={advance}>Continue</button>

@@ -1,4 +1,5 @@
 import { parseCourse } from '../core/parse'
+import hindi from './hindi.txt?raw'
 import type { Course, CourseCode, Item, Lesson, Unit } from '../core/types'
 import { LETTER_UNITS } from './letters'
 import pro from './pro.txt?raw'
@@ -20,6 +21,14 @@ function addLessons(u: Unit) {
   if (u.reading) add('reading', `Read: ${u.reading.title}`, [])
   add('check', 'Unit check', u.items)
 }
+/** `word = Hindi` and `! Note title = Hindi`, one per line. */
+export const HINDI = new Map(hindi.split(/\r?\n/).filter((l) => l.includes(' = ')).map((l) => { const at = l.indexOf(' = '); return [l.slice(0, at).trim(), l.slice(at + 3).trim()] as const }))
+function addHindi(units: Unit[]) {
+  for (const u of units) if (['A0', 'A1', 'A2'].includes(u.section)) {
+    for (const i of u.items) if (i.kind !== 'letter' && HINDI.has(i.s)) i.hi = HINDI.get(i.s)
+    for (const n of u.notes) if (HINDI.has(`! ${n.title}`)) n.hi = HINDI.get(`! ${n.title}`)
+  }
+}
 function exam(id: string, section: string, title: string, head: string, from: Unit[]): Unit {
   return {
     id, section, title, head, goal: `Show what you can do. You need 80%.`, items: [], words: [], sentences: [], notes: [],
@@ -31,6 +40,7 @@ function build(code: CourseCode, name: string, about: string, accent: Course['ac
   units.forEach(addLessons)
   if (code !== 'pro') return { code, name, about, accent, inOrder: false, units: [...units, exam('exam', 'Final', `${name} test`, 'Test', units)] }
   const all = [...LETTER_UNITS, ...units]
+  addHindi(all)
   return {
     code, name, about, accent, inOrder: true,
     units: Object.keys(LEVELS).flatMap((lv) => { const part = all.filter((u) => u.section === lv); return [...part, exam(`exam${lv}`, lv, `${lv} level test`, lv, part)] }),

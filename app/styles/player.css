@@ -96,3 +96,9 @@ button.on { border-color: var(--line); background: color-mix(in srgb, var(--line
   .prizes > div { flex: none; min-width: 9.2rem; }
 }
 .flame-line .icon, .combo .icon { color: var(--fire); }
+
+/* The device's own Devanagari letters: Baloo 2 is loaded for English only. */
+.hindi { font: 600 1.2rem/1.5 'Noto Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', sans-serif; color: var(--line); }
+.note .hindi { margin-top: 0.4rem; padding-top: 0.8rem; border-top: 2px solid var(--rule); font-weight: 500; }
+.hindi-set { max-width: 26rem; width: 100%; }
+.hindi-set b, .hindi-set small { display: block; }

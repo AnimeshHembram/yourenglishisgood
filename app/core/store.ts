@@ -41,12 +41,14 @@ export interface State {
   log: Entry[]
   /** Totals of games older than the log keeps, so all-time counts stay right. */
   past: GameTotal[]
+  /** The last result of each practice test, kept for good. */
+  tests: Record<string, { right: number; total: number }>
   /** Quests whose reward was collected, per day. */
   claimed: Record<string, string[]>
-  settings: { accent: Accent; rate: number; textSize: number; goal: number; theme: 'system' | 'light' | 'dark'; effects: boolean; buzz: boolean; reminder: { on: boolean; time: string } }
+  settings: { accent: Accent; rate: number; textSize: number; goal: number; theme: 'system' | 'light' | 'dark'; effects: boolean; buzz: boolean; hindi: boolean; reminder: { on: boolean; time: string } }
 }
 const KEY = 'your-english-is-good'
-export const blank = (): State => ({ v: 1, courses: {}, days: {}, points: 0, log: [], past: [], claimed: {}, settings: { accent: 'auto', rate: 0.9, textSize: 1, goal: 20, theme: 'system', effects: true, buzz: true, reminder: { on: false, time: '19:00' } } })
+export const blank = (): State => ({ v: 1, courses: {}, days: {}, points: 0, log: [], past: [], tests: {}, claimed: {}, settings: { accent: 'auto', rate: 0.9, textSize: 1, goal: 20, theme: 'system', effects: true, buzz: true, hindi: true, reminder: { on: false, time: '19:00' } } })
 export const blankCourse = (): CourseState => ({ best: {}, placed: [], cards: {}, skills: {}, mistakes: [] })
 
 export function isState(x: unknown): x is State {
@@ -62,6 +64,8 @@ function merge(s: State): State {
     course: s.course && CODES.includes(s.course) ? s.course : undefined,
     points: Number(s.points) || 0,
     claimed: s.claimed && typeof s.claimed === 'object' ? s.claimed : {},
+    // Before results had their own place, they were read from the log.
+    tests: { ...Object.fromEntries(s.log.filter((e) => e?.key?.startsWith('test:')).map((e) => [e.key.slice(5), { right: e.right, total: e.total }])), ...s.tests },
     past: Array.isArray(s.past) ? s.past : [],
     log: s.log.filter((e) => e && CODES.includes(e.course) && typeof e.title === 'string'),
     settings: { ...b.settings, ...s.settings, reminder: { ...b.settings.reminder, ...s.settings.reminder } },
@@ -116,7 +120,14 @@ function patch(fn: (l: CourseState) => CourseState) {
 }
 export const setCourse = (course: CourseCode) => set((s) => ({ ...s, course, courses: { ...s.courses, [course]: s.courses[course] ?? blankCourse() } }))
 export const setSettings = (p: Partial<State['settings']>) => set((s) => ({ ...s, settings: { ...s.settings, ...p } }))
-export const setPlaced = (ids: string[]) => patch((l) => ({ ...l, placed: ids }))
+/** Taking the level test again can open more, but never closes what is open. */
+export const setPlaced = (ids: string[]) => patch((l) => ({ ...l, placed: [...new Set([...l.placed, ...ids])] }))
+export const keepTest = (id: string, right: number, total: number) => set((s) => ({ ...s, tests: { ...s.tests, [id]: { right, total } } }))
+/** Forget everything, unfinished writing from practice tests included. */
+export function eraseAll() {
+  replaceState(blank())
+  try { for (const k of Object.keys(localStorage)) if (k.startsWith(`${KEY}:`)) localStorage.removeItem(k) } catch { /* nothing was stored */ }
+}
 export const replaceState = (next: State) => { set(() => merge(next)); save() }
 
 export const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`

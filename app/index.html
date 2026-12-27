@@ -9,16 +9,41 @@
     <meta property="og:description" content="Free English lessons, games and timed IELTS and TOEFL practice tests." />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#2563eb" />
+    <link rel="manifest" href="./app.webmanifest" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   </head>
   <body><div id="root">
-    <!-- Shown until the app starts. A browser too old to run it never gets further, so after a moment this says why. -->
-    <div id="starting" style="display:none;max-width:26rem;margin:20vh auto 0;padding:0 1.5rem;font:1.15rem/1.5 sans-serif;color:#1a2338">
-      <h1 style="font-size:1.6rem">Please update your browser</h1>
-      <p>Your English Is Good needs a newer version. On a computer, update Chrome, Edge, Firefox or Safari. On an Android phone, open the Play Store and update <b>Chrome</b> and <b>Android System WebView</b>, then come back.</p>
+    <!-- What shows until the app starts. Written for very old browsers, which cannot read the app itself. -->
+    <div id="starting" style="position:fixed;top:0;right:0;bottom:0;left:0;background:#f3f6fc;color:#1a2338;font:1.15rem/1.5 sans-serif">
+      <div style="max-width:26rem;margin:20vh auto 0;padding:0 1.5rem">
+        <p id="wait" style="display:none;text-align:center">Loading your lessons...</p>
+        <div id="old" style="display:none"><h1 style="font-size:1.6rem">Please update your browser</h1>
+        <p>Your English Is Good needs a newer version. On a computer, update Chrome, Edge, Firefox or Safari. On an Android phone, open the Play Store and update <b>Chrome</b> and <b>Android System WebView</b>, then come back.</p></div>
+        <div id="lost" style="display:none"><h1 style="font-size:1.6rem">The page did not load fully</h1>
+        <p>Check your internet connection, then <a href="">try again</a>.</p></div>
+      </div>
     </div>
   </div><noscript>Your English Is Good needs JavaScript. Turn it on in your browser settings.</noscript>
-  <script>setTimeout(function () { var e = document.getElementById('starting'); if (e) { e.style.display = 'block'; document.body.style.background = '#f3f6fc' } }, 5000)</script>
+  <script>
+    (function () {
+      function show(id) {
+        if (!document.getElementById('starting')) return
+        var all = ['wait', 'old', 'lost']
+        for (var i = 0; i < all.length; i++) document.getElementById(all[i]).style.display = all[i] === id ? 'block' : 'none'
+        stopped = id !== 'wait'
+      }
+      var stopped = false
+      // A slow connection only ever sees the first message.
+      setTimeout(function () { if (!stopped) show('wait') }, 1200)
+      if (!('noModule' in document.createElement('script'))) show('old')
+      window.addEventListener('error', function (e) {
+        var tag = e.target && e.target.tagName
+        if (tag === 'SCRIPT') show('lost')
+        else if (!tag) show('old')
+      }, true)
+      window.addEventListener('unhandledrejection', function () { show('old') })
+    })()
+  </script>
   <script type="module" src="./main.tsx"></script></body>
 </html>

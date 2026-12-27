@@ -8,10 +8,13 @@
 + briefly = in a few words
 + kind regards = a polite phrase to end a work email
 > Please [find|see to|look|finding] the report attached = Point the reader to a file you are sending
+~ Please find attached the report
 > I am writing to follow [up|on|out|after] on my last email = Politely remind someone who has not replied
 > Could you send it [by|until|till|in] Friday? = Make Friday the final day for receiving it
+~ By Friday could you send it
 > Thank you for your quick [reply|replying|replies to|answer me] = Show you are happy with a fast answer
 > Please let me know if you [have|has|are having|will having] any questions = Invite the reader to ask
+~ If you have any questions please let me know
 ! One email, one job
 Put the request in the first two lines: what, who and by when.
 Write a subject that says what you need: "Approval needed by Thursday: March budget".
@@ -86,6 +89,7 @@ On video, say names before questions: "Ravi, what do you think?" Otherwise two p
 + teamwork = 🤝 working well together as a group
 + salary = 💰 fixed pay for a job, usually given monthly
 > I have [been|be|being|was] working in design for two years = Say you started in design two years ago and still do it
+~ For two years I have been working in design
 > I was responsible [for|of|to|about] a team of five = Say you led five people
 > I am good [at|in|on|with doing] solving problems = Name problem solving as your strength
 > I [led|lead|leaded|have lead] a project that doubled our sales = Describe a past success with a result
@@ -114,7 +118,9 @@ Never invent a result. A small true number beats a large false one.
 + portfolio = 📁 a collection of your best work
 > I would like to apply [for|to|at|on] the analyst position = Say which job you want
 > I [managed|manage|managing|am manage] social media accounts for three clients last year = Write a line about a job in the past
+~ Last year I managed social media accounts for three clients
 > I came [across|over to|along|through at] your profile on LinkedIn = Explain how you found someone online
+~ On LinkedIn I came across your profile
 > I would love to hear more [about|on to|of|for] your work = Show interest in someone's job
 > She is looking for a job [in|on|at to|by] marketing = Say which field she wants to work in
 ! Strong resume lines
@@ -141,6 +147,7 @@ A message to a stranger should be short: who you are, why them, one small questi
 + walk through = to explain something step by step
 > Let me walk you [through|over|by|along] the numbers = Offer to explain the figures one by one
 > As you can [see|look|watch|seeing] from this chart, costs fell = Point to a chart that shows lower costs
+~ Costs fell as you can see from this chart
 > I will be happy to [take|make|do|answer to] questions at the end = Tell people when to ask
 ~ At the end I will be happy to take questions
 > To sum [up|in|on|out], we need a new supplier = Give your final conclusion about suppliers
@@ -168,6 +175,7 @@ If you do not know an answer, say so, and say when you will send it.
 + compromise = an agreement where each side gives up something ; say: KOM-pruh-mize
 + invoice = 🧾 a bill for goods or services
 > We [could|can to|could to|are] offer five percent if you order today = Give a small price cut with a condition
+~ If you order today we could offer five percent
 > That is more [than|then|that|as] we planned to spend = Say the price is above your budget
 > Would you be willing [to|for|in|that] sign for two years? = Ask if they accept a longer contract
 > Let's meet [halfway|half|in half|the half] = Suggest a compromise between two prices
@@ -195,9 +203,13 @@ Before you close, repeat the terms: price, scope, dates and payment.
 + quarter = three months of a business year
 + competitor = a company that sells similar things to yours
 > Revenue grew [by|to by|with|at] 12% last year = Give the size of last year's growth
+~ Last year revenue grew by 12%
+~ Revenue grew last year by 12%
 > We are [on|in|at|by] track to meet our target = Say progress is as planned
 > The project went [over|above of|out|up] budget = Say the project cost too much
 > Profits are expected to [rise|raise|rising|be rise] next quarter = Predict better profits
+~ Next quarter profits are expected to rise
+~ Profits next quarter are expected to rise
 > Costs fell, [so|because|although|but] our margin improved = Explain a better margin through lower costs
 ! Words that are often mixed up
 Revenue is all the money coming in. Profit is what remains after costs. A company can have high revenue and no profit.
@@ -225,6 +237,7 @@ Say "up by 12%" for the change and "up to 12%" for the new level.
 > Would you [mind|like|want|care] checking this again? = Ask a colleague gently to look a second time
 > There seems to [be|is|being|have] a small mistake here = Point out an error in a soft way
 > I would really appreciate [your|you|yours|you're] feedback = Ask for opinions on your work
+~ I really would appreciate your feedback
 > Let's agree on a time that [suits|suit|suiting|is suit] everyone = Look for an hour that works for the whole team
 ! Softening and saying no
 Small phrases make hard news easier: I'm afraid, it seems, a little, perhaps we could.
@@ -237,3 +250,87 @@ Be soft in tone but clear in content. "It might be a bit late" can hide "It will
 * It takes two pages to reach the main point. Would you mind cutting it? | Yes. | Two pages long, cut you must. = Give a specific reason and a gentle request
 - Sure. When do you need it?
 * Would Thursday suit you? That's when the client call is. | You need Thursday. | Thursday you suit? = Suggest Thursday politely, with the reason
+
+
+== customers | Business | Looking after customers | Complaint | Handle complaints and keep people's trust
++ complaint = a statement that someone is unhappy with something
++ resolve = to find a solution to a problem
++ replacement = a new thing given instead of a broken one
++ satisfied = pleased because you got what you wanted
++ policy = a company's official way of doing something
++ escalate = to pass a problem to someone more senior
++ goodwill = a friendly attitude between a business and its customers
++ loyal = always choosing the same company or person
+> I completely understand [why|what|because|that why] you are upset = Show sympathy to an angry customer
+> Let me [look|looking|to look|looked] into that for you = Offer to investigate a problem
+> We will send a replacement at no extra [cost|money|price of|pay] = Promise a free new item
+~ At no extra cost we will send a replacement
+> I apologize for the [delay|late|delaying to|lateness of] = Say sorry because something was slow
+> Is there anything [else|more of|other|also] I can help you with? = End a service call politely
+! Calming an angry customer
+Listen first. Do not interrupt, even when a detail is wrong.
+Then name the problem in your own words: "So the wrong size arrived twice. I can see why that's annoying."
+Say what you can do, not what you cannot: "I can have it there by Friday" beats "It's impossible today".
+Give your name and a time for the next step, and keep to it.
+@ A second mistake
+- This is the second time you've sent me the wrong size!
+* I'm so sorry. That shouldn't have happened even once. | I'm so sorry. It's shouldn't happened. | I'm sorry, but which size did you say? = Apologize strongly
+- So what are you going to do about it?
+* I'll send the right one by express today, at our cost. | I'll sending right one express, our cost. | We will see what is possible maybe. = Offer fast delivery that you pay for
+- And what about this one?
+* Please keep it. There's no need to return it. | Please keep. No need for returning you. | You must bring it back tomorrow. = Say they can have the wrong item
+
+== leading | Your career | Leading a team | Delegate | Give work, support people and settle conflict
++ delegate = to give part of your work to someone else
++ priority = the thing that must be done first
++ motivate = to make someone want to do something well
++ accountable = expected to explain your actions and results
++ workload = the amount of work a person has
++ conflict = a serious disagreement
++ recognition = public thanks for good work
++ one-on-one = a private meeting between two people
+> I'd like you to [take|make|get|do] the lead on this = Give a colleague responsibility for a project
+> How are you getting [on|up|by to|in] with the report? = Check progress in a friendly way
+> Let's focus on [what|that|which|how] we can control = Turn a worried team to practical things
+> I trust you [to make|making|make|for make] the decision = Tell someone the choice is theirs
+> If you get stuck, [come|coming|comes|to come] and talk to me = Offer help before it is needed
+~ Come and talk to me if you get stuck
+! Handing over work
+Say the result you need, the date and the limits. Then let the person choose the way.
+Check understanding without insulting anyone: "What would you start with?"
+Praise in public and criticize in private. Talk about the action, not the person: "The report was late", not "You are lazy".
+# From expert to manager
+- Rosa was the fastest designer in the company, so they made her head of design. Six months later she was exhausted.
+- She was still correcting every file herself, often at midnight, and her team had stopped trying. Why bother, if Rosa would redo it?
+- Her own manager gave her one rule: for a month, comment but do not touch.
+- The first week was painful. By the fourth, two people were producing work she would have been proud of.
+? Why had Rosa's team stopped trying? = She redid their work | They were badly paid | They disliked design | She was never there
+? What was the rule? = Give comments but change nothing | Work at midnight | Check every file twice | Hire new designers
+? What was the result? = The team's work improved | Rosa left | The files were late | Two people resigned
+
+== projects | Everyday work | Running a project | On track | Plan, report progress and warn early
++ milestone = an important point in a project
++ scope = everything that a project includes
++ delay = a time when something is later than planned
++ progress = movement towards a goal
++ risk = the possibility that something bad will happen
++ requirement = something that a project must have
++ sign off = to give final approval
++ behind schedule = later than the plan says
+> We are two weeks behind [schedule|plan it|the time|late] = Report that the project is 14 days late
+> The design has been signed [off|up|out|away] by the client = Say the client gave final approval
+> This is [likely|probably|possible|maybe] to take longer than we thought = Warn people about the time
+> We need to [cut|short|smaller|less] the scope or move the date = Name the two choices you have
+> As soon as I [hear|will hear|heard|hearing] back, I'll let you know = Promise news when the answer arrives
+~ I'll let you know as soon as I hear back
+! Reporting bad news early
+A delay reported early is a problem to plan around. Reported late, it is a surprise.
+Give four things: what happened, what it means for the date, what you are doing and what you need.
+Use one color or word for status, and mean it. A project that is "nearly done" for a month is not.
+@ A weekly update
+- How is the website coming along?
+* We're about a week behind. The photos arrived late. | We're one week late behind. Photos was late. | It's nearly done, don't worry. = Say honestly how late you are, and why
+- Will we still make the launch?
+* Yes, if we leave the blog for phase two. | Yes, if we will leave blog for two phase. | Yes, probably, somehow. = Say yes, on condition that one part waits
+- That's fine with me. What do you need?
+* Just your sign-off on that change by Thursday. | Just you sign that change until Thursday off. | Nothing, thank you very much for all. = Ask for approval of the change, with a date

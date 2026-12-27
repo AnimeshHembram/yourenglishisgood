@@ -10,6 +10,7 @@
 > The test [takes|take|taking|is take] about ninety minutes = Give the approximate length of the test
 > You [cannot|don't can|not can|cannot to] replay the audio = Say the sound plays a single time
 > Answer every item, even if you [are|will be|be|were] not sure = Tell someone to guess rather than leave a gap
+~ Even if you are not sure answer every item
 > Speak clearly [into|onto|through to|at to] the microphone = Tell someone how to record their voice
 > Scores now run [from|between|since|of] one to six = Describe the new scale
 ! The four sections
@@ -42,6 +43,7 @@ Older books and videos may describe the previous test.
 > The word is [derived|deriving|derive|derives] from Latin = Give the origin of a word
 > Plants need sufficient [light|lights|lighting up|lighted] to grow = Say what plants must have enough of
 > The city was [established|establish|establishing|establishes] in 1820 = Say when the city began
+~ In 1820 the city was established
 ! Complete the Words
 You see a short paragraph in which some words are missing their last letters: The res___ was sur______.
 First decide the part of speech. After the, expect a noun. After was, expect an adjective or participle.
@@ -67,7 +69,9 @@ Word scramble and Spelling in Games train the same skill.
 + dormitory = 🛏️ a building where students live ; Usually shortened to dorm.
 + waive = to officially not require something, such as a fee
 > The assignment is [due|owe|until|late] on Monday = Say Monday is the last day to hand it in
+~ On Monday the assignment is due
 > The library will be closed [until|by|since|from] further notice = Say nobody knows when the library will reopen
+~ Until further notice the library will be closed
 > Students must register [by|until|since|at] Friday = Give Friday as the last day to sign up
 > The fee will be [waived|waive|waiving|waves] for new members = Say new members do not pay
 > Please [bring|bringing|to bring|brought] your ID card with you = Ask people to carry their identification
@@ -124,6 +128,7 @@ In Choose a Response, the best reply is often indirect. "Is the lab open?" "I ju
 > I would appreciate it if you [could|can to|are|did can] reply soon = Ask formally for a quick answer
 > The book I [ordered|order it|ordered it|was ordered] has not arrived = Report a missing book that you paid for
 > Please let me know if you [need|needs|will needing|needed to] more information = Offer to send further details
+~ If you need more information please let me know
 ! A good test email
 You are given a situation and points to cover. Cover all of them.
 Greeting, reason for writing, details, request, closing. Leave a minute to check.
@@ -149,9 +154,12 @@ In Build a Sentence, find the main verb first, then its subject. After "do you k
 + policy = an official plan or set of rules
 + burden = something heavy or difficult that you must carry
 > While I see Paul's point, I [believe|am believe|believing|believes] cost matters more = Accept a classmate's idea, then give your own
+~ I believe cost matters more while I see Paul's point
 > This would [allow|allow to|let to|allowing] students to work part time = Give a benefit: students could have small jobs
 > One thing Claire overlooks [is|are|be|has] the effect on families = Point to something missing in Claire's post
 > [Consequently|Although|Whereas|Unless], fewer people would drive = State a result: less driving
+~ Fewer people would consequently drive
+~ Fewer people would drive consequently
 > I would add [that|what|which|it] small towns are different = Add your own point about small towns
 ! What a strong post does
 Aim for at least 100 words in your own voice.
@@ -175,10 +183,17 @@ Do not just repeat what others said. New content scores better than agreement.
 + specific = exact and clear, not general
 + elaborate = to add more detail ; As a verb, say: i-LAB-uh-rate
 > The student center is [open|opened up|opening|opens] every day until nine = Give the daily closing time of the student center
+~ Every day the student center is open until nine
+~ The student center is open until nine every day
 > Please return the books to the desk [near|nearly|next|close] the entrance = Say where returned books go
 > I usually study in the library because [it's|is|its|it] quiet = Explain your favorite place to work
+~ Usually I study in the library because it's quiet
+~ Because it's quiet I usually study in the library
 > For [example|instant|sample|case], last week I cooked for ten people = Support a point with something that happened
+~ For example I cooked for ten people last week
+~ Last week for example I cooked for ten people
 > If I [could|can|will|am] change one thing, I would start classes later = Imagine improving your school timetable
+~ I would start classes later if I could change one thing
 ! Speaking without preparation
 Listen and Repeat: hold the sentence in chunks, such as "Please return the books / to the desk / near the entrance". Copy the rhythm as well as the words.
 Take an Interview: there is no preparation time. Answer in the first sentence, then give one reason and one specific example.
@@ -191,3 +206,90 @@ Say it aloud in Games is the best training here.
 * Definitely the traffic. It takes me an hour to go eight kilometers. | Traffic is stress me. | The stressful is traffic hour. = Name one thing and give a specific detail
 - Should cities ban private cars in the center?
 * I think so, as long as there are enough buses. | I think ban yes bus. | It is should ban. = Agree, with one condition
+
+
+== science | Reading | Words from science and history | Species | Read passages on unfamiliar subjects
++ species = a group of animals or plants of the same kind ; Same form for one and many.
++ habitat = the natural home of an animal or plant
++ evolve = to develop slowly over a long time
++ erosion = the slow wearing away of land by wind or water
++ ancestor = a member of your family who lived long ago
++ artifact = an old object made by people ; British spelling: artefact.
+~ artefact
++ hypothesis = an idea that has not been tested yet ; The plural is hypotheses.
++ abundant = existing in large amounts
+> The birds are thought [to have|have|having|to had] arrived by sea = Report a belief about the birds' past
+> The more it rains, [the faster|faster|the fast|more fast] the soil disappears = Link rain with the loss of soil
+> These tools date [back to|from back|back in|to back] the Bronze Age = Give the age of some tools
+> Unlike its relatives, this frog [lives|living|live|to live] in dry areas = Contrast a frog with similar ones
+~ This frog lives in dry areas unlike its relatives
+> The theory was later [proved|prove|proving|proof] wrong = Say the theory failed
+~ Later the theory was proved wrong
+~ The theory was proved wrong later
+! Reading outside your subject
+You are not tested on what you know about frogs or bronze. Every answer is in the passage.
+Unknown words are often explained at once: "erosion, the gradual loss of soil". Look for commas, dashes and that is.
+For "closest in meaning" questions, put each choice into the sentence and see which keeps the sense.
+# The wrong end of the map
+- Many people picture early travelers crossing the Pacific by accident, blown off course in small boats.
+- The evidence points the other way. Islands were settled from west to east, against the usual wind.
+- Sailing into the wind sounds foolish, but it is the safer choice for explorers. If they found nothing, the same wind would carry them home.
+- Crops and animals from Asia, found on islands thousands of miles apart, also suggest that people set out intending to stay.
+? What does the passage argue? = The islands were settled on purpose | The travelers were lost | The boats were too small | The winds have changed
+? Why was sailing against the wind safer? = It made the return journey easy | It was faster | The sea was calm | The islands were closer
+? What do the crops and animals suggest? = The travelers planned to stay | The islands had good soil | Trade came first | Asia was running out of food
+
+== campus | Listening | Campus services | Announcement | Understand announcements and quick exchanges
++ orientation = events that introduce new students to a university
++ advisor = a person who helps students choose courses ; Also spelled adviser.
+~ adviser
++ faculty = the teachers of a university
++ prerequisite = a course you must finish before another one ; say: pree-REK-wuh-zit
++ shuttle = a bus that goes back and forth on a short route
++ eligible = having the right to do or get something ; say: EL-i-juh-bul
++ reschedule = to change the time of an event
++ in advance = before a particular time or event
+> The lecture has been moved [to|at|into|on] Room 210 = Announce a new room
+> Seats are limited, so sign up [early|earlier than|soonly|earliness] = Advise people not to wait
+> Anyone [interested|interesting|interests|interest] should email the office = Tell people who would like to join what to do
+> I'd rather you [didn't|don't|won't|not] use your phone here = Ask someone politely to put the phone away
+> You might want to [check|checking|checked|to check] with your advisor = Give gentle advice about courses
+! Announcements and quick replies
+An announcement has a purpose, a change and an instruction. Listen for what people must do and by when.
+In Choose a Response, ignore repeated words. "Is the shuttle late?" "I like being early" repeats an idea but does not answer.
+Good replies can be questions: "Are you coming to the lab?" "Isn't it closed today?"
+@ At the advising office
+- Hi there. How can I help?
+* I'd like to take Statistics 2, but the system won't let me register. | I like Statistics 2, but system isn't let me. | Statistics 2 I want, the system no. = Explain which course you want and the problem
+- Have you taken the prerequisite?
+* Yes, at my previous college. Does that count? | Yes, in previous. It counts that? | Yes, I have take it. Is count? = Say you did it somewhere else, and ask if it is accepted
+- It should. Can you send me your transcript?
+* Of course. I'll email it this afternoon. | Of course. I email it this afternoon ago. | Of course. I'll be email you. = Agree and say when
+
+== grammar | Writing | Sentence patterns that score | Whether | Put clauses in the right order
++ clause = a part of a sentence with its own subject and verb
++ subject line = the short title of an email
++ propose = to suggest a plan formally
++ clarification = an explanation that makes something easier to understand
++ regardless of = without being affected by
++ in terms of = used to say which part of something you mean
++ as opposed to = rather than, in contrast with
++ given that = because of the fact, used to introduce a reason
+> Could you tell me whether the class [is|is it|it is|does] full? = Ask politely if there is a free place
+> I have no idea where [she went|did she go|went she|she did go] = Say you do not know her location
+> Not until May [did I|I did|I have|do I] receive an answer = Stress how late the reply came
+> The students who [missed|miss they|they missed|missing] the test can retake it = Say which students get a second chance
+> [Given that|Given|As opposed|Regardless] the deadline has passed, I will wait = Give the reason for waiting
+~ I will wait given that the deadline has passed
+! Questions inside sentences
+Direct: Where is the lab? Inside another sentence: Do you know where the lab is?
+Do, does and did disappear: What does it mean? becomes I wonder what it means.
+For yes or no questions use if or whether: I'm not sure whether he's coming.
+In Build a Sentence, look for these openers: do you know, can you tell me, I wonder, I'm not sure.
+@ A message to a classmate
+- Hey, did you go to the review session?
+* No, I didn't know when it was. | No, I didn't know when was it. | No, I don't knew when it is. = Say you had no information about the time
+- It was yesterday. She explained the final project.
+* Do you remember what she said about the length? | Do you remember what did she say about the length? | Do you remember she said what length? = Ask about the length of the project
+- Ten pages, I think, but I'm not sure.
+* I'll ask her whether that includes the references. | I'll ask her does that include the references. | I'll ask whether her includes references. = Offer to find out about the references

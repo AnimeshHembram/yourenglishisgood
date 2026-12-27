@@ -1,3 +1,4 @@
+import { spokenParts } from '../core/check'
 import type { Device } from './types'
 
 const synth = 'speechSynthesis' in globalThis ? speechSynthesis : undefined
@@ -13,16 +14,23 @@ export const device: Device = {
   },
   speak(text, voice, rate, pitch = 1) {
     if (!synth) return Promise.resolve()
-    const u = new SpeechSynthesisUtterance(text)
-    u.voice = synth.getVoices().find((v) => v.voiceURI === voice.id) ?? null
-    u.lang = voice.lang
-    u.rate = rate
-    u.pitch = pitch
+    const v = synth.getVoices().find((x) => x.voiceURI === voice.id) ?? null
+    const parts = spokenParts(text, Math.max(70, 150 * rate))
     return new Promise((done) => {
       // Some browsers never report the end, so stop waiting well after it should have come.
       const late = setTimeout(done, 4000 + (text.length * 130) / rate)
-      u.onend = u.onerror = () => { clearTimeout(late); done() }
-      synth.speak(u)
+      const end = () => { clearTimeout(late); done() }
+      parts.forEach((part, i) => {
+        const u = new SpeechSynthesisUtterance(part)
+        u.voice = v
+        u.lang = voice.lang
+        u.rate = rate
+        u.pitch = pitch
+        u.onerror = end
+        if (i === parts.length - 1) u.onend = end
+        synth.speak(u)
+      })
+      if (!parts.length) end()
     })
   },
   hush() { synth?.cancel() },

@@ -14,6 +14,12 @@ Practice tests are in `app/content/mocks.ts`, explained at the end of this page.
 
 Add `say: KOFF` in a note to show how a tricky word sounds.
 
+## Hindi meanings
+
+`app/content/hindi.txt` has one line for each word or sentence, `word = Hindi`, and `! Note title = Hindi` for the notes. The left side must match the English exactly. They show in levels A0 to A2.
+
+## Rules for a unit
+
 Each unit has 8 words, 5 sentences, 1 note, and a conversation or a reading text. A word may appear only once in a course, and its meaning must not contain the word itself. Run `npm test` after editing; it names the line or the word if something is wrong. Then run `npm run build` for the website and `npm run build:android` for the app.
 
 ## Practice tests
@@ -22,9 +28,16 @@ Each unit has 8 words, 5 sentences, 1 note, and a conversation or a reading text
 
 | Part | What it needs |
 |---|---|
-| `listen` | `lines`, each starting `a: ` or `b: ` for the two speakers, and `questions` |
+| `listen` | `lines`, each starting `a: ` or `b: ` for the two speakers, and `questions`. Leave `lines` empty when each question has its own `say` |
 | `read` | `text`, one entry per paragraph, and `questions` |
 | `write` | `words` to aim for, the `task`, a `checklist` and a `model` answer at least that long. `table` is optional |
 | `speak` | `prompts`, each with `seconds` to talk, optional `prep` seconds and a `model` answer, and a `checklist` |
 
-The first option of a question is the right one; the app mixes them. Leave the `id` alone once people use a test, because their last score is stored under it.
+A question has one of these:
+
+- `options`: the first is the right one; the app mixes them
+- `typed`: every answer that counts as right, such as `['12', 'twelve']`
+- `build`: the pieces of a sentence in the right order, with other right orders in `also`
+
+Add `say` to a question for a line that is heard once. Add `hear: true` to a speaking prompt for a sentence to repeat. A test can have several parts of the same kind.
+ Leave the `id` alone once people use a test, because their last score is stored under it.

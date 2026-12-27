@@ -84,3 +84,10 @@ td { text-align: right; }
   .timer { font-size: 1.1rem; }
   .test-bar .primary { padding-inline: 0.8rem; }
 }
+
+.fill { width: 100%; max-width: 22rem; min-height: 50px; font: 400 1.15rem 'Andika', sans-serif; color: inherit; background: var(--surface); border: 2px solid var(--edge); border-radius: 13px; padding: 0.4rem 0.9rem; }
+.questions fieldset > button { justify-self: start; }
+.build { display: grid; gap: 0.7rem; }
+.build .tray { min-height: 60px; justify-content: flex-start; }
+.build .tiles { justify-content: flex-start; }
+.marks q { color: var(--soft); }

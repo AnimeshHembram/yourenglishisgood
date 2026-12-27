@@ -9,6 +9,8 @@ export interface Item {
   s: string
   /** Meaning in simple English. For sentences, what you would use it for. For letters, a picture and its word. */
   en: string
+  /** Hindi meaning, for the first two levels. */
+  hi?: string
   note?: string
   /** Sound spelling, only where the spelling misleads. */
   say?: string
@@ -18,7 +20,7 @@ export interface Item {
   gap?: { before: string; after: string; options: string[] }
   unitId: string
 }
-export interface Note { title: string; body: string }
+export interface Note { title: string; body: string; hi?: string }
 export interface TalkLine { me: boolean; text: string; cue?: string; wrong?: string[] }
 export interface Dialogue { title: string; lines: TalkLine[] }
 export interface Reading { title: string; lines: string[]; questions: { q: string; options: string[] }[] }
@@ -50,13 +52,24 @@ export interface Course {
   units: Unit[]
 }
 
-export interface TestQuestion { q: string; options: string[] }
+/** One question. It has `options` (the first is right), or `typed` answers that count as right, or a sentence to `build`. */
+export interface TestQuestion {
+  q: string
+  options?: string[]
+  typed?: string[]
+  /** The tiles in the right order. `also` lists other right orders as whole sentences. */
+  build?: string[]
+  also?: string[]
+  /** Heard once, instead of shown. */
+  say?: string
+}
+type Marks = 'listen' | 'read' | 'write'
 /** One timed part of a practice test. Listening lines start with "a: " or "b: " for the speaker. */
 export type TestPart = { title: string } & (
-  | { kind: 'listen'; minutes: number; intro: string; lines: string[]; questions: TestQuestion[] }
-  | { kind: 'read'; minutes: number; text: string[]; questions: TestQuestion[] }
+  | { kind: 'listen'; as?: Marks; minutes: number; intro: string; lines: string[]; questions: TestQuestion[] }
+  | { kind: 'read'; as?: Marks; minutes: number; text: string[]; questions: TestQuestion[] }
   | { kind: 'write'; minutes: number; words: number; task: string[]; table?: string[][]; checklist: string[]; model: string[] }
-  | { kind: 'speak'; prompts: { q: string; prep?: number; seconds: number; model: string }[]; checklist: string[] }
+  | { kind: 'speak'; prompts: { q: string; prep?: number; seconds: number; model: string; hear?: boolean }[]; checklist: string[] }
 )
 export interface Mock { id: string; course: CourseCode; title: string; about: string; parts: TestPart[] }
 

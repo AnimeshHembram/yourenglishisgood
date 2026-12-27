@@ -63,6 +63,7 @@ For age, use be, not have. Say "I am 20 years old". Do not say "I have 20 years"
 > She [doesn't|don't|isn't|not] eat meat = Say that meat is something she never has
 > Can I [have|has|having|to have] some water, please? = Ask politely for a drink of water
 > We [eat|eats|eating|to eat] dinner at eight = Say what time your evening meal is
+~ At eight we eat dinner
 > I would like [a|an|two|some] cup of coffee = Ask politely for one coffee
 ! A, an and some
 Use a before a consonant sound: a banana, a cup.
@@ -86,9 +87,12 @@ Use some for things you do not count one by one: some rice, some water, some bre
 + always = every time, 100%
 + never = not at any time, 0%
 > I [wake|wakes|waking|am wake] up at six = Say your day starts at 6:00
+~ At six I wake up
 > He [goes|go|going|gone] to work by bus = Say how he travels to his job
 > The shop opens [at|on|in|to] nine = Say the shop's opening time is 9:00
+~ At nine the shop opens
 > We don't work [on|at|in|by] Sunday = Say that Sunday is free
+~ On Sunday we don't work
 > What time [does|do|is|are] the train leave? = Ask when the train goes
 ! At, on, in
 Use at for clock times: at six, at 9:30.
@@ -114,9 +118,12 @@ Use in for months, years and parts of the day: in June, in 2026, in the morning.
 + between = in the middle of two things
 > [Where|What|Who|When] is the bank? = Ask for the place of the bank
 > There [is|are|has|have] a park near my house = Say that you live close to one park
+~ Near my house there is a park
 > [Turn|Turns|Turning|To turn] left at the traffic light = Tell someone to go left at the light
+~ At the traffic light turn left
 > The school is [next|near|between|beside] to the market = Say the school and the market are side by side
 > Go [straight|left|between|near] for five minutes = Tell someone not to turn for five minutes
+~ For five minutes go straight
 ! There is, there are
 Use there is for one thing: There is a bank here.
 Use there are for two or more: There are two banks here.
@@ -139,10 +146,13 @@ Question: Is there a bank? Are there any shops?
 + weather = ☀️ sun, rain, wind and heat outside ; say: WETH-er
 + enjoy = to like doing something
 > I [went|go|goed|gone] to Goa last year = Say your Goa visit was a year back
+~ Last year I went to Goa
 > We [didn't|don't|weren't|not] see the film = Say you missed the film
 > [Did|Do|Was|Were] you call me yesterday? = Ask if someone phoned you the day before
 > She [was|were|is|did] very tired last night = Describe how she felt the night before
+~ Last night she was very tired
 > They arrived two hours [ago|before|last|since] = Say they got here at 3:00 if it is 5:00 now
+~ Two hours ago they arrived
 ! The past simple
 Many verbs add -ed: work, worked. Common verbs often change: go, went; see, saw; buy, bought; have, had.
 After did and didn't, use the base form. Say "I didn't go". Do not say "I didn't went".
@@ -167,10 +177,14 @@ Be is different: I was, you were, she was, they were.
 + promise = to say that you will certainly do something
 > I am [going|go|will|goes] to learn driving = Say you have decided to take driving lessons
 > What are you [doing|do|did|does] this weekend? = Ask about someone's Saturday and Sunday
+~ This weekend what are you doing
 > I think it [will|is|going|does] rain tonight = Give your guess about tonight's weather
+~ Tonight I think it will rain
+~ I think tonight it will rain
 > We are [meeting|meet|met|meets] at six tomorrow = Say the arrangement is fixed for 6:00 the next day
 ~ Tomorrow we are meeting at six
 > Don't worry, I [will|am|do|have] help you = Offer help at this moment
+~ I will help you don't worry
 ! Will or going to?
 Use going to for a plan you already made: I'm going to visit my aunt.
 Use will for a decision you make now, or a promise: I'll carry that for you.
@@ -220,8 +234,10 @@ Three common ones are irregular: good, better, the best; bad, worse, the worst; 
 + appointment = a fixed time to see a doctor or another person
 > You [should|are|have|must to] drink more water = Give advice about water
 > I have [had|have|has|having] a cough for three days = Say your cough started three days ago
+~ For three days I have had a cough
 > You shouldn't [eat|eating|ate|to eat] so much sugar = Advise someone to have less sugar
 > My back [hurts|hurt|hurting|is hurt] when I sit = Describe a pain that comes when you sit
+~ When I sit my back hurts
 > You [must|must to|has to|should to] wear a seat belt = State a rule about seat belts
 ! Should, must, have to
 Should gives advice: You should rest.
@@ -246,6 +262,7 @@ Must not means it is not allowed. Don't have to means it is not necessary: You d
 + give up = to stop trying
 > I have [never|ever|yet|ago] eaten sushi = Say sushi is completely new to you
 > She has [worked|work|working|works] here since 2020 = Say 2020 was her first year in this job, and she is still here
+~ Since 2020 she has worked here
 > Have you [ever|never|already|since] been to Japan? = Ask about any visit to Japan in someone's life
 > We haven't finished [yet|already|just|still] = Say you still have work to do
 > He has just [left|leave|leaving|leaves] the office = Say he went out a minute ago
@@ -274,7 +291,9 @@ For goes with a length of time: for three weeks. Since goes with a starting poin
 > I [agree|am agree|agreeing|agreed to] with you = Say you have the same opinion
 > I prefer tea [to|than|from|over than] coffee = Say you like tea more
 > [Although|But|However|Despite] it was expensive, we bought it = Say the high price did not stop you
+~ We bought it although it was expensive
 > In my [opinion|thinking|think|idea of] it is unfair = Give your view about something that is not equal
+~ It is unfair in my opinion
 > She stayed home [because|because of|so|although] she was ill = Give the reason she did not go out
 ~ Because she was ill she stayed home
 ! Joining ideas
@@ -301,8 +320,10 @@ Although and however both show a contrast. Although joins two parts in one sente
 > Could you [tell|say|tell to|explain] me where the exit is? = Ask politely for the way out
 > The flight [was|has|did|were] delayed by two hours = Say the plane left two hours late
 > If I miss the bus, I [will|would|am|had] take a taxi = Say your plan in case the bus goes without you
+~ I will take a taxi if I miss the bus
 > I would like to [make|do|say|give] a complaint = Tell the staff formally that you are unhappy
 > The room is [cleaned|cleaning|clean by|cleans] every morning = Say someone tidies the room each day
+~ Every morning the room is cleaned
 ! Polite questions
 Direct: Where is the exit? Polite: Could you tell me where the exit is?
 In the polite form the word order is like a normal sentence. Do not say "Could you tell me where is the exit?"
@@ -326,7 +347,9 @@ More starts: Do you know if...? I was wondering whether...
 + shout = to speak very loudly
 + belong to = to be owned by someone
 > I was [walking|walk|walked|walks] home when it started to rain = Say the rain began in the middle of your walk
+~ When it started to rain I was walking home
 > By the time we arrived, the film [had|has|was|did] started = Say you missed the beginning of the film
+~ The film had started by the time we arrived
 > She [used|use|using|is used] to live in Mumbai = Say Mumbai was her home in the past, but not now
 > He was so tired [that|than|then|as] he fell asleep = Say the result of being very tired
 > While I was cooking, the phone [rang|ring|was rang|rung] = Say a call came in the middle of cooking
@@ -387,6 +410,7 @@ Do not put would in the if part. Say "If I knew", not "If I would know".
 > She said that she [was|is|has|be] leaving = Report these words: "I am leaving"
 > He asked me where I [lived|live|do live|living] = Report this question: "Where do you live?"
 > The bridge is [being|been|be|having] repaired at the moment = Say work on the bridge is happening now
+~ At the moment the bridge is being repaired
 > The thief is said to [have|has|had|having] escaped by boat = Report the common belief about how he got away
 > She denied [taking|to take|take|took] the money = Report that she said "I didn't take it"
 ! Reporting speech
@@ -414,6 +438,7 @@ Watch the pattern after each verb: deny doing, promise to do, advise someone to 
 > We have run [out|off|away|over] of milk = Say there is no milk left
 > I am looking forward to [seeing|see|seen|be seeing] you = Say you are happy about the next meeting
 > They put [off|on|up|out] the meeting until Friday = Say the meeting was moved to a later day
+~ They put the meeting off until Friday
 > She came up [with|to|for|at] a brilliant idea = Say she thought of something very clever
 > I can't figure [it out|out it|it|it off] = Say you do not understand something, though you tried
 ! Can you split it?
@@ -465,8 +490,10 @@ This is formal. Use it once in an essay, not in every paragraph.
 + get the hang of = to learn how to do something
 > Losing that job was a blessing in [disguise|secret|hiding|shadow] = Say something good came from losing the job
 > We cannot afford to cut [corners|edges|sides|lines] on safety = Say that safety needs full time and money
+~ On safety we cannot afford to cut corners
 > I am still on the [fence|wall|line|gate] about moving = Say you have not decided whether to move
 > Let's play it by [ear|eye|hand|heart] tonight = Suggest having no fixed plan for this evening
+~ Tonight let's play it by ear
 > It took me weeks to get the [hang|hold|grip|touch] of it = Say learning it was slow
 ! Using idioms well
 Idioms are fixed. Changing one word usually breaks them, so learn the whole phrase.
@@ -479,3 +506,618 @@ One good idiom sounds natural. Three in a row sound like a phrase book.
 * It gave us time to fix things instead of cutting corners. | It gave us time to fix things instead of cut the corners. | It gave time us for fixing instead cutting corners. = Say you did the job properly
 - And the next phase? Same plan?
 * I'm on the fence. Let's play it by ear. | I'm at the fence. Let's play by the ear. | I sit fence. Let's hear and play. = Say you are undecided and suggest no fixed plan
+
+
+== numbers | A1 | Numbers and money | Price | Count, say prices and pay
++ hundred = the number 100
++ thousand = the number 1,000 ; say: THOW-zund
++ money = 💵 what you use to pay for things
++ price = how much something costs
++ half = one of two equal parts ; say: HAF. The l is silent.
++ first = before all the others, number 1
++ last = after all the others, at the end
++ pay = to give money for something
+> The bag [costs|cost|costing|is cost] five hundred rupees = Say its price is 500 rupees
+> There are [seven|seventh|the seven|seven of] days in a week = Say how many days a week has
+~ In a week there are seven days
+> How [many|much|old|long] people are in your family? = Ask for the number of people in a home
+> She lives on the [third|three|threes|thirdly] floor = Say her home is on floor number 3
+> Can I pay [by|with a|in|on] card? = Ask to use your card, not cash
+! Numbers that sound alike
+Thirteen and thirty sound close. In thirteen the end is strong: thir-TEEN. In thirty the start is strong: THIR-ty.
+Say 105 as a hundred and five. Say 2,000 as two thousand, not two thousands.
+Use many for things you can count: many books. Use much for things you cannot count: much water.
+@ At the vegetable stall
+- Hello! What do you need?
+* Two kilos of onions, please. | Two kilo onions I need it. | Onions two is please. = Ask for 2 kg of onions
+- Here you are. Anything else?
+* No, that's all. How much is it? | No, that all. How many is it? | No, finish. What cost? = Say you need nothing more and ask the price
+- Eighty rupees.
+* Here is a hundred. | Here is hundreds. | Here are a hundred it. = Give a 100-rupee note
+
+== home | A1 | My home | Room | Describe where you live
++ room = one part of a house, with walls and a door
++ kitchen = 🍳 the place where you cook
++ bathroom = 🚿 the place where you wash
++ door = 🚪 you open this to go in or out
++ window = 🪟 glass in a wall that lets light in
++ bed = 🛏️ you sleep on this
++ clean = not dirty
++ quiet = with very little noise ; say: KWY-ut
+> The cat is [under|on to|between|in the] the table = Say where the cat is: below the table
+> There [are|is|has|have] two windows in my room = Say how many windows you have
+~ In my room there are two windows
+> The keys are [on|at|to|of] the table = Say the keys are lying on top of the table
+> We [don't have|haven't a|not have|doesn't have] a garden = Say your home has no garden
+> [Whose|Who|Who's|Which is] book is this? = Ask who owns the book
+! In, on, under
+In means inside: The milk is in the fridge.
+On means touching the top: The cup is on the table.
+Under means below: The shoes are under the bed.
+Behind is at the back. In front of is at the front.
+# Our flat
+- We live in a small flat on the second floor.
+- It has two bedrooms, a kitchen and one bathroom.
+- My bed is next to the window, so I can see the trees.
+- The street is noisy in the day, but it is quiet at night.
+? Where is the flat? = On the second floor | On the first floor | Next to a school | In a village
+? What can the writer see from the bed? = Trees | The kitchen | Shops | A river
+? When is the street quiet? = At night | In the morning | In the day | Never
+
+== clothes | A1 | Clothes and colors | Shirt | Say what people wear and what color it is
++ shirt = 👔 you wear this on the top half of your body
++ shoes = 👟 you wear these on your feet
++ dress = 👗 a girl or woman may wear this one piece of clothing
++ black = the color of the night sky
++ white = the color of milk and snow
++ new = just bought or just made
++ wear = to have clothes on your body ; Past form: wore.
++ beautiful = very nice to look at ; say: BYOO-tuh-ful
+> She is [wearing|wear|wears|wore] a red dress today = Describe her clothes at this moment
+~ Today she is wearing a red dress
+> I like [these|this|that|them] shoes = Say you like the shoes in your hands
+> He has a [black shirt|shirt black|black a shirt|shirt of black] = Describe the color of his shirt
+> This jacket [is|are|has|be] too big for me = Say the jacket is the wrong size
+> What color [are|is|do|does] your shoes? = Ask about the color of someone's shoes
+! This, that, these, those
+Use this for one thing near you: this shirt. Use these for two or more: these shirts.
+Use that for one thing far away: that shop. Use those for two or more: those shops.
+The color comes before the thing: a blue bag, not a bag blue.
+@ Getting ready for a wedding
+- Do you like this dress?
+* Yes, it's beautiful! | Yes, it beautiful is! | Yes, she is a beautiful it! = Say the dress looks very nice
+- Thank you. What are you going to wear?
+* I'm wearing a white shirt and black shoes. | I wear white a shirt and shoes black. | I'm wear white shirts black shoe. = Say white shirt, black shoes
+- Are the shoes new?
+* No, they're very old. | No, it's very olds. | No, they very old. = Say they are not new
+
+== jobs | A1 | Jobs and work | Teacher | Say what people do
++ teacher = 👩‍🏫 a person who helps students learn
++ driver = a person who moves a car, bus or truck
++ nurse = 👩‍⚕️ a person who looks after sick people in a hospital
++ farmer = 👨‍🌾 a person who grows food on land
++ cook = to make food hot and ready to eat
++ job = the work you do for money
++ office = 🏢 a place where people work at desks
++ learn = to get to know something new
+> She is [a|an|the a|one] doctor = Say what her work is
+> He [works|work|working|is work] in a bank = Say the place where he has a job
+> What [do you do|you do|are you do|does you do]? = Ask about someone's job
+> My uncle is [an|a|one|the an] engineer = Say what your uncle's work is
+> They [don't|doesn't|aren't|not] work on Fridays = Say that Friday is a free day for them
+~ On Fridays they don't work
+! A job needs a or an
+Say "She is a nurse". Do not say "She is nurse".
+Use an before a vowel sound: an engineer, an actor, an artist.
+"What do you do?" means "What is your job?" "What are you doing?" asks about this moment.
+@ On the train
+- So, what do you do?
+* I'm a nurse. And you? | I nurse. And your? | I do nurse. And you do? = Say you are a nurse and ask back
+- I'm a farmer. Where do you work?
+* I work in a hospital in Patna. | I work a hospital on Patna. | I'm work hospital Patna. = Name your workplace and city
+- Do you like your job?
+* Yes, I love it, but it's hard. | Yes, I'm love, but hard it. | Yes, love me, but hard. = Say you love it, but it is not easy
+
+== cando | A1 | Things I can do | Swim | Talk about free time and what you can do
++ swim = 🏊 to move through water with your arms and legs
++ sing = 🎤 to make music with your voice
++ dance = 💃 to move your body to music
++ play = to do a game or sport for fun
++ read = 📖 to look at words and understand them
++ listen = to use your ears with attention ; say: LIS-un. The t is silent.
++ watch = to look at something for some time, like a film
++ music = 🎵 songs and other sounds people enjoy
+> I [can|cans|am can|can to] swim = Say you know how to move in water
+> She [can't|don't can|cannot to|isn't can] drive a car = Say she does not know how to drive
+> Do you like [listening|listens|listened|to listening] to music? = Ask if someone enjoys songs
+> He plays cricket [with|for|at|by] his friends = Say who joins him in the game
+> I read [every|all|each of|many] night before bed = Say you read at night, seven days a week
+~ Before bed I read every night
+~ Every night I read before bed
+~ I read before bed every night
+~ Every night before bed I read
+! Can and can't
+After can, use the short form of the verb: I can swim, she can swim. No to, and no -s.
+Make a question by moving can to the front: Can you cook?
+After like and love, use -ing: I like reading. I love cooking.
+# Free time
+- Anu can sing very well. She sings at school every Friday.
+- Her brother Dev can't sing, but he can dance.
+- They both like watching films. On Sundays they watch one together.
+- Their mother likes reading. She reads two books every month.
+? When does Anu sing at school? = On Fridays | On Sundays | Every day | Never
+? What can Dev do? = Dance | Sing | Cook | Swim
+? What does their mother like? = Reading | Dancing | Films | Cooking
+
+== feelings | A1 | How I feel | Happy | Say how you feel and why
++ happy = 😊 feeling good
++ sad = 😢 feeling bad, maybe crying
++ angry = 😠 what you are when someone does something bad to you
++ afraid = 😨 what you are when you see something dangerous
++ hot = 🥵 like fire or the sun
++ cold = 🥶 like ice or snow
++ sick = 🤢 not well
++ sleepy = 😴 wanting to go to bed
+> I [am|have|do|is] very happy today = Tell someone you feel great
+~ Today I am very happy
+> Why [are|is|do|does] you sad? = Ask for the reason someone feels bad
+> He is afraid [of|from|to|with] dogs = Say that dogs frighten him
+> It [is|are|has|does] very cold in here = Say the room needs a heater
+> She feels [better|good than|more well|best] now = Say she was ill, but not any more
+~ Now she feels better
+! Feelings use be
+In English you are hungry, are cold, are afraid. Say "I am cold". Do not say "I have cold".
+"I have a cold" is different. It means you are ill, with a runny nose.
+Use because to give the reason: I am happy because it is my birthday.
+@ A friend at the door
+- Hi. Are you all right?
+* Not really. I feel sick. | Not really. I am feel sick. | Not really. I have sick. = Say no, you are unwell
+- Oh no. Do you want some water?
+* Yes, please. I'm very thirsty. | Yes, please. I have thirsty. | Yes, thank. I'm very thirst. = Accept, and say you want to drink
+- Here you are. Sit down.
+* Thank you. You are very kind. | Thank you. You very kindly. | Thank you. You have kind. = Thank them and say something nice
+
+== transport | A2 | Getting around | Ticket | Travel by bus, train and taxi
++ ticket = 🎫 a paper or code that lets you travel or enter
++ platform = the place where you stand to get on a train
++ journey = the time when you go from one place to another ; say: JUR-nee
++ traffic = 🚦 all the cars and buses on the road
++ miss = to be too late for a bus or train
++ far = a long way away
++ fast = moving with great speed
++ return ticket = it lets you go to a place and come back
+> How long does it [take|need|make|have] to get there? = Ask about the travel time
+> You [need to|need|needs to|needing to] change trains at Nagpur = Tell someone that one train is not enough
+~ At Nagpur you need to change trains
+> The bus is [slower|slow|more slow|slowest] than the metro = Compare the speed of the bus and the metro
+> I got [off|out of|down|away] the bus at the wrong stop = Say you left the bus in the wrong place
+> Is there [anything|something to|a thing|any] cheaper? = Ask for a lower price
+! Get on, get off, get in, get out
+Get on and off a bus, a train or a plane, where you can stand and walk.
+Get in and out of a car or a taxi.
+We go by bus, by car and by train, but on foot.
+@ At the ticket window
+- Next, please. Where to?
+* Two tickets to Mysore, please. | Two ticket for go Mysore. | To Mysore tickets are two. = Ask for 2 tickets to Mysore
+- Single or return?
+* Return, please. When is the next train? | Return, please. When the next train is? | Return, please. What hour next train? = Choose there and back, and ask about the time
+- At 10:20, from platform four.
+* Great. How long does it take? | Great. How much time it takes? | Great. How long it is take? = Ask about the length of the trip
+
+== cooking | A2 | Cooking and eating out | Recipe | Follow a recipe and talk about food
++ recipe = 📝 instructions for making a dish ; say: RES-uh-pee
++ cut = to use a knife to divide something ; The past form is the same.
++ boil = to heat water until it bubbles
++ spicy = 🌶️ having a strong, hot taste
++ sweet = tasting like sugar or honey
++ delicious = tasting very good ; say: di-LISH-us
++ bill = the paper that tells you what to pay after a meal
++ vegetarian = 🥗 a person who does not eat meat
+> First, [cut|cuts|cutting|to cut] the onions = Give the first step of a recipe
+~ Cut the onions first
+> Don't put too [much|many|lot|more] salt in it = Warn a cook about salt
+> There isn't [enough|too|much of|plenty] rice for everyone = Say you need more rice
+> This soup tastes [delicious|deliciously|deliciousness|the delicious] = Praise the soup
+> Could we have the [bill|cheque it|money|pay], please? = Ask to pay at the end of a meal
+! Giving instructions
+Start with the verb: Cut the onions. Add the salt. Don't stir it.
+Show the order with first, then, after that and finally.
+Too much is more than you want. Enough is the right amount: There is enough water.
+# Lemon rice
+- First, boil two cups of rice and let it get cold.
+- Then heat some oil in a pan and add peanuts, green chillies and a little turmeric.
+- After one minute, turn off the heat and add the juice of two lemons.
+- Finally, mix everything with the rice and add salt. It is better after ten minutes.
+? What do you do with the rice before you mix it? = Let it get cold | Fry it | Add lemon to it | Wash it twice
+? When do you add the lemon juice? = After you turn off the heat | Before the peanuts | With the rice in the water | At the very start
+? What does the writer advise at the end? = Wait ten minutes | Eat it at once | Add more oil | Boil it again
+
+== phone | A2 | Phones and messages | Message | Call, write and leave messages
++ message = 💬 words you send to someone
++ call = to speak to someone by phone
++ answer = to speak when someone asks you or phones you ; say: AN-ser. The w is silent.
++ battery = 🔋 it gives your phone power
++ password = secret letters and numbers that open an account
++ charge = to fill a phone with power
++ turn off = to stop a machine or a light
++ lend = to give something for a short time
+> Can I [borrow|lend|loan me|lent] your charger? = Ask to use someone's charger for a while
+> I'll call you [back|again to|return|behind] in ten minutes = Promise to phone someone 10 minutes from now
+~ In ten minutes I'll call you back
+> My phone [has died|is die|have died|dying] = Say the battery is empty
+> I'm sorry, you have the [wrong|bad|false|mistake] number = Tell a caller they reached the wrong person
+> Could you [tell|say|speak|talk] him I called? = Ask someone to pass on your message
+! On the phone
+Say "This is Priya" or "It's Priya", not "I am Priya".
+Borrow means take for a short time. Lend means give for a short time: Can I borrow your pen? Can you lend me your pen?
+Say goodbye before you end the call: Thanks for calling. Bye!
+@ Leaving a message
+- Hello?
+* Hi, this is Kabir. Is Maya there? | Hi, I am Kabir here. Maya is? | Hi, here Kabir. Maya there is? = Say who you are and ask for Maya
+- I'm afraid she's out. Can I take a message?
+* Yes, could you ask her to call me back? | Yes, could you ask she call to me? | Yes, you ask her call me behind? = Ask that Maya phones you
+- Sure. Does she have your number?
+* I think so, but I'll give it to you again. | I think, but I give again you it. | I am think so, but give you. = Say probably, and offer the number
+
+== school | A2 | School and learning | Exam | Talk about studies and rules
++ exam = 📝 an important test at school
++ subject = something you study, like history or science
++ homework = work a teacher gives you to do after school ; No plural.
++ easy = not hard
++ difficult = not simple to do
++ pass = to do well enough in a test
++ fail = to not do well enough in a test
++ practice = doing something many times to get good at it
+> I'm good [at|in to|on|with] science = Say science is a strong subject for you
+> We [have to|has to|must to|having to] wear a uniform = Tell a visitor about a school rule
+> She has [studied|study|studying|studies] English for two years = Say she began English two years ago and still does it
+~ For two years she has studied English
+> You don't have to [come|came|coming|to come] tomorrow = Say tomorrow is optional
+~ Tomorrow you don't have to come
+> He speaks English very [well|good|goodly|nice] = Praise the way he speaks
+! Good or well?
+Good describes a thing or a person: a good student, good English.
+Well describes how you do something: She sings well. He plays well.
+Most of these words end in -ly: quick, quickly; careful, carefully. But fast and hard do not change: He works hard.
+# Advice from a teacher
+- Many students read their notes again and again before an exam. It feels useful, but it does not work very well.
+- Try this instead. Close the book and write down everything you remember. Then open it and check.
+- Do this for twenty minutes every day. It is harder than reading, and that is why it works.
+? What do many students do before an exam? = Read their notes many times | Write their own questions | Sleep more | Study in groups
+? What does the teacher tell them to do first? = Close the book | Read faster | Buy a new book | Ask a friend
+? Why does the teacher's method work? = Because it is harder | Because it is quicker | Because it is fun | Because it needs no book
+
+== people | A2 | Describing people | Friendly | Say what people look like and are like
++ tall = 📏 more than normal in height
++ thin = not fat
++ young = having lived for only a few years
++ friendly = kind and easy to talk to
++ shy = nervous with new people
++ funny = making you laugh
++ clever = quick to learn and understand
++ polite = having good manners
+> What does she look [like|as|for|how]? = Ask about someone's face, hair and height
+> What [is he|does he|he is|has he] like? = Ask about someone's character
+> He has [long hair|the long hairs|hairs long|a long hair] = Describe a man's hair
+> My sister is [taller|tall|more tall|tallest] than me = Compare your height with your sister's
+> She is the girl [who|which|what|she] sits next to me = Explain which girl you mean
+! Look like, be like, like
+What does he look like? asks about the outside: He's tall and has a beard.
+What is he like? asks about character: He's kind and funny.
+What does he like? asks about his tastes: He likes football.
+@ Finding someone at the airport
+- I'm meeting your cousin today. What does she look like?
+* She's tall and has short black hair. | She looks tall and short black hairs. | She like tall with hair black short. = Say tall, short black hair
+- All right. What is she like?
+* She's very friendly, but a bit shy at first. | She likes friendly, but shy bit. | She very friend, but at first shy. = Say she is nice but quiet when you meet her
+- How will I know it's her?
+* She'll be wearing a yellow jacket. | She be wearing yellow a jacket. | She wears yesterday a yellow jacket. = Tell them what clothes to look for
+
+== working | B1 | Life at work | Colleague | Talk about your job, duties and problems
++ colleague = a person who works with you ; say: KOL-eeg
++ salary = the money you get each month for your work
++ employer = the person or company you work for
++ promotion = a move to a better position in a company
++ quit = to leave a job
++ skill = something you learned to do well
++ overtime = extra hours you work after the normal ones
++ part-time = for only some hours of the day or week
+> I'm responsible [for|of|to|about] training new staff = Say that teaching new people is your duty
+> She was offered a job, but she turned it [down|off|out|away] = Say she refused the job
+> I'm used to [working|work|worked|be working] at night = Say night work is normal for you now
+> If I were you, I [would|will|am|had] ask for a raise = Advise a friend to request more pay
+~ I would ask for a raise if I were you
+> He asked me [to stay|stay|staying|that I stay to] late = Report his request: "Please stay late"
+! Used to and be used to
+I used to work at night means I did it in the past, but not now.
+I'm used to working at night means it is normal for me. After be used to, use the -ing form.
+I'm getting used to it means it is slowly becoming normal.
+@ Talking to your manager
+- You wanted to see me?
+* Yes, do you have a minute? It's about my hours. | Yes, have you minute? It's for my hour. | Yes, you must hear about hours. = Ask for a moment and name the topic
+- Of course. What's the problem?
+* I've worked overtime every week this month, and I'm exhausted. | I work overtime every week since month, and I exhausted. | I'm working overtime all weeks, and exhausting. = Explain about the extra hours and say you are very tired
+- I didn't realize. What would help?
+* Could we share the late shifts more evenly? | Could we to share late shifts evenly more? | You give late shifts to others. = Suggest politely that everyone does some late work
+
+== tech | B1 | Technology in daily life | Online | Explain how things work and what goes wrong
++ device = a phone, computer or other small machine
++ screen = the flat part of a phone or computer that shows pictures
++ download = to copy something from the internet to your phone
++ search = to look for something carefully
++ privacy = the right to keep your life and information to yourself
++ addicted = unable to stop doing something ; Followed by to.
++ useful = helping you to do something
++ solve = to find the answer to a problem
+> The phone [that|who|what|where] I bought last week has stopped working = Explain which phone has the problem
+> It's used for [charging|charge|to charge|charged] small batteries = Explain what a small machine does
+> You can't log in [without|unless|except|if not] a password = Say a password is necessary
+~ Without a password you can't log in
+> My laptop is being [repaired|repair|repairing|to repair] = Say someone is fixing your computer now
+> I spend too much time [looking|to look|look|on look] at my phone = Admit a bad phone habit
+! Who, which, that, where
+These words add information about a person, thing or place.
+Who is for people: the man who fixed my phone. Which is for things. That can be used for both.
+Where is for places: the shop where I bought it.
+You can leave the word out when another subject follows: the phone I bought.
+# One evening a week
+- Last year the Fernandes family noticed that nobody talked at dinner. Everyone was looking at a screen.
+- They made a rule. On Wednesdays all phones go into a kitchen drawer from six until bedtime.
+- The first week was awful. Their son said he felt "like a fish without water".
+- By the third week, however, they were playing cards, and now it is the evening that he looks forward to most.
+? Why did the family make the rule? = They had stopped talking at dinner | A phone was broken | The internet was expensive | Their son failed an exam
+? How did the son feel at first? = Very uncomfortable | Excited | Proud | Bored by cards
+? What changed by the third week? = They enjoyed the evening together | They ended the rule | They bought new phones | They ate earlier
+
+== nature | B1 | The environment | Pollution | Discuss problems and solutions
++ pollution = dirty air, water or land caused by people
++ recycle = ♻️ to use old paper, glass or plastic again
++ waste = things you throw away because you do not need them
++ protect = to keep something safe
++ destroy = to damage something so badly that it is gone
++ climate = the usual weather of a place over many years ; say: KLY-mut
++ energy = the power that makes machines and lights work
++ reduce = to make something smaller or less
+> We should use [less|fewer|little|few] water = Advise people to save water
+> The [more|most|much|many] we drive, the dirtier the air gets = Link driving with dirty air
+> If everyone recycled, there [would be|will be|is|were] less waste = Imagine a world where all people recycle
+~ There would be less waste if everyone recycled
+> Forests are being [destroyed|destroy|destroying|destroys] to make space for farms = Say what is happening to forests
+> We need to do something [before|until|while|by] it's too late = Call for action soon
+! Less and fewer
+Use less for things you cannot count: less water, less traffic.
+Use fewer for things you can count: fewer cars, fewer plastic bags.
+Too and enough: The river is too dirty to swim in. The water is not clean enough to drink.
+@ A meeting of neighbours
+- There's rubbish all over the park again. What can we do?
+* How about putting in more bins? | How about put more bins in? | What about to put more bins? = Suggest extra bins
+- The city says it has no money.
+* We could collect some money ourselves. | We could to collect money us. | We can collecting some money ourself. = Suggest that the neighbours pay
+- And who would empty them?
+* If we took turns, it would only be once a month each. | If we would take turns, it is one month. | If we take turn, it was once in month. = Say that sharing makes the work small
+
+== friends | B1 | Friends and relationships | Trust | Talk about people, arguments and trust
++ trust = to believe that someone is honest
++ argue = to speak angrily because you do not agree
++ apologize = to say sorry ; Also spelled apologise in British English.
+~ apologise
++ relationship = the way two people feel and act towards each other
++ honest = telling the truth ; say: ON-ist. The h is silent.
++ lonely = sad because you are not with other people
++ in common = shared by two people, like the same interests
++ fall out = to stop being friends after an argument
+> We have known each other [since|for|from|during] we were six = Say when your friendship began
+~ Since we were six we have known each other
+> He told me he [was|is being|be|has] sorry = Report these words: "I am sorry"
+> She's someone I can really rely [on|in|to|at] = Say you trust her to help
+> We don't see each other as [often|many|usual|lots] as we used to = Say you meet less than before
+> I wish we [lived|live|living|will live] in the same city = Say the distance makes you sad
+! Reported speech, first steps
+"I am tired." He said he was tired. "I like it." She said she liked it.
+Say has no person after it: He said he was busy. Tell needs one: He told me he was busy.
+For requests use ask and to: She asked me to wait.
+# Two old friends
+- Tara and Lena fell out over something small: Lena forgot Tara's birthday.
+- Tara did not say that she was hurt. She simply stopped answering messages, and the silence lasted two years.
+- Then Lena sent a postcard with four words on it: "I miss your laugh."
+- They met the next day. "We should have talked at the beginning," Tara says. "It would have taken five minutes."
+? Why did the friends stop talking? = A forgotten birthday | A lost postcard | An unkind joke | A move to another city
+? What did Tara do wrong, in her own opinion? = She did not talk about it | She wrote an angry message | She laughed at Lena | She forgot a date
+? What ended the silence? = A short postcard | A birthday party | A phone call from Tara | A meeting at work
+
+== debate | B2 | Arguing a point | On the contrary | Build an argument and answer the other side
++ convince = to make someone believe something
++ assume = to think something is true without checking
++ controversial = causing strong public disagreement
++ essential = completely necessary
++ exaggerate = to make something sound bigger or worse than it is ; say: ig-ZAJ-uh-rate
++ on the contrary = used to say that the opposite is true
++ acknowledge = to accept that something is true
++ compelling = so strong or interesting that people accept it
+> [Despite|Although|However|Even] the cost, the plan is worth supporting = Defend a plan that is expensive
+~ The plan is worth supporting despite the cost
+> It is not the price [that|what|who|it] worries me, but the quality = Stress that quality is your real concern
+> There is no point in [arguing|argue|to argue|argued] about it = Say an argument would achieve nothing
+> The law should [have been|have be|has been|had being] changed years ago = Criticize a delay in changing the law
+> [Even if|Even|As if|In case] we started today, it would take a decade = Say that ten years is the minimum, whatever happens
+~ It would take a decade even if we started today
+! Giving ground, then winning it
+Accept part of the other view first: Admittedly, it is expensive. It is true that some people will lose out.
+Then turn: Even so, That said, Nevertheless.
+Despite and in spite of take a noun or -ing: despite the rain, despite being tired. Although takes a full clause.
+@ Should the centre be car-free?
+- Banning cars will kill the shops. Nobody will come.
+* I see why you'd assume that, but other cities found the opposite. | I see why you assume, but other cities are opposite found. | You assume wrong, other cities. = Accept the worry, then say other places had a different result
+- Those cities have excellent trains. We don't.
+* Fair enough. That's an argument for better trains, though, not for more cars. | Fair enough. It's argue for better trains, not cars more. | That's fair, so I am winning. = Accept the point about trains and turn it to your side
+- And what about people who can't walk far?
+* They would need an exception, and I'd insist on that. | They need except, and I'd insist that. | They would to have exception, I insist it. = Agree that some people need special treatment
+
+== economy | B2 | Money and the economy | Afford | Discuss prices, savings and choices
++ afford = to have enough money for something
++ debt = money that you owe ; say: DET. The b is silent.
++ invest = to use money now so that you get more later
++ income = the money a person receives regularly
++ inflation = a general rise in prices over time
++ profit = the money a business keeps after paying its costs
++ demand = how much people want to buy something
++ be better off = to have more money or a better situation than before
+> Prices have [risen|raised|rose|been risen] by a third in five years = Say things cost 33% more than five years ago
+~ In five years prices have risen by a third
+~ Prices have risen in five years by a third
+> We can't afford [to move|moving|move|to moving] house this year = Say you do not have the money for a new home
+~ This year we can't afford to move house
+> The company is expected [to announce|announcing|announce|to announcing] a loss = Give the general prediction about a company's results
+> She would rather [save|to save|saving|saved] than borrow = Give her preference between two ways to pay
+> Had I known the price, I [would have|will have|had|would] waited = Say you bought too early because you did not know the cost
+! Rise and raise
+Rise has no object: Prices rose. The sun rises. Its forms are rise, rose, risen.
+Raise needs an object: They raised prices. Its forms are raise, raised, raised.
+By shows the difference: up by 5%. To shows the new level: up to 5%.
+# The cheap boots
+- A good pair of boots costs a hundred dollars and lasts ten years. A cheap pair costs thirty and falls apart in one winter.
+- Someone who can only ever find thirty dollars will spend three hundred over the same ten years, and still have wet feet.
+- The idea explains why being poor is expensive. Small loans, late fees and repairs all follow the same pattern.
+- It also shows why advice such as "just save more" often misses the point.
+? What is the main point? = Having little money can cost more in the end | Boots are too expensive | People should buy cheap things | Saving is always possible
+? How much would the poorer person spend in ten years? = Three hundred dollars | A hundred dollars | Thirty dollars | Ten dollars
+? What does the writer think of "just save more"? = It ignores the real problem | It is excellent advice | It works for boots | It is a joke
+
+== emotions | B2 | Reading people | Overwhelmed | Describe feelings and guess at reasons
++ overwhelmed = feeling that there is too much to deal with
++ relieved = glad that something bad did not happen
++ reluctant = not wanting to do something
++ frustrated = annoyed because you cannot do what you want
++ sensitive = easily hurt, or quick to notice other people's feelings
++ cheer up = to start to feel happier
++ hold back = to stop yourself from showing or saying something
++ bottle up = to hide strong feelings for a long time
+> She must [have been|be been|had been|has been] exhausted after the flight = Make a confident guess about how she felt
+~ After the flight she must have been exhausted
+> He can't [have|has|had|be] seen the message, or he would have replied = Reason that he did not read it
+> You look as [if|that|like|than] you haven't slept = Comment on someone's tired face
+> I can't help [worrying|worry|to worry|worried] about him = Say you worry even though you try not to
+> The news left her [speechless|speechlessly|to speechless|speechlessness] = Say she was too surprised to talk
+! Guessing about the past
+Must have: I am almost sure it happened. She must have missed the bus.
+Might have or could have: it is possible. He might have forgotten.
+Can't have: I am almost sure it did not happen. They can't have left, their coats are here.
+Should have is not a guess. It is criticism or regret.
+@ A quiet flatmate
+- Have you noticed how quiet Sam has been?
+* Yes, he must have had bad news. | Yes, he must had bad news. | Yes, he should have bad news. = Give a confident guess about the reason
+- I asked, but he said he was fine.
+* He tends to bottle things up. Let's give him some time. | He tends bottle up things. Give time him. | He is tend to bottle. Let give some time. = Say he hides his feelings, and suggest waiting
+- Should I ask him again tonight?
+* You could invite him for a walk instead. It's easier to talk outside. | You could inviting him to walk instead. Is easy talk outside. | You can invited him instead a walk. = Suggest a walk, with a reason
+
+== hedging | C1 | Careful claims | Arguably | Say exactly how sure you are
++ arguably = possibly, in the opinion of some people
++ allegedly = according to claims that have not been proved
++ plausible = reasonable and likely to be true
++ tentative = not certain, and open to change
++ inherent = existing as a natural part of something
++ scrutiny = careful and detailed examination
++ caveat = a warning that something has limits ; say: KAV-ee-at
++ to a certain degree = partly, but not totally
+> The results [would appear|appear like|would appearing|are appeared] to support the theory = Report support very cautiously
+> There is every [likelihood|likely|like|likeliness that] of a delay = Say a delay is very probable
+> It could be argued [that|what|which|for] the policy failed = Introduce a criticism without owning it
+> [Were|Was|If|Would] the data to change, so would our view = Say formally that new data could change your mind
+> The figures should be treated with [caution|cautious|cautiously|cautioning] = Warn readers not to trust the numbers too much
+! Degrees of certainty
+Strong: This demonstrates, clearly, there is no doubt that.
+Medium: This suggests, tends to, is likely to.
+Weak: This may indicate, could conceivably, it is possible that.
+Match the verb to your evidence. One small study suggests. It does not prove. Two hedges in one sentence are usually one too many.
+# The trouble with certainty
+- Experts who appear on television are rarely the ones who say "it depends". Programmes prefer a firm forecast, however often it turns out to be wrong.
+- One long study of political predictions found that the best-known commentators did little better than chance, and that confidence was a poor guide to accuracy.
+- The forecasters who did well shared a habit. They changed their minds in small steps as new facts arrived.
+- They were, in short, less entertaining and more useful.
+? Why are cautious experts seldom on television? = Programmes want clear predictions | They charge too much | They dislike cameras | Their forecasts are wrong
+? What did the study find about confidence? = It did not show who was right | It improved accuracy | Viewers disliked it | Only experts had it
+? What did good forecasters do? = Adjust their views gradually | Refuse to predict | Keep to their first opinion | Copy famous commentators
+
+== collocations | C1 | Words that belong together | Heavily | Choose the partner word a native speaker expects
++ bitterly = very strongly, with words such as disappointed or cold
++ deeply = very strongly, with words such as concerned or grateful
++ utterly = completely, often with something negative
++ foregone conclusion = a result that is certain before it happens
++ vested interest = a personal reason to want a certain result
++ vicious circle = a problem that causes another, which makes the first one worse
++ raise awareness = to make more people know about an issue
++ draw a distinction = to show how two things are different
+> The proposal met with [fierce|tall|hotly|speedy] opposition = Say many people were angrily against the proposal
+> They reached a [compromise|solution to|deal of|middle] after ten hours = Say both sides gave way in the end
+~ After ten hours they reached a compromise
+> He is [highly|deeply|bitterly|heavily] qualified for the role = Say his qualifications are excellent
+> The storm caused [widespread|far wide|broad|spreading] damage = Say many areas were damaged
+> The committee will [conduct|make|do up|perform out] an inquiry = Say formally that a group will investigate
+! Why "strong rain" sounds wrong
+Many words have fixed partners. Rain is heavy, wind is strong, and a smoker is heavy too.
+Grammar cannot tell you which. You learn them as pairs, so write down the pair and not the single word.
+Common families: highly likely, highly skilled; deeply rooted, deeply hurt; utterly ridiculous, utterly exhausted.
+@ After the vote
+- So the council rejected it. Were you surprised?
+* Not really. It was a foregone conclusion. | Not really. It was a gone conclusion before. | Not really. It was concluded foregone. = Say everyone knew the result in advance
+- Really? I thought the mayor was in favour.
+* She was, but several members had a vested interest in stopping it. | She was, but several members invested in stopping interest. | She was, but members have interest vested stop it. = Explain that some people gained from a no
+- That's depressing.
+* It is, though the campaign did raise awareness. | It is, though the campaign rose the awareness. | It is, though the campaign did lift aware. = Agree, but mention one good effect
+
+== style | C1 | Emphasis and style | What matters is | Shape a sentence so the right part stands out
++ concise = saying a lot in few words
++ eloquent = using language beautifully and clearly
++ blunt = honest in a way that may seem rude
++ understatement = a description that makes something seem less than it is
++ irony = saying the opposite of what you mean, often as a joke ; say: EYE-ruh-nee
++ verbose = using more words than you need
++ juxtapose = to put two things side by side to show a contrast ; say: juk-stuh-POHZ
++ get to the point = to say the important thing without delay
+> What we need [is|are|be|it is] a clear decision = Stress that a decision is the thing you lack
+> It was only then [that|when|which|as] she understood = Stress the moment of understanding
+> [Little|Few|Small|Less] did they know what was coming = Say formally that they had no idea about the future
+> So [loud was|was loud|loud is|loudly was] the music that we left = Stress how loud it was
+> All I [did was|did is to|do was|was did] ask a question = Defend yourself: you only asked something
+! Moving the weight
+English puts new or important information at the end. Compare "The dog broke it" with "It was broken by the dog".
+What-sentences point forward: What surprised me was the silence.
+It-sentences pick out one part: It was Maria who called.
+Use one of these where it counts. In every line, the effect disappears.
+# Cutting
+- The first draft of a text is the writer explaining the subject to himself. The reader is not in the room yet.
+- That is why the opening paragraph can so often be deleted. It is the sound of someone clearing his throat.
+- What remains after a second and third cut may be half as long. It will not feel like half the work, because the reader now does none of it.
+- Brevity, in other words, is a form of courtesy.
+? What does the writer say about first drafts? = They are written for the writer | They are usually best | They should be long | They need no opening
+? What is an opening paragraph compared to? = Clearing one's throat | Entering a room | Cutting cloth | A polite greeting
+? What does the last line mean? = Being brief is polite to readers | Short texts are rude | Politeness takes time | Courtesy needs many words
+
+== society | C1 | Ideas and society | Paradox | Follow and discuss abstract arguments
++ paradox = a situation with two parts that seem impossible together
++ autonomy = the freedom to make your own decisions
++ disparity = an unfair difference between groups
++ legitimate = fair and acceptable, or allowed by law ; say: li-JIT-uh-mut
++ foster = to help something to develop
++ hinder = to make progress more difficult
++ incentive = something that encourages you to act
++ unintended = not planned
+> However [good|well|best|goodness] the intention, the result was harmful = Say that a kind aim did not prevent damage
+~ The result was harmful however good the intention
+> The scheme led to prices [rising|to rise|rose|rise] sharply = Say what happened to prices because of the scheme
+> There is no denying [that|what|it|of] cities attract talent = State something as beyond doubt
+> The benefits are, at [best|good|better|the good], temporary = Say that short-term gain is the most you can expect
+> [Far|Away|Long|Much] from solving the problem, it made matters worse = Say the action had the opposite effect
+! Following an abstract argument
+Look for the skeleton: claim, reason, example, limit. The example is not the claim.
+Notice pointing words. This trend, such a view and the latter tell you what is being discussed.
+Nouns carry the ideas in formal writing: people disagree becomes disagreement; prices rose becomes a rise in prices.
+# The cobra effect
+- A story, possibly invented, tells of a city troubled by cobras. The government offered a reward for every dead snake.
+- At first the numbers fell. Then someone realized that cobras were easy to breed.
+- When the officials discovered the farms, they ended the reward, and the breeders released their worthless snakes into the streets.
+- Whether or not it happened, the tale survives because the pattern is familiar. Pay for a number, and you will get the number.
+? What does the story illustrate? = Rewards can have unintended results | Snakes are dangerous | Governments should breed cobras | Numbers always fall
+? What does the writer say about the truth of the story? = It may not be true | It is well documented | It happened recently | It was proved false
+? What does the last sentence suggest? = People will aim at the measure, not the goal | Numbers are more useful than snakes | Paying people never works | Rewards should be bigger

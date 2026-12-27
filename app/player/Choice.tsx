@@ -14,7 +14,7 @@ export function Choice({ step, answered, onAnswer }: StepProps<'choice'>) {
     onAnswer({ ok, message: ok ? undefined : step.why })
   }
   useEffect(() => {
-    const key = (e: KeyboardEvent) => { const n = Number(e.key); if (n >= 1 && n <= step.options.length) pick(n - 1) }
+    const key = (e: KeyboardEvent) => { if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]')) return; const n = Number(e.key); if (n >= 1 && n <= step.options.length) pick(n - 1) }
     window.addEventListener('keydown', key)
     return () => window.removeEventListener('keydown', key)
   })

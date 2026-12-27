@@ -1,12 +1,13 @@
 import type { Mock } from '../core/types'
 
 /**
- * Practice tests. In every question the first option is the right one; the app mixes the order.
+ * Practice tests. The first option is the right one; the app mixes the order.
+ * `typed` lists every answer that counts, and `build` has the tiles in the right order.
  * In a listening part, `a` and `b` are the two speakers.
  */
 export const MOCKS: Mock[] = [
   {
-    id: 'ielts-1', course: 'ielts', title: 'IELTS practice test 1', about: 'All four parts, about 65 minutes',
+    id: 'ielts-1', course: 'ielts', title: 'IELTS practice test 1', about: 'All four parts, about 90 minutes',
     parts: [
       {
         kind: 'listen', minutes: 7, title: 'Volunteering at a city farm', intro: 'A student phones a city farm about volunteering.',
@@ -37,6 +38,31 @@ export const MOCKS: Mock[] = [
         ],
       },
       {
+        kind: 'listen', minutes: 5, title: 'Joining a library', intro: 'A man joins a library. Complete the form. Write one word or a number for each answer.',
+        lines: [
+          'a: Hello, I would like to join the library, please.',
+          'b: Certainly. I just need a few details. What is your surname?',
+          'a: Fenwick. That is F, E, N, W, I, C, K.',
+          'b: Thank you. And your address?',
+          'a: Sixteen, no, sorry, we have just moved. It is sixty Garden Street.',
+          'b: Garden Street, lovely. Do you have something that shows your address? A bank statement, for example?',
+          'a: I have my driving licence. Is that all right?',
+          'b: The licence is perfect. Now, membership is free, but if you would like to borrow films there is a charge of four pounds a year.',
+          'a: Yes, I will take that as well.',
+          'b: Fine. You can borrow up to twelve books at a time, and keep them for three weeks.',
+          'a: Great. Do you have any events for children?',
+          'b: We do. There is a story hour every Tuesday at ten. It used to be on Mondays.',
+        ],
+        questions: [
+          { q: 'Surname', typed: ['Fenwick'] },
+          { q: 'Address: ... Garden Street', typed: ['60', 'sixty'] },
+          { q: 'Proof of address: driving ...', typed: ['licence', 'license'] },
+          { q: 'Yearly cost of borrowing films, in pounds', typed: ['4', 'four', '£4', '4 pounds', 'four pounds'] },
+          { q: 'Books at one time: up to ...', typed: ['12', 'twelve', '12 books', 'twelve books'] },
+          { q: 'Day of the story hour', typed: ['Tuesday', 'Tuesdays'] },
+        ],
+      },
+      {
         kind: 'read', minutes: 10, title: 'Forests the size of a tennis court',
         text: [
           'A forest usually brings to mind something vast. Yet in cities from Tokyo to Paris, a growing number of forests cover no more ground than a tennis court. They are planted on school fields, beside car parks and along railway lines.',
@@ -52,6 +78,18 @@ export const MOCKS: Mock[] = [
           { q: 'Why are the trees planted close together?', options: ['So that they grow upwards quickly', 'So that they need no water', 'To keep animals out', 'To save money on soil'] },
           { q: 'What attracts councils to these forests?', options: ['They need little care after a few years', 'They can be sold for timber', 'They cost nothing to plant', 'They never lose any trees'] },
           { q: 'What is the ecologist\'s point in the last paragraph?', options: ['Small forests cannot replace large ones', 'Small forests are a waste of time', 'Large forests should be cut down', 'Children prefer small forests'] },
+        ],
+      },
+      {
+        kind: 'write', minutes: 20, words: 150, title: 'Writing Task 1',
+        task: ['The table shows the number of visitors, in thousands, to four attractions in one city in 2015, 2020 and 2025.', 'Summarise the information by selecting and reporting the main features, and make comparisons where relevant.'],
+        table: [['Attraction', '2015', '2020', '2025'], ['Castle', '420', '150', '510'], ['Art museum', '310', '120', '305'], ['Zoo', '280', '160', '190'], ['River tours', '90', '40', '240']],
+        checklist: ['My first sentence paraphrases the task', 'I gave an overview of the main changes', 'I used exact figures from the table', 'I compared, and did not list every number', 'I gave no opinions or reasons'],
+        model: [
+          'The table compares how many people visited four attractions in one city in 2015, 2020 and 2025.',
+          'Overall, visitor numbers fell sharply at every attraction in 2020 and then recovered, although not equally. The castle remained the most popular place in the first and last years, while river tours showed by far the strongest growth.',
+          'In 2015, the castle attracted 420,000 visitors, compared with 310,000 at the art museum and 280,000 at the zoo. Five years later the figures for the castle and the museum had dropped by more than half, to 150,000 and 120,000. The zoo lost fewer visitors and, with 160,000, was briefly the leading attraction.',
+          'By 2025, the castle had passed its earlier level and reached 510,000. The museum had returned almost exactly to where it began, at 305,000. By contrast, the zoo rose only slightly, to 190,000. River tours, the least popular choice in 2015 with 90,000 customers, climbed to 240,000 and overtook the zoo.',
         ],
       },
       {
@@ -79,7 +117,7 @@ export const MOCKS: Mock[] = [
     ],
   },
   {
-    id: 'ielts-2', course: 'ielts', title: 'IELTS practice test 2', about: 'All four parts, about 45 minutes',
+    id: 'ielts-2', course: 'ielts', title: 'IELTS practice test 2', about: 'All four parts, about 90 minutes',
     parts: [
       {
         kind: 'listen', minutes: 7, title: 'Renting a room', intro: 'A woman phones a landlord about a room to rent.',
@@ -113,6 +151,34 @@ export const MOCKS: Mock[] = [
         ],
       },
       {
+        kind: 'listen', minutes: 5, title: 'Lost property', intro: 'A woman has lost a bag on a train. Complete the form. Write one word or a number for each answer.',
+        lines: [
+          'a: Lost property, good morning.',
+          'b: Hello. I left my bag on a train yesterday evening.',
+          'a: I am sorry to hear that. Which train was it?',
+          'b: The five forty from Leeds to York.',
+          'a: And can you describe the bag?',
+          'b: It is a small backpack. It is dark green, with a leather strap.',
+          'a: Dark green. What was in it?',
+          'b: A book, an umbrella and my glasses. The glasses are what I really need.',
+          'a: I understand. Do you remember where you were sitting?',
+          'b: In coach B. I put the bag under the seat.',
+          'a: Let me have your name, please.',
+          'b: It is Marlow. M, A, R, L, O, W.',
+          'a: And a phone number?',
+          'b: It ends in two seven five. Shall I give you the whole number?',
+          'a: Yes, in a moment. If we find it, you can collect it from York station. We keep things for thirty days.',
+        ],
+        questions: [
+          { q: 'Train left Leeds at', typed: ['5:40', '5.40', '17:40', '17.40', '540', 'five forty', '5:40 pm'] },
+          { q: 'Colour of the bag: dark ...', typed: ['green', 'dark green'] },
+          { q: 'Most important thing in the bag', typed: ['glasses', 'the glasses', 'her glasses'] },
+          { q: 'Coach', typed: ['B', 'coach B'] },
+          { q: 'Surname', typed: ['Marlow'] },
+          { q: 'Lost things are kept for ... days', typed: ['30', 'thirty', '30 days', 'thirty days'] },
+        ],
+      },
+      {
         kind: 'read', minutes: 10, title: 'The other half of the night',
         text: [
           'Waking at two in the morning and lying awake for an hour is widely seen as a problem. According to the historian Roger Ekirch, our ancestors might have been surprised by our concern.',
@@ -143,6 +209,18 @@ export const MOCKS: Mock[] = [
         ],
       },
       {
+        kind: 'write', minutes: 40, words: 250, title: 'Writing Task 2',
+        task: ['In many countries, people are working from home more than in the past.', 'Do the advantages of this development outweigh the disadvantages?', 'Give reasons for your answer and include any relevant examples from your own knowledge or experience.'],
+        checklist: ['I answered the question: do the advantages outweigh the disadvantages?', 'I discussed both sides', 'Each paragraph has one main idea with an example', 'I linked ideas with words such as however and as a result', 'I checked verb endings, plurals and articles'],
+        model: [
+          'Over the past few years, working from home has changed from a rare privilege into an ordinary arrangement. Although it brings real problems, particularly for new employees, I believe that its benefits are greater.',
+          'The clearest drawback is isolation. Someone who joins a company and meets colleagues only on a screen has few chances to ask small questions or to learn by watching others. Managers may also find it harder to notice when a member of the team is struggling. In addition, not everybody has a suitable place to work. A young person sharing a flat with three others may be sitting on a bed with a laptop, which is good for neither health nor concentration.',
+          'Nevertheless, the advantages reach further. The most obvious is time. An employee who no longer travels for ninety minutes a day gains more than seven hours a week, which can be spent on sleep, exercise or family. Fewer journeys also mean less traffic and cleaner air for everyone, including those who still have to travel. Finally, remote work opens jobs to people who were often excluded from them, such as parents of small children, people with disabilities and those who live far from large cities.',
+          'It is also worth noting that most of the disadvantages can be reduced. Many firms now ask staff to come in on two or three days a week, so that new employees meet their colleagues and learn from them, while everyone keeps some of the freedom.',
+          'In conclusion, working from home can be lonely and is not equally comfortable for all. However, the time it saves and the opportunities it creates make it, on balance, a positive development.',
+        ],
+      },
+      {
         kind: 'speak', title: 'Speaking',
         prompts: [
           { q: 'Let\'s talk about where you live. What do you like about your area?', seconds: 30, model: 'What I like most is that everything is close. I can walk to the market, the gym and the metro in ten minutes. It does get noisy in the evening, but you get used to it.' },
@@ -155,8 +233,70 @@ export const MOCKS: Mock[] = [
     ],
   },
   {
-    id: 'toefl-1', course: 'toefl', title: 'TOEFL practice test 1', about: 'All four sections, about 25 minutes',
+    id: 'ielts-gt', course: 'ielts', title: 'General Training writing', about: 'Task 1, a letter, 20 minutes',
     parts: [
+      {
+        kind: 'write', minutes: 20, words: 150, title: 'Writing Task 1: a letter',
+        task: ['You recently stayed with a friend in another city. After you returned home, you found that you had left something important in the guest room.', 'Write a letter to your friend. In your letter: thank your friend for the visit; describe what you left and where it might be; suggest how you could get it back.', 'Begin your letter: Dear ...'],
+        checklist: ['I covered all three points', 'The tone is friendly, as it is a letter to a friend', 'Each point has its own paragraph', 'I used a suitable ending, such as Best wishes', 'I checked verb endings, plurals and articles'],
+        model: [
+          'Dear Nadia,',
+          'Thank you so much for having me last weekend. I had a wonderful time, and I am still thinking about that walk along the harbour and your father\'s fish curry. You all made me feel completely at home.',
+          'I am afraid I have done something silly, though. When I unpacked last night, I realised that my small black hard drive was missing. It has all my photographs from the last two years on it, so I am a little worried. I was using it on Sunday evening, so it is probably on the desk in the guest room, or it may have fallen behind the bed. It is about the size of a phone and has a red sticker on one side.',
+          'If you find it, could you hold on to it for now? My cousin Imran will be in your city on Friday, and he could easily pick it up from your office. If that is awkward, I would be happy to pay for a courier.',
+          'Sorry to give you extra work. It is your turn to visit me next, and I promise to cook!',
+          'Best wishes,\nTomas',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'toefl-1', course: 'toefl', title: 'TOEFL practice test 1', about: 'All four sections, about 40 minutes',
+    parts: [
+      {
+        kind: 'read', minutes: 4, title: 'Complete the Words', text: ['Some words have lost their last letters. Each line stands for one letter. Type the missing letters or the whole word.', 'Honey is one of the few foods that almost never spoils. It contains very little (1) wa _ _ _, so bacteria cannot (2) gr _ _ in it. It is also slightly acidic, which (3) prov _ _ _ _ further protection. Jars found in (4) anc _ _ _ _ tombs are said to have been safe to eat after (5) thou _ _ _ _ _ of years. However, honey must be kept in a (6) cl _ _ _ _ container, because it takes in moisture from the (7) a _ _ around it.'],
+        questions: [
+          { q: 'wa _ _ _', typed: ['water', 'ter'] },
+          { q: 'gr _ _', typed: ['grow', 'ow'] },
+          { q: 'prov _ _ _ _', typed: ['provides', 'ides'] },
+          { q: 'anc _ _ _ _', typed: ['ancient', 'ient'] },
+          { q: 'thou _ _ _ _ _', typed: ['thousands', 'sands'] },
+          { q: 'cl _ _ _ _', typed: ['closed', 'osed'] },
+          { q: 'a _ _', typed: ['air', 'ir'] },
+        ],
+      },
+      {
+        kind: 'read', minutes: 4, title: 'Read in Daily Life',
+        text: [
+          'Campus Bikes: now easier to borrow',
+          'Starting September 2, students can unlock a bike with the campus app. The old plastic cards will stop working on September 30.',
+          'The first 45 minutes of every ride are free. After that, the cost is $1 for each half hour. Bikes must be returned to any marked rack, not only the one where you found them.',
+          'Helmets are not provided. You can buy one at the student store for $15, or borrow one for the semester by leaving a $10 deposit.',
+          'Report a damaged bike in the app and you will not be charged for that ride.',
+        ],
+        questions: [
+          { q: 'What will happen on September 30?', options: ['The plastic cards will stop working', 'The app will open', 'Rides will become free', 'The racks will be moved'] },
+          { q: 'How much does a ride of 30 minutes cost?', options: ['Nothing', '$1', '$2', '$10'] },
+          { q: 'Where can a bike be returned?', options: ['At any marked rack', 'Only where the ride began', 'At the student store', 'Outside any building'] },
+          { q: 'How can a student use a helmet without buying one?', options: ['By leaving a deposit', 'By showing the app', 'By paying $15', 'By returning a bike early'] },
+        ],
+      },
+      {
+        kind: 'read', minutes: 7, title: 'Paths that people make',
+        text: [
+          'Look across almost any college lawn and you will see a thin brown line where the grass has worn away. Planners call it a desire path: a route made not by design but by feet, usually because it is shorter than the paved one.',
+          'Desire paths appear surprisingly fast. A small number of walkers can weaken the grass, and once a faint trail is visible, others follow it, both because it is easier to walk on and because it signals that the shortcut works. The path then reinforces itself.',
+          'Designers have responded in different ways. Some see the paths as damage and block them with fences or bushes, often only to find a new trail around the obstacle. Others treat them as free information. A few campuses are said to have delayed laying sidewalks until students had worn their own routes into the grass, and then paved those.',
+          'The idea has spread beyond landscaping. Software designers speak of desire paths when users repeatedly employ a feature in a way nobody intended. In both cases the lesson is the same: what people actually do is often a better guide than what a plan expects of them.',
+        ],
+        questions: [
+          { q: 'What is a desire path?', options: ['A route worn by people walking', 'A paved road on a campus', 'A path planned by designers', 'A trail for wild animals'] },
+          { q: 'According to the passage, why do more people follow a faint trail?', options: ['It is easier and seems to work', 'Signs tell them to', 'The paved path is closed', 'They enjoy the view'] },
+          { q: 'The word "reinforces" is closest in meaning to', options: ['strengthens', 'hides', 'shortens', 'repairs'] },
+          { q: 'What often happens when a path is blocked?', options: ['People make a new one', 'People use the sidewalk', 'The grass grows back', 'The fence is removed'] },
+          { q: 'Why does the author mention software?', options: ['To show that the idea applies elsewhere', 'To argue against planning', 'To explain how maps are made', 'To describe a new kind of lawn'] },
+        ],
+      },
       {
         kind: 'listen', minutes: 6, title: 'A campus conversation', intro: 'A student talks to a librarian.',
         lines: [
@@ -181,19 +321,21 @@ export const MOCKS: Mock[] = [
         ],
       },
       {
-        kind: 'read', minutes: 7, title: 'Paths that people make',
-        text: [
-          'Look across almost any college lawn and you will see a thin brown line where the grass has worn away. Planners call it a desire path: a route made not by design but by feet, usually because it is shorter than the paved one.',
-          'Desire paths appear surprisingly fast. A small number of walkers can weaken the grass, and once a faint trail is visible, others follow it, both because it is easier to walk on and because it signals that the shortcut works. The path then reinforces itself.',
-          'Designers have responded in different ways. Some see the paths as damage and block them with fences or bushes, often only to find a new trail around the obstacle. Others treat them as free information. A few campuses are said to have delayed laying sidewalks until students had worn their own routes into the grass, and then paved those.',
-          'The idea has spread beyond landscaping. Software designers speak of desire paths when users repeatedly employ a feature in a way nobody intended. In both cases the lesson is the same: what people actually do is often a better guide than what a plan expects of them.',
-        ],
+        kind: 'listen', minutes: 3, title: 'Choose a Response', intro: 'Play each line once and choose the best reply.', lines: [],
         questions: [
-          { q: 'What is a desire path?', options: ['A route worn by people walking', 'A paved road on a campus', 'A path planned by designers', 'A trail for wild animals'] },
-          { q: 'According to the passage, why do more people follow a faint trail?', options: ['It is easier and seems to work', 'Signs tell them to', 'The paved path is closed', 'They enjoy the view'] },
-          { q: 'The word "reinforces" is closest in meaning to', options: ['strengthens', 'hides', 'shortens', 'repairs'] },
-          { q: 'What often happens when a path is blocked?', options: ['People make a new one', 'People use the sidewalk', 'The grass grows back', 'The fence is removed'] },
-          { q: 'Why does the author mention software?', options: ['To show that the idea applies elsewhere', 'To argue against planning', 'To explain how maps are made', 'To describe a new kind of lawn'] },
+          { q: 'Choose the best reply.', say: 'Do you know if the bookstore is still open?', options: ['I just saw them locking the door.', 'I bought two books there.', 'The store is next to the library.', 'Yes, I like reading.'] },
+          { q: 'Choose the best reply.', say: 'Would you mind sending me your notes from today?', options: ["Not at all. I'll do it tonight.", 'Yes, today is Monday.', "No, I didn't mind the class.", 'I sent a letter last week.'] },
+          { q: 'Choose the best reply.', say: 'When does the shuttle leave for the airport?', options: ['Every hour, on the half hour.', 'From the main gate.', 'It takes forty minutes.', 'My flight was late.'] },
+          { q: 'Choose the best reply.', say: "I can't believe the exam was moved up a week.", options: ["I know. I've barely started studying.", 'It was on the second floor.', 'Yes, I believe you.', 'I moved here last year.'] },
+        ],
+      },
+      {
+        kind: 'read', as: 'write', minutes: 5, title: 'Build a Sentence', text: ['Put the words in order to make a reply that fits what the other person says.'],
+        questions: [
+          { q: "I couldn't find Professor Kim in her office.", build: ['Do you', 'know', 'when', 'she', 'will be', 'back?'] },
+          { q: 'The new cafe on campus is always full.', build: ['I wonder', 'why', 'it', 'is', 'so', 'popular.'] },
+          { q: 'Did you like the book I gave you?', build: ['It was', 'the most', 'interesting', 'book', 'I have read', 'this year.'] },
+          { q: 'How was the trip to the museum?', build: ['The guide', 'who', 'showed us', 'around', 'was', 'very funny.'] },
         ],
       },
       {
@@ -210,6 +352,17 @@ export const MOCKS: Mock[] = [
         ],
       },
       {
+        kind: 'speak', title: 'Listen and Repeat',
+        prompts: [
+          { q: 'Welcome to the art museum.', hear: true, seconds: 10, model: 'Welcome to the art museum.' },
+          { q: 'Please leave large bags at the front desk.', hear: true, seconds: 10, model: 'Please leave large bags at the front desk.' },
+          { q: 'You can take photos, but not with a flash.', hear: true, seconds: 10, model: 'You can take photos, but not with a flash.' },
+          { q: 'The guided tour begins in ten minutes near the stairs.', hear: true, seconds: 10, model: 'The guided tour begins in ten minutes near the stairs.' },
+          { q: 'If you would like to come back tomorrow, keep your ticket and show it at the door.', hear: true, seconds: 10, model: 'If you would like to come back tomorrow, keep your ticket and show it at the door.' },
+        ],
+        checklist: ['I repeated every word', 'I kept the order of the words', 'My voice rose and fell like the speaker\'s', 'I did not stop in the middle'],
+      },
+      {
         kind: 'speak', title: 'Take an Interview',
         prompts: [
           { q: 'Thank you for taking part in our study about free time. First, what do you usually do after classes or work?', seconds: 45, model: 'Most days I go for a run, because I sit at a desk all day and I need to move. After that I cook something simple, usually rice and vegetables, and call my sister. On Fridays it\'s different. My friends and I play cards at someone\'s apartment until pretty late.' },
@@ -222,8 +375,36 @@ export const MOCKS: Mock[] = [
     ],
   },
   {
-    id: 'toefl-2', course: 'toefl', title: 'TOEFL practice test 2', about: 'All four sections, about 30 minutes',
+    id: 'toefl-2', course: 'toefl', title: 'TOEFL practice test 2', about: 'All four sections, about 45 minutes',
     parts: [
+      {
+        kind: 'read', minutes: 4, title: 'Complete the Words', text: ['Some words have lost their last letters. Each line stands for one letter. Type the missing letters or the whole word.', 'Sleep is not simply a time of rest. While we sleep, the brain (1) so _ _ _ through the events of the day and stores the most (2) impor _ _ _ _ ones. Students who study late into the night may therefore (3) rem _ _ _ _ _ less than those who go to bed (4) ear _ _ _ _. Short naps can also (5) he _ _, although a nap of more than thirty minutes (6) oft _ _ leaves people feeling (7) ti _ _ _.'],
+        questions: [
+          { q: 'so _ _ _', typed: ['sorts', 'rts'] },
+          { q: 'impor _ _ _ _', typed: ['important', 'tant'] },
+          { q: 'rem _ _ _ _ _', typed: ['remember', 'ember'] },
+          { q: 'ear _ _ _ _', typed: ['earlier', 'lier'] },
+          { q: 'he _ _', typed: ['help', 'lp'] },
+          { q: 'oft _ _', typed: ['often', 'en'] },
+          { q: 'ti _ _ _', typed: ['tired', 'red'] },
+        ],
+      },
+      {
+        kind: 'read', minutes: 7, title: 'Why bridges hum',
+        text: [
+          'On windy days, some bridges sing. The sound, usually a low hum, can carry for miles, and residents near several well-known bridges have complained about it after repairs or new railings were installed.',
+          'The cause is the way that air moves around an object. When wind meets a cable or a thin metal bar, it cannot follow the surface all the way around. Instead it breaks away in small spinning pockets, first from one side and then from the other. Each pocket gives the bar a slight push. If the pushes come at a steady rate that we can hear, the result is a tone.',
+          'The pitch depends on two things. Faster wind raises it, and a thicker bar lowers it. This is why a thin wire whistles while a heavy cable moans.',
+          'Most of the time the effect is harmless. Trouble begins when the rate of the pushes matches the rate at which the structure naturally vibrates, because the movement can then build up. Engineers prevent this by adding weights that absorb the motion, or by changing the shape of the bars. A spiral ridge wrapped around a cable, for example, breaks up the pockets so that they no longer push together.',
+        ],
+        questions: [
+          { q: 'What does the passage mainly explain?', options: ['How wind makes structures produce sound', 'How to build a quiet road', 'Why old bridges fall', 'How cables are made'] },
+          { q: 'According to the passage, what gives the bar a push?', options: ['Spinning pockets of air', 'Passing cars', 'The weight of the bridge', 'Changes in temperature'] },
+          { q: 'What would make the tone lower?', options: ['A thicker bar', 'Faster wind', 'A thinner wire', 'A longer bridge'] },
+          { q: 'When can the effect become a problem?', options: ['When it matches the natural vibration of the structure', 'When the wind stops suddenly', 'When residents complain', 'When the bars are painted'] },
+          { q: 'What is the purpose of a spiral ridge?', options: ['To break up the pockets of air', 'To make the cable stronger', 'To lead water away', 'To raise the pitch'] },
+        ],
+      },
       {
         kind: 'listen', minutes: 6, title: 'An academic talk', intro: 'A professor speaks in a psychology class.',
         lines: [
@@ -244,19 +425,35 @@ export const MOCKS: Mock[] = [
         ],
       },
       {
-        kind: 'read', minutes: 7, title: 'Why bridges hum',
-        text: [
-          'On windy days, some bridges sing. The sound, usually a low hum, can carry for miles, and residents near several well-known bridges have complained about it after repairs or new railings were installed.',
-          'The cause is the way that air moves around an object. When wind meets a cable or a thin metal bar, it cannot follow the surface all the way around. Instead it breaks away in small spinning pockets, first from one side and then from the other. Each pocket gives the bar a slight push. If the pushes come at a steady rate that we can hear, the result is a tone.',
-          'The pitch depends on two things. Faster wind raises it, and a thicker bar lowers it. This is why a thin wire whistles while a heavy cable moans.',
-          'Most of the time the effect is harmless. Trouble begins when the rate of the pushes matches the rate at which the structure naturally vibrates, because the movement can then build up. Engineers prevent this by adding weights that absorb the motion, or by changing the shape of the bars. A spiral ridge wrapped around a cable, for example, breaks up the pockets so that they no longer push together.',
+        kind: 'listen', minutes: 4, title: 'An announcement', intro: 'You hear an announcement in a residence hall.',
+        lines: [
+          'a: Good evening, everyone. This is a reminder about the fire drill.',
+          'a: It was planned for tomorrow morning, but because of the storm we have moved it to Thursday at five in the afternoon.',
+          'a: When you hear the alarm, leave by the nearest stairs and meet on the tennis courts. Please do not use the front lawn this time, since it is being repaired.',
+          'a: The drill takes about fifteen minutes. If you use a wheelchair or need help on the stairs, speak to me before Wednesday so that we can make a plan together.',
         ],
         questions: [
-          { q: 'What does the passage mainly explain?', options: ['How wind makes structures produce sound', 'How to build a quiet road', 'Why old bridges fall', 'How cables are made'] },
-          { q: 'According to the passage, what gives the bar a push?', options: ['Spinning pockets of air', 'Passing cars', 'The weight of the bridge', 'Changes in temperature'] },
-          { q: 'What would make the tone lower?', options: ['A thicker bar', 'Faster wind', 'A thinner wire', 'A longer bridge'] },
-          { q: 'When can the effect become a problem?', options: ['When it matches the natural vibration of the structure', 'When the wind stops suddenly', 'When residents complain', 'When the bars are painted'] },
-          { q: 'What is the purpose of a spiral ridge?', options: ['To break up the pockets of air', 'To make the cable stronger', 'To lead water away', 'To raise the pitch'] },
+          { q: 'Why was the drill moved?', options: ['Because of bad weather', 'Because of repairs', 'Because of an exam', 'Because of a real fire'] },
+          { q: 'Where should residents meet?', options: ['On the tennis courts', 'On the front lawn', 'At the main stairs', 'In the lobby'] },
+          { q: 'Who should speak to the announcer before Wednesday?', options: ['People who need help on the stairs', 'People who will be away', 'Everyone in the building', 'People who repair the lawn'] },
+        ],
+      },
+      {
+        kind: 'listen', minutes: 3, title: 'Choose a Response', intro: 'Play each line once and choose the best reply.', lines: [],
+        questions: [
+          { q: 'Choose the best reply.', say: 'How did your presentation go?', options: ['Better than I expected, actually.', 'I went by bus.', 'It is in Room 12.', 'Next Thursday at noon.'] },
+          { q: 'Choose the best reply.', say: "Aren't you coming to the study group tonight?", options: ['I wish I could, but I have to work.', 'The group studies biology.', 'Yes, it was very useful.', 'Tonight is colder than last night.'] },
+          { q: 'Choose the best reply.', say: 'Who should I talk to about changing my major?', options: ['Your advisor would be a good place to start.', 'I talked for an hour.', 'My major is history.', 'It changes every year.'] },
+          { q: 'Choose the best reply.', say: 'This printer is out of paper again.', options: ["There's a new pack in the cabinet.", 'I read the paper this morning.', "I'll print my name here.", 'The printer was expensive.'] },
+        ],
+      },
+      {
+        kind: 'read', as: 'write', minutes: 5, title: 'Build a Sentence', text: ['Put the words in order to make a reply that fits what the other person says.'],
+        questions: [
+          { q: "I'm looking for the registration office.", build: ['Can you', 'tell me', 'what', 'time', 'it', 'closes?'] },
+          { q: "Maria didn't come to class today.", build: ['She', 'told me', 'that', 'she', 'was not', 'feeling well.'] },
+          { q: 'Are you taking the bus tomorrow?', build: ['If', 'it rains,', 'I', 'will ask', 'my brother', 'for a ride.'], also: ['I will ask my brother for a ride if it rains'] },
+          { q: 'The lecture was hard to follow.', build: ['The slides', 'that', 'he', 'used', 'were', 'too small.'] },
         ],
       },
       {
@@ -268,6 +465,17 @@ export const MOCKS: Mock[] = [
           'In my own statistics class, we explained one problem a week to a group of three. Nobody called it public speaking, yet by the end of the semester even the quietest students could defend an answer. It also helped us to learn the subject, because you quickly notice what you do not understand when you have to say it aloud.',
           'If every department built this into an existing class, students would gain the skill without an extra course to pay for.',
         ],
+      },
+      {
+        kind: 'speak', title: 'Listen and Repeat',
+        prompts: [
+          { q: 'The gym is on the ground floor.', hear: true, seconds: 10, model: 'The gym is on the ground floor.' },
+          { q: 'Bring a towel and a bottle of water.', hear: true, seconds: 10, model: 'Bring a towel and a bottle of water.' },
+          { q: 'Lockers are free, but you need your own lock.', hear: true, seconds: 10, model: 'Lockers are free, but you need your own lock.' },
+          { q: 'Please wipe the machines after you have used them.', hear: true, seconds: 10, model: 'Please wipe the machines after you have used them.' },
+          { q: 'If you have never used this equipment before, ask a trainer to show you how it works.', hear: true, seconds: 10, model: 'If you have never used this equipment before, ask a trainer to show you how it works.' },
+        ],
+        checklist: ['I repeated every word', 'I kept the order of the words', 'My voice rose and fell like the speaker\'s', 'I did not stop in the middle'],
       },
       {
         kind: 'speak', title: 'Take an Interview',
@@ -307,6 +515,64 @@ export const MOCKS: Mock[] = [
           'If you need anything else, please let me know. I look forward to hearing from you.',
           'Kind regards,\nArjun Mehta',
         ],
+      },
+    ],
+  },
+  {
+    id: 'us-1', course: 'us', title: 'American English check', about: 'Listening, reading and speaking, about 15 minutes',
+    parts: [
+      {
+        kind: 'listen', minutes: 5, title: 'Plans for the weekend', intro: 'Two neighbors talk in an elevator.',
+        lines: [
+          'a: Hey, how\'s it going? I haven\'t seen you in a while.',
+          'b: Pretty good. I was under the weather last week, but I\'m fine now.',
+          'a: Glad to hear it. Listen, we\'re having a potluck on Saturday. You guys should come.',
+          'b: Oh, I\'d love to, but my sister\'s flying in. Can I take a rain check?',
+          'a: Bring her along! The more the merrier.',
+          'b: Really? OK then. What can I bring?',
+          'a: A dessert would be awesome. We already have three salads.',
+          'b: You got it. What time?',
+          'a: Around six. Oh, and don\'t park on our block. They\'re fixing the sidewalk, so use the lot behind the drugstore.',
+          'b: Thanks for the heads-up. See you Saturday!',
+        ],
+        questions: [
+          { q: 'Why did the neighbors not meet last week?', options: ['One of them was ill', 'One of them was on vacation', 'One of them moved out', 'They had an argument'] },
+          { q: 'What is a potluck?', options: ['A meal where guests bring food', 'A game with prizes', 'A dinner at a restaurant', 'A sale of old things'] },
+          { q: 'Why does the guest ask for a rain check at first?', options: ['A sister is visiting', 'It is going to rain', 'The guest still feels sick', 'The guest has no car'] },
+          { q: 'What will the guest bring?', options: ['A dessert', 'A salad', 'Drinks', 'Nothing'] },
+          { q: 'Where should the guest park?', options: ['Behind the drugstore', 'On the block', 'On the sidewalk', 'At the airport'] },
+        ],
+      },
+      {
+        kind: 'listen', minutes: 3, title: 'Choose a Response', intro: 'Play each line once and choose the best reply.', lines: [],
+        questions: [
+          { q: 'Choose the best reply.', say: "Hey, what's up?", options: ['Not much. You?', 'The ceiling.', 'I am fine, thank you, and what is up you?', "At six o'clock."] },
+          { q: 'Choose the best reply.', say: 'Thanks for the ride!', options: ['No problem. Take care!', 'Yes, please.', "You're a rider.", "It's a car."] },
+          { q: 'Choose the best reply.', say: 'We should grab lunch sometime.', options: ["For sure. I'll text you.", 'Lunch is at noon every day.', 'I already ate it.', 'No, it is not sometimes.'] },
+          { q: 'Choose the best reply.', say: 'For here or to go?', options: ['To go, please.', 'I am going now.', 'Here is my friend.', 'Yes, I would.'] },
+        ],
+      },
+      {
+        kind: 'read', minutes: 5, title: 'A sign and a message',
+        text: [
+          'BUILDING NOTICE. The elevator will be out of order from Monday, 3/9, to Wednesday, 3/11. Please use the stairs by the mail room. If you need help with groceries or a stroller, call the front desk and we will send someone down.',
+          'Text from Jen: Hey! Running late, the freeway is a mess. Can you grab my package from the mail room before they close at 7? It\'s under Apartment 4B. I\'ll call you when I\'m off at the next exit. I owe you a coffee!',
+        ],
+        questions: [
+          { q: 'When does the elevator work begin?', options: ['March 9', 'September 3', 'March 11', 'September 11'] },
+          { q: 'What does "out of order" mean?', options: ['Not working', 'Very busy', 'In the wrong place', 'New'] },
+          { q: 'Why is Jen late?', options: ['There is heavy traffic', 'She missed a bus', 'She is at the store', 'The elevator broke'] },
+          { q: 'What does Jen want her friend to do?', options: ['Pick up a package', 'Mail a package', 'Buy her a coffee', 'Call the front desk'] },
+        ],
+      },
+      {
+        kind: 'speak', title: 'Everyday speaking',
+        prompts: [
+          { q: 'Hi! How\'s it going?', seconds: 15, model: 'Pretty good, thanks! Just getting some coffee before work. How about you?' },
+          { q: 'You are at a diner. Order a burger with no onions, a side of fries and a drink.', seconds: 30, model: 'Hi, could I get the burger with no onions, please, and a side of fries? And I\'ll have an iced tea. Oh, and could I get some ketchup on the side? Thanks.' },
+          { q: 'A friend from out of town asks what to do in your city for one day. What do you say?', seconds: 60, model: 'Oh, you\'re going to love it. I\'d start downtown at the market, because it gets really crowded after ten. Grab breakfast there. Then walk over to the river, it\'s only about six blocks. If the weather\'s nice, rent a bike. And in the evening we should hang out, I know a great place for tacos.' },
+        ],
+        checklist: ['I sounded friendly and relaxed', 'I used American words', 'I used short forms such as I\'m and gonna where they fit', 'I kept my answers short for small talk'],
       },
     ],
   },

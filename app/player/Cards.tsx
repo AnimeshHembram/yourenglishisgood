@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Hindi } from '../components/Hindi'
 import { Ruled, sizeFor } from '../components/Paper'
 import { Play } from '../components/Sound'
 import { sfx } from '../core/effects'
@@ -21,6 +22,7 @@ export function Intro({ step: { item }, onDone }: StepProps<'intro'>) {
     <Frame title={item.kind === 'letter' ? 'New letter' : item.kind === 'word' ? 'New word' : 'New sentence'} actions={<button className="primary" autoFocus onClick={onDone}>Continue</button>}>
       <Ruled size={sizeFor(item.s)}>{item.s}</Ruled>
       <p className={item.kind === 'letter' ? 'prompt picture' : 'prompt'}>{item.en}</p>
+      <Hindi>{item.hi}</Hindi>
       <div className="row"><Play text={spoken(item)} big /><Play text={spoken(item)} slow big /></div>
       <Extra item={item} />
     </Frame>
@@ -29,7 +31,7 @@ export function Intro({ step: { item }, onDone }: StepProps<'intro'>) {
 export function NoteStep({ step: { note }, onDone }: StepProps<'note'>) {
   return (
     <Frame actions={<button className="primary" autoFocus onClick={onDone}>Continue</button>}>
-      <article className="note"><h2>{note.title}</h2>{note.body.split('\n').map((l) => <p key={l}>{l}</p>)}</article>
+      <article className="note"><h2>{note.title}</h2>{note.body.split('\n').map((l) => <p key={l}>{l}</p>)}<Hindi>{note.hi}</Hindi></article>
     </Frame>
   )
 }
@@ -43,7 +45,7 @@ export function Flash({ step: { item }, onDone }: StepProps<'flash'>) {
       ? <><button onClick={() => rate(false)}>Forgot</button><button className="primary" autoFocus onClick={() => rate(true)}>Remembered</button></>
       : <button className="primary" autoFocus onClick={() => { setOpen(true); play(spoken(item)) }}>Show answer</button>}>
       <Ruled size={sizeFor(item.s)}>{item.s}</Ruled>
-      {open && <><p className="prompt">{item.en}</p><Play text={spoken(item)} big /><Extra item={item} /></>}
+      {open && <><p className="prompt">{item.en}</p><Hindi>{item.hi}</Hindi><Play text={spoken(item)} big /><Extra item={item} /></>}
     </Frame>
   )
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { allItems, CODES, COURSES } from '../app/content'
+import { allItems, CODES, COURSES, HINDI } from '../app/content'
 import { MOCKS } from '../app/content/mocks'
-import { checkOrder, checkTyped, normalize, pieces, tokens } from '../app/core/check'
+import { checkOrder, checkTyped, isRight, normalize, pieces, rightAnswer, spokenParts, tokens } from '../app/core/check'
 import { lessonSteps } from '../app/core/exercises'
 import { DAY, review } from '../app/core/srs'
 import { blankCourse, dayTotals, gameTotals, levelOf, compact, nextLesson, quests, blank, streak, unitOpen, type Entry } from '../app/core/store'
@@ -36,6 +36,24 @@ describe('answers', () => {
     expect(pieces('breakfast').join('')).toBe('breakfast')
     expect(tokens("Don't worry, I will help you")).toEqual(["don't", 'worry', 'I', 'will', 'help', 'you'])
     expect(tokens("I'm here.")[0]).toBe("I'm")
+  })
+})
+describe('fairness', () => {
+  const s = (code: 'pro' | 'work', text: string) => allItems(code).get(`${code}:s:${text}`)!
+  it('accepts other right word orders, and please in any place', () => {
+    expect(checkOrder(['last', 'year', 'I', 'went', 'to', 'Goa'], s('pro', 'I went to Goa last year'))).toBe(true)
+    expect(checkOrder(['last', 'I', 'year', 'went', 'to', 'Goa'], s('pro', 'I went to Goa last year'))).toBe(false)
+    expect(checkOrder(['please', 'can', 'I', 'have', 'some', 'water'], s('pro', 'Can I have some water, please?'))).toBe(true)
+  })
+  it('cuts long speech into short parts without losing a word', () => {
+    for (const m of MOCKS) for (const p of m.parts) {
+      const text = p.kind === 'listen' ? p.lines.join(' ') : p.kind === 'read' ? p.text.join(' ') : ''
+      for (const max of [70, 140]) {
+        const parts = spokenParts(text, max)
+        expect(parts.join(' ').replace(/\s+/g, ' ')).toBe(text.replace(/\s+/g, ' ').trim())
+        for (const x of parts) expect(x.length).toBeLessThanOrEqual(max + 1)
+      }
+    }
   })
 })
 describe('dashboard', () => {
@@ -142,18 +160,38 @@ describe.each(CODES)('%s course', (code) => {
 
 describe.each(MOCKS)('$title', (m) => {
   it('is complete and well formed', () => {
-    expect(new Set(m.parts.map((p) => p.kind)).size).toBe(m.parts.length)
     for (const p of m.parts) {
       if (p.kind === 'listen' || p.kind === 'read') for (const q of p.questions) {
-        expect(q.options.length, q.q).toBeGreaterThan(2)
-        expect(new Set(q.options).size, q.q).toBe(q.options.length)
-        if (q.options.includes('Not Given')) expect([...q.options].sort()).toEqual(['False', 'Not Given', 'True'])
+        expect([q.options, q.typed, q.build].filter(Boolean).length, q.q).toBe(1)
+        expect(isRight(q, rightAnswer(q)), q.q).toBe(true)
+        expect(isRight(q, 'nonsense')).toBe(false)
+        if (q.options) {
+          expect(q.options.length, q.q).toBeGreaterThan(2)
+          expect(new Set(q.options).size, q.q).toBe(q.options.length)
+          if (q.options.includes('Not Given')) expect([...q.options].sort()).toEqual(['False', 'Not Given', 'True'])
+        }
+        for (const a of q.also ?? []) expect(normalize(a).split(' ').sort()).toEqual(normalize(q.build!.join(' ')).split(' ').sort())
       }
-      if (p.kind === 'listen') for (const l of p.lines) { expect(l).toMatch(/^[ab]: /); expect(l.length, l).toBeLessThan(260) }
+      if (p.title === 'Complete the Words' && p.kind === 'read') for (const q of p.questions) {
+        const [whole, end] = q.typed!, start = q.q.replace(/[ _]/g, '')
+        expect(p.text[1]).toContain(q.q)
+        expect(start + end).toBe(whole)
+        expect(q.q.match(/_/g)!.length, whole).toBe(end.length)
+      }
+      if (p.kind === 'listen') for (const l of p.lines) expect(l).toMatch(/^[ab]: /)
       if (p.kind === 'write') {
         expect(p.model.join(' ').split(/\s+/).length, p.title).toBeGreaterThanOrEqual(p.words)
         for (const r of p.table ?? []) expect(r.length).toBe(p.table![0].length)
       }
     }
   })
+})
+it('has Hindi for every word and sentence of A1, every word of A2 and every first note', () => {
+  const units = COURSES.pro.units
+  const known = new Set<string>()
+  for (const u of units.filter((x) => ['A0', 'A1', 'A2'].includes(x.section))) {
+    for (const i of u.items) { if (i.hi) known.add(i.s); if (i.kind === 'word' || (i.kind === 'sentence' && u.section === 'A1')) expect(i.hi, i.s).toBeTruthy() }
+    for (const n of u.notes) { if (n.hi) known.add(`! ${n.title}`); if (u.section !== 'A2') expect(n.hi, n.title).toBeTruthy() }
+  }
+  expect([...HINDI.keys()].filter((k) => !known.has(k))).toEqual([])
 })

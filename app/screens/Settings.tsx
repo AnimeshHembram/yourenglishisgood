@@ -5,7 +5,7 @@ import { SoundNotice } from '../components/Sound'
 import { Sheet } from '../components/Sheet'
 import { TopBar } from '../components/TopBar'
 import { sfx } from '../core/effects'
-import { blank, dayKey, didSaveFail, get, isState, replaceState, setSettings, useStore, type Accent } from '../core/store'
+import { dayKey, didSaveFail, eraseAll, get, isState, replaceState, setSettings, useStore, type Accent } from '../core/store'
 import { play, useVoices, voice, wantedAccent } from '../core/voice'
 
 const ACCENTS: [Accent, string][] = [['auto', 'Match the course'], ['en-US', 'American'], ['en-GB', 'British'], ['en-IN', 'Indian'], ['en-AU', 'Australian']]
@@ -38,6 +38,7 @@ export function Settings({ course, go }: PageProps) {
         {device.reminders && <Row name="Daily reminder"><Switch on={x.reminder.on} set={(on) => void remind(on)} /></Row>}
         {device.reminders && x.reminder.on && <Row name="Remind me at"><input type="time" value={x.reminder.time} onChange={(e) => { if (e.target.value) setSettings({ reminder: { on: true, time: e.target.value } }) }} /></Row>}
         {refused && <p role="status">Notifications are turned off for this app. Allow them in the phone's settings, then try again.</p>}
+        {course.code === 'pro' && <Row name="Hindi meanings, A0 to A2"><Switch on={x.hindi} set={(on) => setSettings({ hindi: on })} /></Row>}
         {course.code === 'pro' && <p><button className="link" onClick={() => go('placement')}>Take the level test</button> to find where to start.</p>}
       </section>
       <section><h2>Voice and sounds</h2>
@@ -66,7 +67,7 @@ export function Settings({ course, go }: PageProps) {
       {erasing && <Sheet title="Erase everything?" onClose={() => setErasing(false)}>
         <p>Your streak, XP and lessons in all five courses will be gone. This cannot be undone.</p>
         <button autoFocus onClick={() => setErasing(false)}>Keep my progress</button>
-        <button className="danger" onClick={() => { replaceState(blank()); go('home') }}>Erase everything</button>
+        <button className="danger" onClick={() => { eraseAll(); go('home') }}>Erase everything</button>
       </Sheet>}
     </div>
   )

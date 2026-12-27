@@ -15,7 +15,13 @@ The `.node-version` file tells it to use Node.js 24. After this, every push to `
 
 Run `npm run build` and upload the contents of `dist/`. It also works inside a subfolder of a site.
 
+## Your own domain
+
+Links you share show a picture. Cloudflare Pages needs nothing for this. For your own domain, or another host, set `SITE_URL` when building, for example `SITE_URL=https://example.com`.
+
 ## What to know
+
+- After the first visit the site also opens without a connection, and phones offer to add it to the home screen. New versions arrive on the next visit.
 
 - Progress is stored in each visitor's browser for that address. Changing the address starts everyone again, unless they move a backup file from Settings.
 - Voices come from the visitor's device, so they sound different from one device to the next.

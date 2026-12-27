@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { useBack } from '../core/back'
 import { CODES, COURSES, LEVELS } from '../content'
 import { ex, sample } from '../core/exercises'
-import { setCourse, setPlaced } from '../core/store'
+import { setCourse, setPlaced, setSettings, useStore } from '../core/store'
 import { Confetti } from '../components/Celebrate'
 import { Bar, Ruled } from '../components/Paper'
 import { Pip, Says } from '../components/Pip'
@@ -10,6 +10,7 @@ import { StepView } from '../player/StepView'
 
 export function Welcome({ onReady, onTest }: { onReady: () => void; onTest: () => void }) {
   const [pro, setPro] = useState(false)
+  const { hindi } = useStore().settings
   useBack(() => setPro(false), pro)
   if (pro) return (
     <main className="welcome">
@@ -18,6 +19,7 @@ export function Welcome({ onReady, onTest }: { onReady: () => void; onTest: () =
         <button autoFocus onClick={() => { setCourse('pro'); onReady() }}><b>I am new to it</b><span>Start with the letters.</span></button>
         <button onClick={() => { setCourse('pro'); onTest() }}><b>I know some</b><span>Answer a few questions to find your level. It takes about 4 minutes.</span></button>
       </div>
+      <label className="set hindi-set"><span><b lang="hi">हिन्दी में अर्थ दिखाएँ</b><small>Show Hindi meanings for the first levels</small></span><input type="checkbox" role="switch" checked={hindi} onChange={(e) => setSettings({ hindi: e.target.checked })} /></label>
       <button className="link" onClick={() => setPro(false)}>Choose another course</button>
     </main>
   )

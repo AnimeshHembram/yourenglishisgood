@@ -22,7 +22,7 @@ export function Games({ course, start, openTest }: PageProps) {
       <TopBar title="Games" />
       <SoundNotice />
       {tests.length > 0 && <section className="acts" data-hue="7"><h2>Practice tests</h2><ul>{tests.map((m) => {
-        const last = s.log.findLast((e) => e.key === `test:${m.id}`)
+        const last = s.tests[m.id]
         return <li key={m.id}><button onClick={() => openTest(m)}><span className="badge"><Icon name="trophy" /></span><span><b>{m.title}</b><small>{m.about}</small>{last && <small className="played">{last.total ? `Last time: ${last.right} of ${last.total} right` : 'Done before'}</small>}</span></button></li>
       })}</ul></section>}
       {groups.map(([title, list], k) => (

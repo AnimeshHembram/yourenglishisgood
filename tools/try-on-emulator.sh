@@ -3,13 +3,15 @@
 set -euo pipefail
 APP=dev.animeshhembram.yourenglishisgood
 mkdir -p pictures
-shot() { adb exec-out screencap -p > "pictures/$1.png"; }
+# A picture is a record, not a check, so a missed one never fails the run.
+shot() { for _ in 1 2 3; do adb exec-out screencap -p > "pictures/$1.png" && [ -s "pictures/$1.png" ] && return 0; adb wait-for-device; sleep 3; done; echo "No picture for $1"; }
+screen() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true; adb exec-out cat /sdcard/ui.xml 2>/dev/null || true; }
+words() { screen | grep -oE '(text|content-desc)="[^"]+"' | head -60 || true; }
 # Tap something by the words on it. Android reads the page to screen readers, and so can this script.
 tap() {
   for _ in 1 2 3 4 5 6; do
-    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
     local at
-    at=$(adb exec-out cat /sdcard/ui.xml | python3 -c '
+    at=$(screen | python3 -c '
 import re, sys
 want = sys.argv[1]
 for n in re.findall(r"<node [^>]*>", sys.stdin.read()):
@@ -18,17 +20,20 @@ for n in re.findall(r"<node [^>]*>", sys.stdin.read()):
     if want in said and b:
         x1, y1, x2, y2 = map(int, b.groups())
         if x2 > x1 and y2 > y1: print((x1 + x2) // 2, (y1 + y2) // 2); break
-' "$1")
+' "$1" || true)
     if [ -n "$at" ]; then adb shell input tap $at; sleep 3; return 0; fi
     sleep 4
   done
-  echo "Could not find \"$1\" on the screen"; shot "missing"; return 1
+  echo "Could not find \"$1\" on the screen. It shows:"; words; shot "missing"; return 1
 }
+adb wait-for-device
 adb install -r out/your-english-is-good.apk
 adb logcat -c
 adb shell am start -W -n "$APP/.MainActivity"
 sleep 12
 shot 1-welcome
+# A phone whose web engine was never updated cannot run the app. It must say so instead of staying blank.
+if screen | grep -q "Please update your browser"; then echo "Old WebView: the update message is shown, as it should be"; exit 0; fi
 tap "Scratch to Pro"
 tap "I am new to it"
 shot 2-learner

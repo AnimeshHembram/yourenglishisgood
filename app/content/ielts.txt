@@ -10,8 +10,12 @@
 > Read the question carefully [before|after|during|until] you answer = Give the first rule of any exam
 ~ Before you answer read the question carefully
 > You will hear each recording only [once|one|ones|first] = Warn that the audio is not repeated
+~ You will only hear each recording once
+~ You will hear each recording once only
 > Try to [paraphrase|repeat|copy|memorize] the question in your own words = Advise someone not to reuse the wording of the question
+~ In your own words try to paraphrase the question
 > There is no penalty [for|of|to|by] wrong answers = Explain why you should always guess
+~ For wrong answers there is no penalty
 > Your essay must be at [least|less|last|lowest] 250 words = State the lower word limit for the essay
 ! The four parts
 Listening: about 30 minutes, 40 questions. Reading: 60 minutes, 40 questions.
@@ -36,7 +40,9 @@ Academic and General Training share Listening and Speaking. Reading and Writing 
 + surname = your family name
 + fortnight = a period of two weeks
 > The course starts [on|in|at|by] the thirteenth of May = Give the first day as 13 May
+~ On the thirteenth of May the course starts
 > Sorry, did you say fifteen [or|and|but|to] fifty? = Check a number that you did not hear well
+~ Sorry did you say fifty or fifteen
 > The tour was at ten, but it has [been|be|being|was] moved to eleven = Correct the starting time from 10 to 11
 > Could you [spell|write|say|letter] that for me, please? = Ask for the letters of a name
 > Students get a ten [percent|percents|percentage|percentages] discount = Say the price is 10% lower for students
@@ -92,9 +98,13 @@ Look for limiting words such as all, only, most and never. They often decide the
 + proportion = a part of a whole
 > Sales rose [from|to|by|of] 20 to 45 units = Give the start and end figures of a rise
 > The figure [peaked|peaks|was peak|peaking] at 80% in 2015 = Say the highest value came in 2015 and was 80%
+~ The figure peaked in 2015 at 80%
+~ In 2015 the figure peaked at 80%
 > There was a [slight|slightly|slighter|slightest] fall in prices = Say prices went down a little
 > Car use remained [stable|stably|stability|stabilized to] over the period = Say car use did not change
+~ Over the period car use remained stable
 > Overall, more people chose trains [than|then|that|from] buses = Sum up the main comparison: trains were ahead of buses
+~ More people chose trains than buses overall
 ! A Task 1 plan
 1. Paraphrase the question in one sentence.
 2. Give an overview: the two or three biggest patterns, without numbers. Examiners look for this.
@@ -124,6 +134,7 @@ Rise by means the difference. Rise to means the final figure.
 > Governments [should|should to|ought|must to] invest in public transport = Recommend that governments spend on buses and trains
 > It is often [argued|argue|arguing|argues] that exams are unfair = Introduce a common opinion about exams, without saying who holds it
 > Some people live to work, [whereas|despite|because|unless] others work to live = Contrast two kinds of people
+~ Some people work to live whereas others live to work
 ! A Task 2 plan
 Introduction: paraphrase the topic and state your position.
 Body 1 and 2: one main idea each. Say it, explain it, then give an example.
@@ -148,6 +159,7 @@ Answer every part of the question. "Discuss both views and give your opinion" ha
 + cue card = the card with your topic in Speaking Part 2
 > I am really [keen|like|interest|enjoy] on photography = Say photography interests you a lot
 > What I like [most|more|much|best of] is the food = Say food is your favourite part
+~ The food is what I like most
 > It is not as busy [as|than|like|that] it used to be = Say the place was busier in the past
 > I would like to [talk|say|tell|discuss] about my grandmother = Begin a Part 2 answer about a family member
 > The reason I chose it is [that|because of|for|so] it changed my life = Explain your choice of something important
@@ -175,6 +187,7 @@ If you need time, use a natural phrase: "That's an interesting question. I suppo
 > Young people tend [to|for|on|that] spend more time online = Describe a usual habit of young people today
 > It depends [on|of|from|in] the situation = Say there is no single answer
 > I agree to some [extent|amount|size|length] = Say you partly agree
+~ To some extent I agree
 > If schools taught cooking, people [would|will|are|had] eat better = Imagine the result of cooking lessons in schools
 ~ People would eat better if schools taught cooking
 > It has had a huge impact [on|to|in|for] family life = Say family life has changed a lot because of it
@@ -189,3 +202,119 @@ Correcting yourself once is fine. It shows control.
 * Certainly. People tend to look at their phones even at dinner. | Drawbacks there are. | Certainly, people are tend to phones. = Agree and describe a habit
 - How might this change in the future?
 * It's hard to predict, but I'd expect clearer rules at home. | In the future will be robots. | It hard to predict, but rules. = Be careful, then make a prediction
+
+
+== maps | Writing | Task 1: maps and processes | Diagram | Describe a plan that changes and a process with steps
++ layout = the way the parts of a place are arranged
++ construct = to build something large
++ demolish = to pull down a building on purpose
++ adjacent = next to something ; say: uh-JAY-sunt
++ expand = to become larger
++ stage = one step in a process
++ raw material = something natural that is used to make a product
++ subsequently = after that, in formal writing
+> The factory was [replaced|replace|replacing|replaces] by a block of flats = Say flats now stand where the factory was
+> A new road has been [built|build|building|builds] to the north = Describe a change on the map
+> The beans are first [dried|dry|drying|dries] in the sun = Give the first step of making coffee
+~ First the beans are dried in the sun
+~ The beans are dried in the sun first
+~ The beans are dried first in the sun
+> The library is situated [opposite|opposite of|in opposite|front] the park = Say the library faces the park
+> Once it has [cooled|cool|cooling|cools], the glass is cut = Say cutting comes after cooling
+~ The glass is cut once it has cooled
+! Plans, maps and processes
+Map: say what stayed the same, what was added and what was removed. Use compass words: to the north, in the south-east corner.
+Process: use the present passive, because the steps matter and the people do not: The leaves are picked, dried and packed.
+Link the steps: first, next, after this, once, finally.
+In the overview, count the stages, or name the biggest change to the place.
+# A model process answer
+- The diagram illustrates how glass bottles are recycled.
+- Overall, there are three main stages, beginning with collection and ending with delivery to shops.
+- First, used bottles are taken to a plant, where they are washed and sorted by color. They are then broken into small pieces and melted at a very high temperature.
+- Finally, the liquid glass is shaped in moulds, and the new bottles are filled and returned to shops.
+? What does the overview mention? = The number of stages | The temperature | The colors of glass | The cost of recycling
+? What happens just after the bottles are sorted? = They are broken | They are filled | They are washed | They are delivered
+? Why is the passive used so often here? = The steps matter more than the people | Nobody knows the steps | It is less formal | The process is finished
+
+== letters | Writing | General Training: letters | Dear | Write the Task 1 letter in the right tone
++ enquire = to ask for information, formally
++ request = something you ask for politely
++ faulty = not working correctly
++ compensation = money you receive for a loss or problem
++ grateful = wanting to say thank you
++ hesitate = to wait before you act
++ look forward to = to feel pleased about something that will happen
++ yours faithfully = the ending for a letter that starts Dear Sir or Madam
+> I am writing to [complain|complaint|complaining|a complain] about a heater = Open a letter about a bad product
+> I would be [grateful|gratefully|great full|gratitude] if you could reply soon = Ask formally for a quick answer
+> Please do not [hesitate|hesitating|hesitation|hesitates] to contact me = Invite the reader to get in touch
+> I look forward to [hearing|hear|heard|be hearing] from you = End a letter that needs an answer
+> It was great to [see|seeing|saw|seen] you last weekend = Begin a letter to a friend
+~ Last weekend it was great to see you
+! Three kinds of letter
+Read the task to see who gets the letter. A friend: Dear Sam, short forms, Best wishes. Someone you know by name: Dear Mr Khan, Yours sincerely.
+Someone you do not know: Dear Sir or Madam, no short forms, Yours faithfully.
+The task gives three points. Write one paragraph for each, and about 160 to 180 words in all.
+Keep one tone from the first line to the last.
+# A model letter
+- Dear Sir or Madam, I am writing to complain about an electric heater that I bought from your Leeds branch on 4 January.
+- When I switched it on, it worked for ten minutes and then gave off a smell of burning. I unplugged it at once.
+- I returned to the shop the next day, but the assistant told me that sale items could not be exchanged. I was not informed of this when I paid.
+- I would be grateful if you could refund the full price. I look forward to hearing from you. Yours faithfully, R. Das
+? What tone does the letter use? = Formal | Friendly | Humorous | Angry and rude
+? What was wrong with the heater? = It smelled of burning | It never worked | It was the wrong size | It was used
+? What does the writer want? = The money back | A new heater | An apology only | A repair
+
+== topics1 | Vocabulary | Topic words: education and cities | Curriculum | Talk and write about two common topics
++ curriculum = all the subjects taught in a school or course
++ tuition fees = money students pay for their teaching
++ vocational = teaching the skills for a particular job
++ discipline = control of behaviour, with rules
++ congestion = too much traffic in one place
++ infrastructure = roads, power, water and other basic systems
++ suburb = an area where people live outside the centre of a city
++ affordable = cheap enough for most people
+> Children should be taught [how|what|that|which] to manage money = Recommend practical lessons about money
+> Many graduates struggle to find [work|a work|works|working] = Say finding a job is hard after university
+> Cities are growing at an alarming [rate|speediness|quick|fastness] = Say that cities grow worryingly fast
+> The cost of living is [much higher|more higher|very higher|much high] in the capital = Compare prices in the capital with other places
+~ In the capital the cost of living is much higher
+> Traffic could be reduced by [charging|charge|to charge|charged] drivers = Suggest a way to have fewer cars
+! Learn words in families
+Educate, education, educational, educated. Pollute, pollution, polluted. One root gives you four ways to write a sentence.
+Learn the partner too: receive an education, a lack of housing, ease congestion, meet demand.
+Do not force rare words in. An exact common word scores better than a rare word in the wrong place.
+@ Speaking Part 3: cities
+- Why do so many people move to large cities?
+* Mainly for work, I think. There are simply more opportunities there. | Mainly work, because opportunity is more. | For work people is moving there. = Give one main reason and explain it
+- What problems does that cause?
+* Housing becomes less affordable, and the infrastructure can't keep up. | Housing is become expensive and infrastructure not good. | Many problem, like house. = Name two problems, using topic words
+- What could governments do about it?
+* They could invest in smaller towns so that people have a reason to stay. | They could investing small towns so people staying. | Governments should do many things. = Suggest one action and its result
+
+== topics2 | Vocabulary | Topic words: health and technology | Sedentary | Talk and write about two more common topics
++ sedentary = involving a lot of sitting and little exercise ; say: SED-un-ter-ee
++ obesity = the condition of being dangerously overweight
++ life expectancy = the number of years a person is likely to live
++ prevention = action that stops something bad from happening
++ automation = the use of machines to do work people did before
++ breakthrough = an important new discovery
++ obsolete = no longer used because something better exists
++ rely on = to need or trust someone or something
+> Regular exercise lowers the [risk|threaten|chance to|risky] of heart disease = State a health benefit of exercise
+> Prevention is better [than|then|as|that] cure = Say it is wiser to avoid illness than to treat it
+> Many jobs have been replaced [by|from|with by|of] machines = Say what took the place of workers
+> People are becoming increasingly [dependent|depend|dependence|depending] on their phones = Say people need phones more and more
+> Technology has made it [easier|easily|more easy|ease] to stay in touch = Give an advantage of technology
+! Being careful with claims
+Everyone uses phones too much is easy to attack. Many people seem to rely on their phones is not.
+Useful softeners: tend to, is likely to, in many cases, may, some evidence suggests.
+Use them for opinions and predictions. You do not need them for facts from the chart in Task 1.
+# Sitting still
+- For most of history, avoiding movement was a privilege. Today it is the default, and many office workers sit for nine hours a day.
+- A single session at the gym does not fully cancel this. Several studies suggest that breaking up long periods of sitting matters as well.
+- The remedy is unglamorous: stand up every half hour, walk while phoning, take the stairs.
+- None of it can be sold, which may be why we hear so little about it.
+? What does the writer say about the gym? = It does not completely make up for sitting | It is a waste of money | It replaces walking | It is only for the rich
+? What advice is given? = Move a little and often | Exercise once a week | Buy a better chair | Stop working in offices
+? Why might this advice get little attention? = Nobody profits from it | It is dangerous | It has been disproved | It is too complicated

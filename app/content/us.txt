@@ -12,6 +12,7 @@
 > I need to stop for [gas|petrol|fuels|oils] = Say the car needs fuel, using the American word
 > Could you take out the [trash|rubbish|dust|wastes]? = Ask someone to remove the waste, using the American word
 > We are on [vacation|holidays|vacations|leaves] this week = Say you are away from work, using the American word
+~ This week we are on vacation
 ! Same thing, two words
 Both words are correct English. The point is to know which one your listener uses.
 Pants are trousers in the US. In Britain, pants are underwear.
@@ -36,6 +37,7 @@ The first floor in the US is at street level. In Britain that is the ground floo
 > What is your favorite [color|colour|colur|coler]? = Ask about red, blue or green, with American spelling
 > The [theater|theatre|theatar|teater] is downtown = Say where to see a play, with American spelling
 > She will [apologize|apologise|apologyze|appologize] tomorrow = Say she plans to say sorry, with American spelling
+~ Tomorrow she will apologize
 > The meeting is [on|in|at|by] July 4th = Give the date of the meeting
 > He is traveling [through|threw|trough|though] three states = Say his trip crosses three states
 ! Four spelling patterns
@@ -62,6 +64,7 @@ Dates put the month first. 4/7/2026 means April 7 in the US, but 4 July in Brita
 > I [want|wants|wanting|am want] to get a bottle of water = Say you are going to buy something to drink
 > What are you [going|go|gone|goes] to do about it? = Ask how someone will deal with a problem
 > Let me [know|no|knew|now] if the schedule changes = Ask to be told about a new time
+~ If the schedule changes let me know
 > I [should|would of|should of|shoulda to] have taken a better route = Regret the way you drove
 > I've got to be at work by [eight|ate|eighth|eighty] = Say you have to start before 8:00
 ! Fast speech
@@ -89,8 +92,11 @@ Set the voice to American in Settings and use Listen and identify to train your 
 > How is it [going|go|goes|gone]? = Greet a friend and ask how life is
 > Do you want to hang [out|on|up|in] this weekend? = Invite a friend to spend time with you
 > I am [pretty|prettily|beauty|much] tired today = Say you are quite sleepy, informally
+~ Today I am pretty tired
 > It was great [talking|talk|to talked|talks] to you = End a nice conversation
 > We should grab a coffee [sometime|sometimes|some time ago|anytimes] = Suggest meeting on some day in the future
+~ Sometime we should grab a coffee
+~ We should sometime grab a coffee
 ! How are you? is a greeting
 In the US, strangers say "How are you?" in shops and elevators. It means hello.
 Answer with something short: "Good, thanks. You?" A long answer about your health surprises people.
@@ -115,6 +121,7 @@ Safe topics are the weather, sports, food, weekend plans and pets. Avoid pay, ag
 + fries = 🍟 thin hot sticks of potato ; British: chips. In the US, chips are crisps.
 > Can I [get|to get|getting|got] the burger with fries? = Order a burger in an American restaurant
 > For here or [to|for|too|at] go? = Ask if the customer will eat inside
+~ To go or for here
 > Could we [get|gets|got|getting] the check, please? = Ask to pay at the end of the meal
 > Can I get this [on|with|in|at] the side? = Ask for the sauce to come separately
 > Could I have a box [for|of|to|by] the leftovers? = Ask for something to carry your remaining food in
@@ -143,6 +150,7 @@ Prices on menus and in stores usually do not include sales tax, so the total is 
 > Just give me a [ballpark|football|baseball|playground] figure = Ask for a rough number
 > She is feeling [under|below|over|beneath] the weather = Say she is a bit ill
 > Let's touch [base|bases|ball|ground] next week = Suggest a short talk in a few days
+~ Next week let's touch base
 > That exam was a piece of [cake|pie|bread|cookie] = Say the exam was very easy
 ! Sports in daily speech
 Many American idioms come from baseball and football. "Out of left field" means surprising. "Step up to the plate" means to take responsibility.
@@ -181,3 +189,87 @@ Read a phone number in groups: five five five, zero one, nine nine. Zero is ofte
 * Yes, right here. Can I get a refund? | Yes, right here. Can I take a refund me? | Yes, it here. Refund? = Show it and ask for your money back
 - Sure. It'll go back on your card in three to five days.
 * Great, thanks for your help. | Great, thanks for help me. | Great, thank to your help. = Thank the clerk
+
+
+== driving | Culture | Driving and getting around | Freeway | Understand signs, directions and gas stations
++ freeway = 🛣️ a wide road for fast traffic ; British: motorway.
++ intersection = a place where two roads cross ; British: crossroads.
++ parking lot = an open area where you leave your car ; British: car park.
++ truck = 🚚 a large vehicle that carries goods ; British: lorry.
++ driver's license = the card that lets you drive ; British: driving licence.
++ block = the distance from one street to the next in a city
++ downtown = the central business area of a city ; British: city centre.
++ pull over = to stop your car at the side of the road
+> Take the [second|two|twice|seconds] exit on the right = Tell a driver which exit to use
+~ On the right take the second exit
+> It's three [blocks|block|squares|corners of] from here = Give a distance in a city
+> You can turn right [on|in|at the|by] red after you stop = Explain a common American traffic rule
+~ After you stop you can turn right on red
+> The [gas station|petrol pump|gas shop|fuel stop] is past the bank = Say where to buy fuel, using American words
+> I got a parking [ticket|bill|card|paper] this morning = Say you must pay a fine for your car
+~ This morning I got a parking ticket
+! Miles, gallons and signs
+Distances are in miles. One mile is about 1.6 kilometers. Speed limits are in miles per hour.
+In most places you may turn right at a red light after a full stop, unless a sign says no.
+If police lights flash behind you, pull over, stay in the car and keep your hands where they can be seen.
+@ Asking for directions
+- Excuse me, you look lost. Need a hand?
+* Yeah, I'm trying to get downtown. Is it far? | Yeah, I try go to downtown. It's far? | Yeah, where is the city centre at? = Say where you want to go and ask the distance
+- Not really. Go six blocks and take a left at the intersection.
+* Got it. Is there a parking lot nearby? | Got it. There is a car parking near? | Got it. Where parks lot? = Show you understand and ask about parking
+- There's one behind the library. It's free after six.
+* Perfect. Thanks so much! | Perfect. So much thanks to! | Perfect. Thanks you! = Thank them warmly
+
+== doctor | Culture | Doctors and emergencies | Urgent care | Get help and talk about insurance
++ emergency room = 🏥 the part of a hospital for sudden, serious problems ; Often called the ER.
++ urgent care = a clinic for problems that are not life-threatening but cannot wait
++ insurance = a plan you pay for that covers medical costs
++ prescription = a doctor's written order for medicine
++ copay = the fixed part of a medical bill that you pay yourself
++ shot = 💉 an injection, in informal speech ; British: jab.
++ allergic = getting ill from something that is harmless to most people
++ throw up = to be sick from the stomach, in informal speech
+> I'd like to [make|do|take|fix me] an appointment = Ask a clinic for a time to see the doctor
+> My throat has been [hurting|hurt|hurts|to hurt] for two days = Describe a problem that began two days ago
+~ For two days my throat has been hurting
+> Are you [allergic|allergy|allergies|allergically] to anything? = Ask a question every nurse asks
+> Do you [take|accept to|get in|carry] my insurance? = Ask if a clinic works with your plan
+> You should get [that|it's|so|there] looked at = Advise a friend to show a wound to a doctor
+! Calling for help
+In an emergency call 911 for police, fire or ambulance. Say where you are first, in case the line drops.
+Many people go to urgent care, not the emergency room, for a small cut or a fever, because it is quicker and cheaper.
+Medical bills can be high even for short visits. Ask "What will this cost me?" It is a normal question.
+@ At the front desk of a clinic
+- Good morning. Do you have an appointment?
+* No, I don't. Do you take walk-ins? | No, I haven't. You take walking? | No appointment me. = Say no, and ask if you can be seen anyway
+- We do. What brings you in today?
+* I've had a fever since Friday, and my ear hurts. | I have fever from Friday, and my ear is hurt me. | Fever since Friday I had, ear also. = Describe the fever and your ear
+- All right. Do you have your insurance card?
+* Yes, here it is. How much is the copay? | Yes, here is. How much copay it is? | Yes, take it. What is price? = Show it and ask what you pay yourself
+
+== calendar | Culture | Holidays and school | Thanksgiving | Follow the American year
++ Thanksgiving = 🦃 the holiday on the fourth Thursday of November
++ fall = 🍂 the season after summer ; British: autumn.
++ grade = a school year, or a mark for school work
++ freshman = a first-year student in high school or college
++ potluck = a meal where every guest brings a dish
++ day off = a day when you do not work
++ long weekend = three free days, from Friday or Monday
++ RSVP = to reply to an invitation ; Say the four letters.
+> We have Monday [off|out|free of|away] this week = Say you don't work on Monday
+~ This week we have Monday off
+> What are you doing [for|on the|in|to] Thanksgiving? = Ask about plans for a holiday
+> She is in the [eighth|eight|eights|eighteen] grade = Say which school year she is in
+> Feel free [to bring|bringing|bring|for bring] a friend = Tell a guest that one more person is welcome
+> What can I [bring|take there|carry on|fetch]? = Offer to bring food when you are invited
+! The American year
+Independence Day is July 4. Halloween is October 31. Labor Day is the first Monday in September.
+When someone invites you to dinner, ask what you can bring. If they say "Just yourself", a small gift is still welcome.
+High school has four years: freshman, sophomore, junior, senior. College uses the same four names.
+# An invitation
+- Hi all! We're hosting a potluck on Sunday, November 22, at 4 p.m., the weekend before Thanksgiving.
+- We'll take care of the turkey and drinks. Please bring a side dish or a dessert, and tell us which, so we don't end up with nine pies.
+- Kids are welcome, and so are empty containers for leftovers. RSVP by the 15th. Beth and Omar
+? What will Beth and Omar provide? = Turkey and drinks | Desserts | All the food | Containers
+? Why should guests say what they will bring? = To avoid too much of one thing | To share the cost | To help with allergies | To choose a winner
+? What does "RSVP by the 15th" mean? = Reply no later than November 15 | Arrive on November 15 | Pay by November 15 | Cook on November 15

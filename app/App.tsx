@@ -89,8 +89,8 @@ export function App() {
   if (!s.course) return <Welcome onReady={() => go('learn')} onTest={() => go('placement')} />
   const course = COURSES[s.course]
   if (path === 'placement') return <Placement onDone={() => go('learn')} />
-  if (path === 'session' && active) return <Player key={active.key} session={active.session} course={s.course} onClose={() => window.history.back()} onAgain={() => setActive({ ...active, session: active.make(), key: Date.now() })} />
-  if (path === 'test' && test) return <Test key={test.key} mock={test.mock} onClose={() => window.history.back()} />
+  if (path === 'session' && active) return <Player key={active.key} session={active.session} course={s.course} onAgain={() => setActive({ ...active, session: active.make(), key: Date.now() })} />
+  if (path === 'test' && test) return <Test key={test.key} mock={test.mock} />
   const page: Page = path in PAGES ? (path as Page) : 'home'
   const View = PAGES[page]
   return (

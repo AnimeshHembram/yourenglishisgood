@@ -1,4 +1,4 @@
-import type { Item } from './types'
+import type { Item, TestQuestion } from './types'
 
 export type Verdict = 'correct' | 'close' | 'wrong'
 
@@ -29,8 +29,27 @@ export function tokens(sentence: string): string[] {
   return sentence.replace(/[.,?!]/g, '').split(' ').filter(Boolean).map((w, i) => (i === 0 && !/^I('|$)/.test(w) ? w[0].toLowerCase() + w.slice(1) : w))
 }
 export function checkOrder(tiles: string[], item: Item): boolean {
-  const got = normalize(tiles.join(' '))
-  return [item.s, ...(item.alts ?? [])].some((a) => normalize(a) === got)
+  // Please can go first, last or in the middle.
+  const plain = (t: string) => normalize(t).split(' ').filter((w) => w !== 'please').join(' ')
+  const got = plain(tiles.join(' '))
+  return [item.s, ...(item.alts ?? [])].some((a) => plain(a) === got)
+}
+/** Cut a long text into pieces a voice can finish. Chrome goes silent after about 15 seconds of one piece. */
+export function spokenParts(text: string, max: number): string[] {
+  const out: string[] = []
+  let now = ''
+  const add = (bit: string) => { if (now && now.length + bit.length > max) { out.push(now.trim()); now = '' } now += bit }
+  for (const line of text.match(/[^.!?]+[.!?]*["')\]]*\s*|[.!?]+\s*/g) ?? [])
+    if (line.length <= max) add(line)
+    else for (const word of line.match(/\S+\s*/g) ?? []) { add(word); if (now.length > max / 2 && /[,;:]\s*$/.test(word)) { out.push(now.trim()); now = '' } }
+  if (now.trim()) out.push(now.trim())
+  return out
+}
+export const rightAnswer = (q: TestQuestion) => q.options?.[0] ?? q.typed?.[0] ?? q.build!.join(' ')
+export function isRight(q: TestQuestion, mine: string | undefined): boolean {
+  if (!mine) return false
+  if (q.options) return mine === q.options[0]
+  return (q.typed ?? [q.build!.join(' '), ...(q.also ?? [])]).some((a) => normalize(a) === normalize(mine))
 }
 /** Cut a word into tiles: single letters when short, small groups when long. */
 export function pieces(word: string): string[] {

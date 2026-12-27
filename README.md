@@ -31,9 +31,11 @@ To put the website online, see [docs/WEBSITE.md](docs/WEBSITE.md).
 | American English | Words, spelling, sounds, small talk, restaurants, idioms, errands |
 | Business and profession | Email, meetings, calls, interviews, resumes, presentations, negotiating, finance, culture |
 
+Hindi meanings show under the English ones in levels A0 to A2 of Scratch to Pro. Settings turns them off.
+
 ## Practice tests
 
-Two for IELTS, two for TOEFL and one job interview, on the Games page. Each part has its own clock. Listening and reading are marked; writing and speaking come back with a model answer and a checklist. They are short versions and give no official score.
+Three for IELTS (one is the General Training letter), two for TOEFL, one for American English and one job interview, on the Games page. Each part has its own clock. Listening, reading and sentence building are marked; writing and speaking come back with a model answer and a checklist. They are short versions and give no official score.
 
 ## Where things are
 
@@ -53,7 +55,7 @@ Two for IELTS, two for TOEFL and one job interview, on the Games page. Each part
 
 - Full-length exams, and marking of essays or speech
 - Studio recordings. Sound comes from the device's own English voices
-- Meanings in other languages. Everything is explained in simple English, with pictures for first words
+- Meanings in languages other than English and Hindi
 - Sign-in and syncing. A backup file moves progress between devices
 
 Fonts: Baloo 2 by Ek Type and Andika by SIL, both SIL Open Font License 1.1.
