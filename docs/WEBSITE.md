@@ -1,40 +1,60 @@
-# Putting the website online
+# The web and phone app
 
-This is optional. The desktop app does not need it.
+One address serves both: https://animeshhembram.github.io/yourenglishisgood/
 
-The website is a set of plain files with no server behind it, so free hosting is enough. It must be served over HTTPS, or browsers block the microphone.
+In a browser it is a website. Installed on a phone it is an app (a progressive web app): its own icon, full screen, and a copy on the phone so it opens without the internet. There is no app store and no server.
 
-## GitHub Pages, the simplest way
+## Put a new version online
 
-The repository already holds the finished page, `index.html`, so GitHub can show it as it is.
+```
+npm run release
+```
 
-1. On GitHub, open the repository's **Settings**, then **Pages**.
-2. Under **Source**, choose **Deploy from a branch**.
-3. Choose the branch `main` and the folder `/ (root)`, then **Save**.
+This updates the Windows app and the phone app together. To update only the website and phones:
 
-After a minute or two the app is at https://animeshhembram.github.io/yourenglishisgood/. Run `npm run build` before you push, because this page shows the `index.html` you pushed. This version is one file, so it needs a connection to open; the Cloudflare version below also opens offline.
+```
+npm run build
+git add .
+git commit -m "What you changed"
+git push
+```
 
-## Cloudflare Pages, updated on every push
+GitHub Pages shows it after a minute or two. **Always build first:** the site is the `index.html` and `sw.js` you push, not the files in `app/`.
 
-1. In the Cloudflare dashboard, create a Pages project and connect it to the GitHub repository.
-2. Build command: `npm run build`
-3. Build output directory: `dist`
-4. Save and deploy.
+## How phones install it
 
-The `.node-version` file tells it to use Node.js 24. After this, every push to `main` updates the site.
+| Phone | How |
+|---|---|
+| Android, Chrome, Edge or Samsung Internet | **Install** on the dashboard, or the browser menu, then **Install app** |
+| iPhone and iPad | **Share**, then **Add to Home Screen**. The app shows these steps |
+| Inside Instagram or Facebook | Those cannot install anything. The app explains how to open the page in the browser |
 
-## Any other host
+An app installed on an iPhone starts empty, even if the person used the website before, because iPhones keep the two apart. A backup file from Settings moves the progress. On Android both share it.
 
-Run `npm run build` and upload the contents of `dist/`. It also works inside a subfolder of a site.
+## How updates reach phones
 
-## Your own domain
+The phone downloads a new version quietly, checks that it is complete, and offers **Update now**. Someone who presses Later gets it the next time the app starts fresh. A lesson is never interrupted, and progress stays as it is.
 
-Links you share show a picture. Cloudflare Pages needs nothing for this. For your own domain, or another host, set `SITE_URL` when building, for example `SITE_URL=https://example.com`.
+## What the files do
+
+| File | What it does |
+|---|---|
+| `index.html` | The whole app in one file, made by the build. It also opens with a double-click |
+| `sw.js` | Keeps the offline copy, made by the build from `app/sw.js` |
+| `public/app.webmanifest` | The name, icon, colors and shortcuts of the installed app |
+| `app/core/pwa.ts` | Installing and updating |
+| `app/components/Install.tsx` | The card and the steps people see |
+
+## First-time setup on GitHub
+
+Already done for this project. **Settings**, **Pages**, **Deploy from a branch**, `main`, `/ (root)`.
+
+## Moving to your own domain
+
+Change the address in `app/index.html` (`og:url` and `og:image`) and the `id` in `public/app.webmanifest`. Progress belongs to the address, so people start again unless they bring a backup.
 
 ## What to know
 
-- After the first visit the site also opens without a connection. New versions arrive on the next visit.
-
-- Progress is stored in each visitor's browser for that address. Changing the address starts everyone again, unless they move a backup file from Settings.
-- Voices come from the visitor's device, so they sound different from one device to the next.
-- Browsers too old to run the site show a message asking for an update.
+- Voices come from the phone or computer, so they sound different from one to the next.
+- iPhones do not offer vibration to web apps.
+- Browsers too old to run the app show a message asking for an update.

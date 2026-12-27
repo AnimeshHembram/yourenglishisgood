@@ -63,6 +63,16 @@ export function App() {
     root.dataset.book = s.course ?? 'pro'
   }, [theme, textSize, s.course])
 
+  // The tabs have a coloured bar behind the phone's clock; lessons, tests and the welcome page do not.
+  const onCover = !!s.course && path !== 'placement' && !(path === 'session' && active) && !(path === 'test' && test)
+  useEffect(() => {
+    const dark = matchMedia('(prefers-color-scheme: dark)'), wide = matchMedia('(min-width: 900px)')
+    const paint = () => document.querySelector('meta[name=theme-color]')?.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue(onCover && !wide.matches ? '--cover' : '--ground').trim())
+    paint()
+    for (const m of [dark, wide]) m.addEventListener('change', paint)
+    return () => { for (const m of [dark, wide]) m.removeEventListener('change', paint) }
+  }, [onCover, theme, s.course])
+
   const start = useCallback((make: () => Session) => {
     void navigator.storage?.persist?.()
     setActive({ make, session: make(), key: Date.now() })

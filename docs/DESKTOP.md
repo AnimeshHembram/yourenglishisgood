@@ -20,7 +20,7 @@ Commit your changes, then:
 npm run release
 ```
 
-That turns 1.0.0 into 1.0.1. Use `npm run release minor` for something bigger, which turns 1.0.1 into 1.1.0. GitHub then builds the installer, opens it on a real Windows computer, lets an installed copy update itself, and publishes the version only if all of that worked.
+The website and the phone app get the same version at the same time. That turns 1.0.0 into 1.0.1. Use `npm run release minor` for something bigger, which turns 1.0.1 into 1.1.0. GitHub then builds the installer, opens it on a real Windows computer, lets an installed copy update itself, and publishes the version only if all of that worked.
 
 ## How updates reach people
 

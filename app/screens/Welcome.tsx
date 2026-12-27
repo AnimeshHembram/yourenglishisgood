@@ -3,6 +3,7 @@ import { CODES, COURSES, LEVELS } from '../content'
 import { ex, sample } from '../core/exercises'
 import { setCourse, setPlaced, setSettings, useStore } from '../core/store'
 import { Confetti } from '../components/Celebrate'
+import { InstallCard } from '../components/Install'
 import { Bar, Ruled } from '../components/Paper'
 import { Pip, Says } from '../components/Pip'
 import { StepView } from '../player/StepView'
@@ -31,6 +32,7 @@ export function Welcome({ onReady, onTest }: { onReady: () => void; onTest: () =
           </button>
         ))}
       </div>
+      <InstallCard />
     </main>
   )
 }

@@ -1,11 +1,12 @@
 import { useRef, useState, type ReactNode } from 'react'
 import type { PageProps } from '../app-types'
+import { InstallCard } from '../components/Install'
 import { AboutApp } from '../components/Updates'
 import { SoundNotice } from '../components/Sound'
 import { Sheet } from '../components/Sheet'
 import { TopBar } from '../components/TopBar'
 import { desktop, giveFile } from '../core/device'
-import { sfx } from '../core/effects'
+import { canBuzz, sfx } from '../core/effects'
 import { dayKey, didSaveFail, eraseAll, get, isState, replaceState, setSettings, useStore, type Accent } from '../core/store'
 import { play, useVoices, voice, wantedAccent } from '../core/voice'
 
@@ -28,6 +29,7 @@ export function Settings({ course, go }: PageProps) {
   return (
     <div className="page settings">
       <TopBar title="Settings" />
+      <InstallCard />
       <section><h2>Learning</h2>
         <Row name="Daily goal"><select value={x.goal} onChange={(e) => setSettings({ goal: Number(e.target.value) })}>{[10, 20, 40, 60].map((n) => <option key={n} value={n}>{n} answers</option>)}</select></Row>
         {course.code === 'pro' && <Row name="Hindi meanings, A0 to A2"><Switch on={x.hindi} set={(on) => setSettings({ hindi: on })} /></Row>}
@@ -35,6 +37,7 @@ export function Settings({ course, go }: PageProps) {
       </section>
       <section><h2>Voice and sounds</h2>
         <Row name="Game sounds"><Switch on={x.effects} set={(on) => { setSettings({ effects: on }); sfx.reward() }} /></Row>
+        {canBuzz && <Row name="Vibration"><Switch on={x.buzz} set={(on) => { setSettings({ buzz: on }); sfx.tap() }} /></Row>}
         <Row name="Accent"><select value={x.accent} onChange={(e) => setSettings({ accent: e.target.value as Accent })}>{ACCENTS.map(([a, n]) => <option key={a} value={a}>{n}</option>)}</select></Row>
         <Row name="Speaking speed"><input type="range" min="0.5" max="1.2" step="0.05" value={x.rate} onChange={(e) => setSettings({ rate: Number(e.target.value) })} aria-valuetext={`${Math.round(x.rate * 100)}%`} /></Row>
         {v ? <p>{v.lang.toLowerCase() === wantedAccent().toLowerCase() ? `Using ${v.name}. ` : `No ${accentName(wantedAccent())} voice was found, so ${v.name} is used with another accent. `}<button className="link" onClick={() => play('Your English is good.')}>Hear it</button></p> : <SoundNotice />}
@@ -44,11 +47,11 @@ export function Settings({ course, go }: PageProps) {
         <Row name="Theme"><select value={x.theme} onChange={(e) => setSettings({ theme: e.target.value as typeof x.theme })}><option value="system">Match device</option><option value="light">Light</option><option value="dark">Dark</option></select></Row>
       </section>
       <section><h2>Your progress</h2>
-        <p>{desktop ? 'Progress is kept on this computer.' : 'Progress is kept in this browser.'} There is no account, and nothing is uploaded.</p>
-        <p>To move it to another computer, or from the browser to the desktop app, save a backup in one place and restore it in the other.</p>
+        <p>{desktop ? 'Progress is kept on this computer.' : 'Progress is kept on this device, in this browser.'} There is no account, and nothing is uploaded.</p>
+        <p>To move it to another phone or computer, save a backup in one place and restore it in the other.</p>
         {didSaveFail() && <p className="notice">Storage is blocked here, so progress will be lost when you close the page. Save a backup first.</p>}
         <div className="row start">
-          <button onClick={() => giveFile(`english-progress-${dayKey()}.json`, JSON.stringify(get()))}>Save backup</button>
+          <button onClick={() => void giveFile(`english-progress-${dayKey()}.json`, JSON.stringify(get())).catch(() => setMsg('The backup could not be saved. Try again.'))}>Save backup</button>
           <button onClick={() => file.current?.click()}>Restore backup</button>
           <button onClick={() => setErasing(true)}>Erase progress</button>
         </div>

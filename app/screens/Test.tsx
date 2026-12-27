@@ -9,6 +9,7 @@ import { isRight, rightAnswer } from '../core/check'
 import { shuffle } from '../core/exercises'
 import { dayKey, get, keepTest, logSession, minutes, record } from '../core/store'
 import type { Mock, TestPart, TestQuestion } from '../core/types'
+import { useAwake } from '../core/useAwake'
 import { canPlay, playTalk, stop } from '../core/voice'
 import { useActiveTime } from '../player/useActiveTime'
 import { useRecorder } from '../player/useRecorder'
@@ -60,6 +61,7 @@ export function Test({ mock }: { mock: Mock }) {
   const active = useActiveTime(running && begun, 10 * 60_000)
   const onClose = useBrowserBack(running, () => setLeaving(true))
   const back = () => (running ? setLeaving(true) : onClose())
+  useAwake(running)
   useEffect(() => stop, [at, begun])
   useEffect(() => {
     if (!running) return

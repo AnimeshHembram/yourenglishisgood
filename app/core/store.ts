@@ -45,10 +45,10 @@ export interface State {
   tests: Record<string, { right: number; total: number }>
   /** Quests whose reward was collected, per day. */
   claimed: Record<string, string[]>
-  settings: { accent: Accent; rate: number; textSize: number; goal: number; theme: 'system' | 'light' | 'dark'; effects: boolean; hindi: boolean }
+  settings: { accent: Accent; rate: number; textSize: number; goal: number; theme: 'system' | 'light' | 'dark'; effects: boolean; buzz: boolean; hindi: boolean }
 }
 const KEY = 'your-english-is-good'
-export const blank = (): State => ({ v: 1, courses: {}, days: {}, points: 0, log: [], past: [], tests: {}, claimed: {}, settings: { accent: 'auto', rate: 0.9, textSize: 1, goal: 20, theme: 'system', effects: true, hindi: true } })
+export const blank = (): State => ({ v: 1, courses: {}, days: {}, points: 0, log: [], past: [], tests: {}, claimed: {}, settings: { accent: 'auto', rate: 0.9, textSize: 1, goal: 20, theme: 'system', effects: true, buzz: true, hindi: true } })
 export const blankCourse = (): CourseState => ({ best: {}, placed: [], cards: {}, skills: {}, mistakes: [] })
 
 export function isState(x: unknown): x is State {

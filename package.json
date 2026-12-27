@@ -15,6 +15,7 @@
     "dev": "vite",
     "test": "vitest run",
     "build": "tsc --noEmit && vite build && vite build --mode single",
+    "version": "npm run build && git add index.html sw.js",
     "make-installer": "npm run build && electron-builder --publish never",
     "try-installed": "node desktop/try.mjs",
     "release": "node desktop/release.mjs"

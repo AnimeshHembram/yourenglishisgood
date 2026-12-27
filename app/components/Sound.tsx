@@ -1,4 +1,4 @@
-import { desktop } from '../core/device'
+import { desktop, touch } from '../core/device'
 import { canPlay, play, useVoices } from '../core/voice'
 import { Icon } from './Icon'
 
@@ -17,7 +17,7 @@ export function SoundNotice() {
   return (
     <div className="notice">
       <Icon name="sound" />
-      <p>{desktop ? 'This computer has no English voice yet, so listening questions are left out.' : 'No English voice was found in this browser, so listening questions are left out. Check the speech settings, or open the site in Microsoft Edge or Chrome.'} {desktop?.addVoice && <button className="link" onClick={desktop.addVoice}>Add a voice</button>}</p>
+      <p>{desktop ? 'This computer has no English voice yet, so listening questions are left out.' : touch ? 'No English voice was found on this phone, so listening questions are left out. On Android, install or update Speech Services by Google from the Play Store, then open the app again.' : 'No English voice was found in this browser, so listening questions are left out. Check the speech settings, or open the site in Microsoft Edge or Chrome.'} {desktop?.addVoice && <button className="link" onClick={desktop.addVoice}>Add a voice</button>}</p>
     </div>
   )
 }

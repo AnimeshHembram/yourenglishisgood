@@ -1,16 +1,20 @@
 # Your English Is Good
 
-Learn English from the first letter to IELTS, TOEFL and work. Free, with no account.
+Learn English from the first letter to IELTS, TOEFL and work, on a phone or a computer. Free, with no account.
 
-### [▶ Open the web app](https://animeshhembram.github.io/yourenglishisgood/)
+### [▶ Open the app](https://animeshhembram.github.io/yourenglishisgood/)
 
-Nothing to install. To keep this page open, hold **Ctrl** (**Cmd** on a Mac) while you press the link, and it opens in a new tab.
+**On a phone**, open the link and press **Install**, or **Show me how**. It gets its own icon, opens full screen and works without the internet. It needs no app store and updates itself.
+
+**On a computer**, it runs in the browser with nothing to install. Hold **Ctrl** (**Cmd** on a Mac) while you press the link to open it in a new tab.
+
+<img src="docs/pictures/dashboard.png" width="190" alt="Dashboard with streak, XP and daily quests" /> <img src="docs/pictures/learner.png" width="190" alt="The path through a course" /> <img src="docs/pictures/lesson.png" width="190" alt="A question with a right answer" /> <img src="docs/pictures/games.png" width="190" alt="Practice tests and games" />
 
 ### [⬇ Download the Windows app](https://github.com/AnimeshHembram/yourenglishisgood/releases/latest/download/Your-English-Is-Good-Setup.exe)
 
 For Windows 10 and 11. It works without the internet and updates itself. If Windows shows a blue warning, press **More info** and **Run anyway** ([why it does that](docs/DESKTOP.md)).
 
-Progress stays on your own computer: in the browser for the web app, in the app for the Windows app. A backup file in Settings moves it from one to the other.
+Progress stays on each phone or computer. A backup file in Settings moves it from one to another.
 
 ## Work on it
 
@@ -21,10 +25,10 @@ npm install
 npm start           # opens the app
 npm run dev         # the same pages in a browser, changing as you edit
 npm test
-npm run release     # sends a new version to everyone who has the app
+npm run release     # sends a new version to every phone and every Windows app
 ```
 
-[docs/DESKTOP.md](docs/DESKTOP.md) explains releases and updates. `npm run build` remakes `index.html`, which is the whole web app in one file. It opens with a double-click, and every push to `main` updates it online. See [docs/WEBSITE.md](docs/WEBSITE.md).
+[docs/DESKTOP.md](docs/DESKTOP.md) explains releases and updates. [docs/WEBSITE.md](docs/WEBSITE.md) explains the web and phone app: `npm run build` remakes it as `index.html` and `sw.js`, and pushing them to `main` puts it online.
 
 ## Courses
 
@@ -61,6 +65,7 @@ Three for IELTS (one is the General Training letter), two for TOEFL, one for Ame
 - Mac and Linux versions
 - Studio recordings. Sound comes from the computer's own English voices
 - Meanings in languages other than English and Hindi
+- Reminders on phones. They need a server to send them
 - Sign-in and syncing. A backup file moves progress between computers
 
 Fonts: Baloo 2 by Ek Type and Andika by SIL, both SIL Open Font License 1.1.

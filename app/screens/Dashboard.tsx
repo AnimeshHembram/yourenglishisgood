@@ -1,3 +1,4 @@
+import { InstallCard } from '../components/Install'
 import { Icon, Tick } from '../components/Icon'
 import { Bar } from '../components/Paper'
 import { Pip } from '../components/Pip'
@@ -28,6 +29,7 @@ export function Dashboard({ course, start, go }: PageProps) {
         </div>
         {next ? <button onClick={() => start(lessonSession(course, next.unit, next.lesson))}>{Object.keys(l.best).length ? 'Continue' : 'Start'}</button> : <button onClick={() => go('games')}>Go to games</button>}
       </section>
+      <InstallCard dismiss />
       <div className="cards">
         <div>
           <Quests />

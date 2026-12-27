@@ -1,3 +1,4 @@
+import { touch } from './device'
 import { get } from './store'
 
 /** Short sounds made on the spot, so there are no files to load. */
@@ -20,11 +21,14 @@ function notes(list: [hz: number, at: number, length: number][], type: Oscillato
     }
   } catch { /* no sound is fine */ }
 }
+/** A short tap you can feel. iPhones do not offer this to web apps. */
+export const canBuzz = touch && typeof navigator !== 'undefined' && 'vibrate' in navigator
+const buzz = (...pattern: number[]) => { if (canBuzz && get().settings.buzz) navigator.vibrate(pattern) }
 export const sfx = {
   /** The pitch climbs with the number of right answers in a row. */
-  right: (combo: number) => { const k = 2 ** (Math.min(combo, 8) / 12); notes([[587 * k, 0, 0.14], [880 * k, 0.09, 0.25]], 'sine', 0.16) },
-  wrong: () => { notes([[233, 0, 0.16], [185, 0.12, 0.26]], 'triangle', 0.16) },
-  finish: () => { notes([[523, 0, 0.2], [659, 0.11, 0.2], [784, 0.22, 0.2], [1047, 0.33, 0.5]], 'sine', 0.15) },
-  reward: () => { notes([[988, 0, 0.12], [1319, 0.08, 0.35]], 'square', 0.05) },
-  tap: () => { notes([[440, 0, 0.05]], 'sine', 0.06) },
+  right: (combo: number) => { const k = 2 ** (Math.min(combo, 8) / 12); notes([[587 * k, 0, 0.14], [880 * k, 0.09, 0.25]], 'sine', 0.16); buzz(18) },
+  wrong: () => { notes([[233, 0, 0.16], [185, 0.12, 0.26]], 'triangle', 0.16); buzz(40, 60, 40) },
+  finish: () => { notes([[523, 0, 0.2], [659, 0.11, 0.2], [784, 0.22, 0.2], [1047, 0.33, 0.5]], 'sine', 0.15); buzz(30, 50, 30, 50, 60) },
+  reward: () => { notes([[988, 0, 0.12], [1319, 0.08, 0.35]], 'square', 0.05); buzz(30, 50, 30) },
+  tap: () => { notes([[440, 0, 0.05]], 'sine', 0.06); buzz(8) },
 }
