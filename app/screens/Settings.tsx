@@ -1,6 +1,7 @@
 import { useRef, useState, type ReactNode } from 'react'
 import type { PageProps } from '../app-types'
 import { InstallCard } from '../components/Install'
+import { NameField } from '../components/NameField'
 import { AboutApp } from '../components/Updates'
 import { SoundNotice } from '../components/Sound'
 import { Sheet } from '../components/Sheet'
@@ -31,6 +32,7 @@ export function Settings({ course, go }: PageProps) {
       <TopBar title="Settings" />
       <InstallCard />
       <section><h2>Learning</h2>
+        <Row name="Your name"><NameField /></Row>
         <Row name="Daily goal"><select value={x.goal} onChange={(e) => setSettings({ goal: Number(e.target.value) })}>{[10, 20, 40, 60].map((n) => <option key={n} value={n}>{n} answers</option>)}</select></Row>
         {course.code === 'pro' && <Row name="Hindi meanings, A0 to A2"><Switch on={x.hindi} set={(on) => setSettings({ hindi: on })} /></Row>}
         {course.code === 'pro' && <p><button className="link" onClick={() => go('placement')}>Take the level test</button> to find where to start.</p>}

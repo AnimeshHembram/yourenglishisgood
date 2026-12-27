@@ -33,6 +33,8 @@ export interface Entry {
 export type Accent = 'auto' | 'en-US' | 'en-GB' | 'en-IN' | 'en-AU'
 export interface State {
   v: 1
+  /** What the learner wrote on the notebook's cover. */
+  name: string
   course?: CourseCode
   courses: Partial<Record<CourseCode, CourseState>>
   /** Questions answered per local day. */
@@ -47,8 +49,9 @@ export interface State {
   claimed: Record<string, string[]>
   settings: { accent: Accent; rate: number; textSize: number; goal: number; theme: 'system' | 'light' | 'dark'; effects: boolean; buzz: boolean; hindi: boolean }
 }
+export const NAME_LENGTH = 40
 const KEY = 'your-english-is-good'
-export const blank = (): State => ({ v: 1, courses: {}, days: {}, points: 0, log: [], past: [], tests: {}, claimed: {}, settings: { accent: 'auto', rate: 0.9, textSize: 1, goal: 20, theme: 'system', effects: true, buzz: true, hindi: true } })
+export const blank = (): State => ({ v: 1, name: '', courses: {}, days: {}, points: 0, log: [], past: [], tests: {}, claimed: {}, settings: { accent: 'auto', rate: 0.9, textSize: 1, goal: 20, theme: 'system', effects: true, buzz: true, hindi: true } })
 export const blankCourse = (): CourseState => ({ best: {}, placed: [], cards: {}, skills: {}, mistakes: [] })
 
 export function isState(x: unknown): x is State {
@@ -62,6 +65,7 @@ function merge(s: State): State {
   return compact({
     ...b, ...s, courses,
     course: s.course && CODES.includes(s.course) ? s.course : undefined,
+    name: typeof s.name === 'string' ? s.name.slice(0, NAME_LENGTH) : '',
     points: Number(s.points) || 0,
     claimed: s.claimed && typeof s.claimed === 'object' ? s.claimed : {},
     // Before results had their own place, they were read from the log.
@@ -119,6 +123,7 @@ function patch(fn: (l: CourseState) => CourseState) {
   set((s) => (s.course ? { ...s, courses: { ...s.courses, [s.course]: fn(courseState(s)) } } : s))
 }
 export const setCourse = (course: CourseCode) => set((s) => ({ ...s, course, courses: { ...s.courses, [course]: s.courses[course] ?? blankCourse() } }))
+export const setName = (name: string) => set((s) => ({ ...s, name: name.slice(0, NAME_LENGTH) }))
 export const setSettings = (p: Partial<State['settings']>) => set((s) => ({ ...s, settings: { ...s.settings, ...p } }))
 /** Taking the level test again can open more, but never closes what is open. */
 export const setPlaced = (ids: string[]) => patch((l) => ({ ...l, placed: [...new Set([...l.placed, ...ids])] }))

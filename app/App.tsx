@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Go, Page } from './app-types'
 import { Icon } from './components/Icon'
+import { NameField } from './components/NameField'
 import { UpdateReady } from './components/Updates'
 import { COURSES } from './content'
 import { courseStage, courseState, levelOf, useStore } from './core/store'
@@ -35,7 +36,7 @@ function Menu({ page, course }: { page: Page; course: Course }) {
       <button ref={button} className="burger" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}><Icon name={open ? 'close' : 'menu'} /></button>
       <div className="label">
         <b>Your English Is Good</b>
-        <dl><dt>Subject</dt><dd>{course.name}</dd><dt>{course.inOrder ? 'Class' : 'Done'}</dt><dd>{courseStage(courseState(s), course)}</dd><dt>Level</dt><dd>{levelOf(s.points).level}</dd></dl>
+        <dl><dt>Name</dt><dd><NameField /></dd><dt>Subject</dt><dd>{course.name}</dd><dt>{course.inOrder ? 'Class' : 'Done'}</dt><dd>{courseStage(courseState(s), course)}</dd><dt>Level</dt><dd>{levelOf(s.points).level}</dd></dl>
       </div>
       {NAV.map(([p, name]) => <a key={p} className={p} href={`#/${p}`} aria-current={page === p ? 'page' : undefined} onClick={() => setOpen(false)}><Icon name={p} /><span>{name}</span></a>)}
     </nav>

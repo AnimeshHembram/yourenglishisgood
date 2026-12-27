@@ -83,3 +83,10 @@ nav a[aria-current] .icon { animation: pop 0.3s; }
 .update .icon { color: var(--sun, #ffc531); font-size: 1.6rem; }
 .update p { flex: 1 1 calc(100% - 4rem); line-height: 1.35; }
 @media (max-width: 899px) { .update { right: 1rem; left: 1rem; bottom: calc(6rem + var(--bottom)); } }
+
+/* The name, written on the cover like on a real notebook */
+.name { min-width: 0; width: 100%; font: inherit; font-weight: 700; color: inherit; background: none; border: 0; border-radius: 4px; padding: 0; text-overflow: ellipsis; }
+.name::placeholder { color: var(--soft); opacity: 1; font-weight: 400; }
+nav .label .name::placeholder { color: #55607a; }
+.set:has(.name) b { white-space: nowrap; }
+.set .name { max-width: 13rem; min-height: 48px; padding: 0.4rem 0.9rem; border: 2px solid var(--rule); border-radius: 14px; background: var(--surface); font-size: 1.05rem; }
