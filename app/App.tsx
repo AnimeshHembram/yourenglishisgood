@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import type { Go, Page } from './app-types'
 import { Icon } from './components/Icon'
 import { NameField } from './components/NameField'
+import { barOf } from './components/Wallpaper'
 import { UpdateReady } from './components/Updates'
 import { COURSES } from './content'
+import { wallOf } from './content/walls'
 import { courseStage, courseState, levelOf, useStore } from './core/store'
 import type { Course, Mock } from './core/types'
 import { Player, type Session } from './player/Player'
@@ -56,6 +58,7 @@ export function App() {
     return () => window.removeEventListener('hashchange', f)
   }, [])
   const { theme, textSize } = s.settings
+  const wall = wallOf(s.settings.wall)
   useEffect(() => {
     const root = document.documentElement
     root.style.fontSize = `${textSize * 100}%`
@@ -69,11 +72,11 @@ export function App() {
   const onCover = !!s.course && path !== 'placement' && !(path === 'session' && active) && !(path === 'test' && test)
   useEffect(() => {
     const dark = matchMedia('(prefers-color-scheme: dark)'), wide = matchMedia('(min-width: 900px)')
-    const paint = () => document.querySelector('meta[name=theme-color]')?.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue(onCover && !wide.matches ? (home ? '--sky' : '--cover') : '--ground').trim())
+    const paint = () => document.querySelector('meta[name=theme-color]')?.setAttribute('content', home && wall && onCover && !wide.matches ? barOf(wall) : getComputedStyle(document.documentElement).getPropertyValue(onCover && !wide.matches ? (home ? '--sky' : '--cover') : '--ground').trim())
     paint()
     for (const m of [dark, wide]) m.addEventListener('change', paint)
     return () => { for (const m of [dark, wide]) m.removeEventListener('change', paint) }
-  }, [onCover, home, theme, s.course])
+  }, [onCover, home, wall, theme, s.course])
 
   const start = useCallback((make: () => Session) => {
     void navigator.storage?.persist?.()
@@ -91,7 +94,7 @@ export function App() {
   const page: Page = path in PAGES ? (path as Page) : 'home'
   const View = PAGES[page]
   return (
-    <div className={page === 'home' ? 'shell on-desk' : 'shell'}>
+    <div className={page !== 'home' ? 'shell' : `shell on-desk ${!wall ? 'meadow' : wall.light ? 'worded on-light' : 'worded'}`} style={wall && ({ '--paper': wall.bg, '--menubar': barOf(wall) } as CSSProperties)}>
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }}>Skip to content</a>
       <Menu page={page} course={course} />
       <main id="main" tabIndex={-1}><View course={course} start={start} go={go} openTest={openTest} /></main>

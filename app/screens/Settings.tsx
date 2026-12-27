@@ -1,6 +1,7 @@
 import { useRef, useState, type ReactNode } from 'react'
 import type { PageProps } from '../app-types'
 import { InstallCard } from '../components/Install'
+import { WallSheet } from '../components/Wallpaper'
 import { NameField } from '../components/NameField'
 import { AboutApp } from '../components/Updates'
 import { SoundNotice } from '../components/Sound'
@@ -22,6 +23,7 @@ export function Settings({ course, go }: PageProps) {
   const file = useRef<HTMLInputElement>(null)
   const [msg, setMsg] = useState('')
   const [erasing, setErasing] = useState(false)
+  const [choosing, setChoosing] = useState(false)
   const v = voice()
   const restore = async (f?: File) => {
     if (!f) return
@@ -46,6 +48,7 @@ export function Settings({ course, go }: PageProps) {
       </section>
       <section><h2>Display</h2>
         <Row name="Text size"><input type="range" min="0.9" max="1.4" step="0.1" value={x.textSize} onChange={(e) => setSettings({ textSize: Number(e.target.value) })} aria-valuetext={`${Math.round(x.textSize * 100)}%`} /></Row>
+        <Row name="Wallpaper"><button aria-haspopup="dialog" onClick={() => setChoosing(true)}>Choose</button></Row>
         <Row name="Theme"><select value={x.theme} onChange={(e) => setSettings({ theme: e.target.value as typeof x.theme })}><option value="system">Match device</option><option value="light">Light</option><option value="dark">Dark</option></select></Row>
       </section>
       <section><h2>Your progress</h2>
@@ -61,6 +64,7 @@ export function Settings({ course, go }: PageProps) {
         <p role="status">{msg}</p>
       </section>
       <AboutApp />
+      {choosing && <WallSheet onClose={() => setChoosing(false)} />}
       {erasing && <Sheet title="Erase everything?" onClose={() => setErasing(false)}>
         <p>Your streak, XP and lessons in all five courses will be gone. This cannot be undone.</p>
         <button autoFocus onClick={() => setErasing(false)}>Keep my progress</button>

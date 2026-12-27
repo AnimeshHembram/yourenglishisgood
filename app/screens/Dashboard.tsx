@@ -3,14 +3,17 @@ import book from '../assets/book.webp'
 import dice from '../assets/dice.webp'
 import eraser from '../assets/eraser.webp'
 import gear from '../assets/gear.webp'
+import picture from '../assets/picture.webp'
 import pad from '../assets/pad.webp'
 import { InstallCard } from '../components/Install'
 import { Icon, type IconName } from '../components/Icon'
 import { Bar } from '../components/Paper'
 import { Sheet } from '../components/Sheet'
+import { WallSheet, Words } from '../components/Wallpaper'
 import { CourseSheet } from '../components/TopBar'
 import type { Go, PageProps } from '../app-types'
 import { COURSES } from '../content'
+import { wallOf } from '../content/walls'
 import { sfx } from '../core/effects'
 import { games } from '../core/games'
 import { claim, courseState, dayBefore, dayKey, dayTotals, gameTotals, lessonDone, levelOf, minutes, nextLesson, quests, streak, unitDone, unitOpen, useStore } from '../core/store'
@@ -23,10 +26,13 @@ const times = (n: number) => `${n} ${n === 1 ? 'round' : 'rounds'}`
 /** The dashboard is a desktop: a wallpaper, a menu bar, widgets and a few icons. */
 export function Dashboard(p: PageProps) {
   const [picking, setPicking] = useState(false)
+  const [choosing, setChoosing] = useState(false)
   const now = useClock()
+  const wall = wallOf(useStore().settings.wall)
   return (
     <div className="desk">
       <MenuBar course={p.course} now={now} pick={() => setPicking(true)} />
+      {wall && <Words wall={wall} />}
       <div className="left">
         <Cover course={p.course} pick={() => setPicking(true)} />
         <Calendar now={now} />
@@ -39,7 +45,8 @@ export function Dashboard(p: PageProps) {
         <MostPlayed go={p.go} />
         <InstallCard dismiss />
       </div>
-      <DeskIcons {...p} />
+      <DeskIcons {...p} choose={() => setChoosing(true)} />
+      {choosing && <WallSheet onClose={() => setChoosing(false)} />}
       {picking && <CourseSheet onClose={() => setPicking(false)} />}
     </div>
   )
@@ -221,8 +228,8 @@ function MostPlayed({ go }: { go: Go }) {
   </>
 }
 
-/** Learner, Games and Settings are tabs on a phone, so only the two quick games stay on the wallpaper there. */
-function DeskIcons({ course, start, go }: PageProps) {
+/** Learner, Games and Settings are tabs on a phone, so only the rest stay on the wallpaper there. */
+function DeskIcons({ course, start, go, choose }: PageProps & { choose: () => void }) {
   const l = courseState(useStore())
   const play = (id: string) => {
     const g = games(course, l, canPlay()).flatMap(([, x]) => x).find((x) => x.id === id)
@@ -235,6 +242,7 @@ function DeskIcons({ course, start, go }: PageProps) {
       <li className="tab"><DeskIcon src={pad} name="Games" onClick={() => go('games')} /></li>
       <li><DeskIcon src={dice} name="Quick mix" onClick={() => play('mix')} /></li>
       {wrong > 0 && <li><DeskIcon src={eraser} name="Mistakes" count={wrong} onClick={() => play('mistakes')} /></li>}
+      <li><DeskIcon src={picture} name="Wallpaper" onClick={choose} /></li>
       <li className="tab"><DeskIcon src={gear} name="Settings" onClick={() => go('settings')} /></li>
     </ul>
   )

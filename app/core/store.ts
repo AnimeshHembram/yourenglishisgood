@@ -47,11 +47,11 @@ export interface State {
   tests: Record<string, { right: number; total: number }>
   /** Quests whose reward was collected, per day. */
   claimed: Record<string, string[]>
-  settings: { accent: Accent; rate: number; textSize: number; goal: number; theme: 'system' | 'light' | 'dark'; effects: boolean; buzz: boolean; hindi: boolean }
+  settings: { accent: Accent; rate: number; textSize: number; goal: number; theme: 'system' | 'light' | 'dark'; effects: boolean; buzz: boolean; hindi: boolean; /** The dashboard's wallpaper. */ wall: string }
 }
 export const NAME_LENGTH = 40
 const KEY = 'your-english-is-good'
-export const blank = (): State => ({ v: 1, name: '', courses: {}, days: {}, points: 0, log: [], past: [], tests: {}, claimed: {}, settings: { accent: 'auto', rate: 0.9, textSize: 1, goal: 20, theme: 'system', effects: true, buzz: true, hindi: true } })
+export const blank = (): State => ({ v: 1, name: '', courses: {}, days: {}, points: 0, log: [], past: [], tests: {}, claimed: {}, settings: { accent: 'auto', rate: 0.9, textSize: 1, goal: 20, theme: 'system', effects: true, buzz: true, hindi: true, wall: 'work' } })
 export const blankCourse = (): CourseState => ({ best: {}, placed: [], cards: {}, skills: {}, mistakes: [] })
 
 export function isState(x: unknown): x is State {
