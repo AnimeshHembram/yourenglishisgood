@@ -2,7 +2,7 @@
 // The phone app's own copy of itself. The build fills in the two names in capitals.
 // Other projects can share this address, so only caches with this name are ever touched.
 const NAME = 'your-english-is-good-'
-const VERSION = '306f6e9e3e07e2a8'
+const VERSION = '7ef91344e79c3c9a'
 const FILES = ["./","public/app.webmanifest","public/icon.svg","public/icon-192.png","public/apple-touch-icon.png"]
 const HOME = new URL('./', self.registration.scope).href
 

@@ -7,6 +7,8 @@
   --cover: #2563eb; --line: var(--cover); --on-line: #fff; --line-edge: color-mix(in srgb, var(--line) 72%, #000);
   --top: env(safe-area-inset-top, 0px); --bottom: env(safe-area-inset-bottom, 0px);
   --tabs: 4.4rem;
+  --day: url('../assets/meadow-day.webp'); --night: url('../assets/meadow-night.webp');
+  --wall: var(--day); --sky: #1f5fae; --grass: #96bf28;
   color-scheme: light;
 }
 /* Every course is its own notebook, with its own cover. */
@@ -17,7 +19,7 @@
 [data-book='work'] { --cover: #6b45d6; --lit: #bba4ff; }
 :root[data-book] { --line: var(--cover); --line-edge: color-mix(in srgb, var(--line) 72%, #000); }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) { --ground: #111826; --surface: #1c2740; --ink: #eef2fb; --soft: #a9b6d0; --rule: #34425f; --edge: #0c121e; --red: #b9485a; --blue: #41628f; --pen: #ff7c8c; --line: var(--lit); --on-line: #101726; --good: #7ce3b2; --good-bg: #12382a; --bad: #ffa3ae; --bad-bg: #4a1f2b; --fire: #ff8a4a; color-scheme: dark; }
+  :root:not([data-theme='light']) { --ground: #111826; --surface: #1c2740; --ink: #eef2fb; --soft: #a9b6d0; --rule: #34425f; --edge: #0c121e; --red: #b9485a; --blue: #41628f; --pen: #ff7c8c; --line: var(--lit); --on-line: #101726; --good: #7ce3b2; --good-bg: #12382a; --bad: #ffa3ae; --bad-bg: #4a1f2b; --fire: #ff8a4a; --wall: var(--night); --sky: #161d4a; --grass: #438122; color-scheme: dark; }
 }
-:root[data-theme='dark'] { --ground: #111826; --surface: #1c2740; --ink: #eef2fb; --soft: #a9b6d0; --rule: #34425f; --edge: #0c121e; --red: #b9485a; --blue: #41628f; --pen: #ff7c8c; --line: var(--lit); --on-line: #101726; --good: #7ce3b2; --good-bg: #12382a; --bad: #ffa3ae; --bad-bg: #4a1f2b; --fire: #ff8a4a; color-scheme: dark; }
+:root[data-theme='dark'] { --ground: #111826; --surface: #1c2740; --ink: #eef2fb; --soft: #a9b6d0; --rule: #34425f; --edge: #0c121e; --red: #b9485a; --blue: #41628f; --pen: #ff7c8c; --line: var(--lit); --on-line: #101726; --good: #7ce3b2; --good-bg: #12382a; --bad: #ffa3ae; --bad-bg: #4a1f2b; --fire: #ff8a4a; --wall: var(--night); --sky: #161d4a; --grass: #438122; color-scheme: dark; }
 

@@ -65,14 +65,15 @@ export function App() {
   }, [theme, textSize, s.course])
 
   // The tabs have a coloured bar behind the phone's clock; lessons, tests and the welcome page do not.
+  const home = !(path in PAGES) || path === 'home'
   const onCover = !!s.course && path !== 'placement' && !(path === 'session' && active) && !(path === 'test' && test)
   useEffect(() => {
     const dark = matchMedia('(prefers-color-scheme: dark)'), wide = matchMedia('(min-width: 900px)')
-    const paint = () => document.querySelector('meta[name=theme-color]')?.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue(onCover && !wide.matches ? '--cover' : '--ground').trim())
+    const paint = () => document.querySelector('meta[name=theme-color]')?.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue(onCover && !wide.matches ? (home ? '--sky' : '--cover') : '--ground').trim())
     paint()
     for (const m of [dark, wide]) m.addEventListener('change', paint)
     return () => { for (const m of [dark, wide]) m.removeEventListener('change', paint) }
-  }, [onCover, theme, s.course])
+  }, [onCover, home, theme, s.course])
 
   const start = useCallback((make: () => Session) => {
     void navigator.storage?.persist?.()
@@ -90,7 +91,7 @@ export function App() {
   const page: Page = path in PAGES ? (path as Page) : 'home'
   const View = PAGES[page]
   return (
-    <div className="shell">
+    <div className={page === 'home' ? 'shell on-desk' : 'shell'}>
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }}>Skip to content</a>
       <Menu page={page} course={course} />
       <main id="main" tabIndex={-1}><View course={course} start={start} go={go} openTest={openTest} /></main>

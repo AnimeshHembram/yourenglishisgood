@@ -36,7 +36,3 @@ export type IconName = keyof typeof PATHS
 export function Icon({ name, solid }: { name: IconName; solid?: boolean }) {
   return <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" fill={solid ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d={PATHS[name]} /></svg>
 }
-/** A teacher's red-pen tick. */
-export function Tick() {
-  return <svg className="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5c1.8 1 3.2 3 4.2 5.5C11 12.5 15 7.5 21 4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
-}
