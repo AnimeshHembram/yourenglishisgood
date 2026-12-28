@@ -210,7 +210,7 @@ Use the -ing form for a fixed arrangement with a time: I'm seeing the doctor at 
 > It is the [best|better|good|most good] shop in town = Say no other shop is as good
 > How [much|many|long|old] does this cost? = Ask the price
 > These shoes are [too|very much|enough|more] small for me = Say you cannot wear the shoes because of the size
-> Do you have this [in|on|at|with] blue? = Ask for the same thing in another colour
+> Do you have this [in|on|at|with] blue? = Ask for the same thing in another color
 ! Comparing things
 Short words add -er and -est: cheap, cheaper, the cheapest.
 Long words use more and most: expensive, more expensive, the most expensive.
@@ -888,11 +888,11 @@ You can leave the word out when another subject follows: the phone I bought.
 Use less for things you cannot count: less water, less traffic.
 Use fewer for things you can count: fewer cars, fewer plastic bags.
 Too and enough: The river is too dirty to swim in. The water is not clean enough to drink.
-@ A meeting of neighbours
+@ A meeting of neighbors
 - There's rubbish all over the park again. What can we do?
 * How about putting in more bins? | How about put more bins in? | What about to put more bins? = Suggest extra bins
 - The city says it has no money.
-* We could collect some money ourselves. | We could to collect money us. | We can collecting some money ourself. = Suggest that the neighbours pay
+* We could collect some money ourselves. | We could to collect money us. | We can collecting some money ourself. = Suggest that the neighbors pay
 - And who would empty them?
 * If we took turns, it would only be once a month each. | If we would take turns, it is one month. | If we take turn, it was once in month. = Say that sharing makes the work small
 
@@ -945,7 +945,7 @@ For requests use ask and to: She asked me to wait.
 Accept part of the other view first: Admittedly, it is expensive. It is true that some people will lose out.
 Then turn: Even so, That said, Nevertheless.
 Despite and in spite of take a noun or -ing: despite the rain, despite being tired. Although takes a full clause.
-@ Should the centre be car-free?
+@ Should the center be car-free?
 - Banning cars will kill the shops. Nobody will come.
 * I see why you'd assume that, but other cities found the opposite. | I see why you assume, but other cities are opposite found. | You assume wrong, other cities. = Accept the worry, then say other places had a different result
 - Those cities have excellent trains. We don't.
@@ -1031,11 +1031,11 @@ Medium: This suggests, tends to, is likely to.
 Weak: This may indicate, could conceivably, it is possible that.
 Match the verb to your evidence. One small study suggests. It does not prove. Two hedges in one sentence are usually one too many.
 # The trouble with certainty
-- Experts who appear on television are rarely the ones who say "it depends". Programmes prefer a firm forecast, however often it turns out to be wrong.
+- Experts who appear on television are rarely the ones who say "it depends". Programs prefer a firm forecast, however often it turns out to be wrong.
 - One long study of political predictions found that the best-known commentators did little better than chance, and that confidence was a poor guide to accuracy.
 - The forecasters who did well shared a habit. They changed their minds in small steps as new facts arrived.
 - They were, in short, less entertaining and more useful.
-? Why are cautious experts seldom on television? = Programmes want clear predictions | They charge too much | They dislike cameras | Their forecasts are wrong
+? Why are cautious experts seldom on television? = Programs want clear predictions | They charge too much | They dislike cameras | Their forecasts are wrong
 ? What did the study find about confidence? = It did not show who was right | It improved accuracy | Viewers disliked it | Only experts had it
 ? What did good forecasters do? = Adjust their views gradually | Refuse to predict | Keep to their first opinion | Copy famous commentators
 

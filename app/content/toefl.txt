@@ -249,7 +249,7 @@ For "closest in meaning" questions, put each choice into the sentence and see wh
 + eligible = having the right to do or get something ; say: EL-i-juh-bul
 + reschedule = to change the time of an event
 + in advance = before a particular time or event
-> The lecture has been moved [to|at|into|on] Room 210 = Announce a new room
+> The lecture has been moved [to|at|for|on] Room 210 = Announce a new room
 > Seats are limited, so sign up [early|earlier than|soonly|earliness] = Advise people not to wait
 > Anyone [interested|interesting|interests|interest] should email the office = Tell people who would like to join what to do
 > I'd rather you [didn't|don't|won't|not] use your phone here = Ask someone politely to put the phone away

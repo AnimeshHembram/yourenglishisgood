@@ -180,3 +180,10 @@ it('has Hindi for every word and sentence of A1, every word of A2 and every firs
   }
   expect([...HINDI.keys()].filter((k) => !known.has(k))).toEqual([])
 })
+
+it('accepts the usual ways to write a time or a price', () => {
+  const time = { q: '', typed: ['5:40 pm', '5:40'] }, price = { q: '', typed: ['£4', '4'] }
+  for (const a of ['5:40pm', '5:40 PM', '5.40 p.m.']) expect(isRight(time, a), a).toBe(true)
+  for (const a of ['£4.00', '£ 4', '4.00']) expect(isRight(price, a), a).toBe(true)
+  for (const a of ['400', '£40', '4.50']) expect(isRight(price, a), a).toBe(false)
+})

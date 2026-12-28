@@ -3,3 +3,4 @@ dist
 out
 # A signing key from the old Android app must never be shared
 android-key
+Claude outputs/

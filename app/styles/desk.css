@@ -58,7 +58,7 @@
 .playing h2, .playing p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .playing p { font-size: 0.74em; color: rgb(255 255 255 / 0.78); }
 .keys { display: flex; justify-content: center; gap: 0.7em; margin-top: 0.3em; }
-.key { width: 1.9em; height: 1.9em; border-radius: 50%; background: rgb(255 255 255 / 0.2); }
+.key { flex: none; width: 1.9em; height: 1.9em; border-radius: 50%; background: rgb(255 255 255 / 0.2); }
 .key.main-key { background: #fff; color: #1a2338; }
 .key:disabled { opacity: 0.4; }
 .glyph { width: 0.95em; height: 0.95em; }
@@ -115,13 +115,15 @@ button.widget:active, .desk-icon:active { transform: scale(0.97); }
   .desk .left, .desk .right { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 0.9rem; }
   .words:not(.walls *) { height: calc(40dvh - 3.6rem); }
   .meadow .icons { margin-top: calc(46dvh - 3.6rem); }
-  .desk .right { order: 1; margin-top: 1rem; font-size: 1.1rem; }
-  .desk .left { order: 2; margin-top: 0.8rem; font-size: 1.12rem; }
+  .desk .right { order: 1; margin-top: 1rem; font-size: min(1.1rem, 5.5vw); }
+  .desk .left { order: 2; margin-top: 0.8rem; font-size: min(1.12rem, 5.6vw); }
   .playing, .rings, .week-sky { grid-column: 1 / -1; }
   .key { width: 2.6em; height: 2.6em; }
   .track { margin-top: 0.1em; }
   .playing { grid-template-columns: 6.6em minmax(0, 1fr); }
   .rings .collect { min-height: 2.4rem; }
+  .menubar { font-size: min(0.95rem, 4.4vw); gap: 0.6em; }
+  .menubar .which { font-size: min(1.05rem, 4.8vw); }
   .icons { display: flex; justify-content: center; gap: 1.6rem; }
   .desk-icon { min-width: 4.8rem; }
   .desk-icon img { width: 3.7em; height: 3.7em; }
@@ -133,14 +135,14 @@ button.widget:active, .desk-icon:active { transform: scale(0.97); }
 
 @media (min-width: 900px) {
   .shell.on-desk { display: block; }
-  .desk { font-size: clamp(0.95rem, 0.5rem + 0.62vw, 1.4rem); display: grid; grid-template-columns: 1fr auto auto; grid-template-rows: auto 1fr; gap: 0 1.1em; padding-bottom: 1.2em; }
-  .menubar { grid-column: 1 / -1; min-height: 2.1rem; padding: 0 1rem 0 3.1rem; gap: 1.3rem; font-size: 0.88rem; }
+  .desk { font-size: min(clamp(0.95rem, 0.5rem + 0.62vw, 1.4rem), 1.95vw); display: grid; grid-template-columns: 1fr auto auto; grid-template-rows: auto 1fr; gap: 0 1.1em; padding-bottom: 1.2em; }
+  .menubar { grid-column: 1 / -1; min-height: 2.1rem; padding: 0 1rem 0 3.1rem; gap: 1.45em; font-size: min(0.88rem, 1.5vw); }
   .menubar .which { min-height: 2.1rem; font-size: inherit; }
-  .menubar .links { display: flex; gap: 1.3rem; }
+  .menubar .links { display: flex; gap: 1.45em; }
   .menubar .links a { color: inherit; text-decoration: none; line-height: 2.1rem; }
   .menubar .links a:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .menubar .wide { display: inline; }
-  .menubar ul { gap: 1.2rem; }
+  .menubar .wide { display: inline; white-space: nowrap; }
+  .menubar ul { gap: 1.35em; }
   .left, .right { padding-top: 1em; }
   .left { grid-area: 2 / 1; }
   .desk > .words { grid-area: 2 / 1; margin-top: 10.5em; }

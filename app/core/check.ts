@@ -46,10 +46,12 @@ export function spokenParts(text: string, max: number): string[] {
   return out
 }
 export const rightAnswer = (q: TestQuestion) => q.options?.[0] ?? q.typed?.[0] ?? q.build!.join(' ')
+/** 5:40pm is 5:40 pm, and £4.00 is £4. */
+const figures = (t: string) => normalize(t.replace(/([£$€])\s+/g, '$1').replace(/(\d)\.00(?!\d)/g, '$1')).replace(/(\d)(am|pm)\b/g, '$1 $2')
 export function isRight(q: TestQuestion, mine: string | undefined): boolean {
   if (!mine) return false
   if (q.options) return mine === q.options[0]
-  return (q.typed ?? [q.build!.join(' '), ...(q.also ?? [])]).some((a) => normalize(a) === normalize(mine))
+  return (q.typed ?? [q.build!.join(' '), ...(q.also ?? [])]).some((a) => figures(a) === figures(mine))
 }
 /** Cut a word into tiles: single letters when short, small groups when long. */
 export function pieces(word: string): string[] {
