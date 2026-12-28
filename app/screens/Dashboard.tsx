@@ -25,11 +25,11 @@ export function Dashboard(p: PageProps) {
     <div className="desk">
       <h1 className="sr">Dashboard</h1>
       {wall && <Words wall={wall} />}
-      <div className="left">
+      <div className="side-a">
         <Cover course={p.course} pick={() => setPicking(true)} />
         <Calendar now={now} />
       </div>
-      <div className="right">
+      <div className="side-b">
         <NowPlaying key={p.course.code} {...p} />
         <Rings />
         <Week />
@@ -64,7 +64,7 @@ function Cover({ course, pick }: { course: Course; pick: () => void }) {
   const l = courseState(useStore())
   const passed = course.units.filter((u) => unitDone(l, u)).length
   return (
-    <button className="bare widget cover" aria-haspopup="dialog" onClick={pick}>
+    <button className="bare widget book-now" aria-haspopup="dialog" onClick={pick}>
       <Heap /><span className="caption"><b>{course.name}</b><small>{passed} of {course.units.length} units</small></span>
     </button>
   )

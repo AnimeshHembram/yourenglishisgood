@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { allItems, CODES, COURSES, HINDI } from '../app/content'
 import { MOCKS } from '../app/content/mocks'
@@ -186,4 +187,18 @@ it('accepts the usual ways to write a time or a price', () => {
   for (const a of ['5:40pm', '5:40 PM', '5.40 p.m.']) expect(isRight(time, a), a).toBe(true)
   for (const a of ['£4.00', '£ 4', '4.00']) expect(isRight(price, a), a).toBe(true)
   for (const a of ['400', '£40', '4.50']) expect(isRight(price, a), a).toBe(false)
+})
+
+it('keeps the dashboard\'s style names to the dashboard', () => {
+  const read = (dir: string) => readdirSync(dir).map((f) => [f, readFileSync(`${dir}/${f}`, 'utf8')] as const)
+  const css = readFileSync('app/styles/desk.css', 'utf8').replace(/\/\*[^]*?\*\//g, '')
+  // Only names that a rule starts with can reach other pages.
+  const own = new Set([...css.matchAll(/(?:^|[,}{])\s*\.([a-z][a-z-]*)/g)].map((m) => m[1]))
+  for (const n of ['shell', 'on-desk', 'on-light', 'on-paper', 'worded', 'bare']) own.delete(n)
+  expect(own.size).toBeGreaterThan(10)
+  for (const [file, text] of ['app/screens', 'app/components', 'app/player'].flatMap(read)) {
+    if (file === 'Dashboard.tsx' || file === 'Wallpaper.tsx') continue
+    const used = [...text.matchAll(/className=(?:"([^"]*)"|\{([^}]*)\})/g)].flatMap((m) => (m[1] ?? m[2]).match(/[a-z][a-z-]*/g) ?? [])
+    expect(used.filter((n) => own.has(n)), file).toEqual([])
+  }
 })

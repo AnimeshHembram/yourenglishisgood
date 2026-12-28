@@ -6,7 +6,7 @@ import { Sheet } from './Sheet'
 
 export function Words({ wall }: { wall: Wall }) {
   return (
-    <div className="words" style={{ '--size': wall.size } as CSSProperties} role="img" aria-label={wall.name}>
+    <div className="wall-words" style={{ '--size': wall.size } as CSSProperties} role="img" aria-label={wall.name}>
       {wall.back && <i style={{ background: wall.back }} />}
       <svg viewBox={wall.box.join(' ')} aria-hidden="true">{wall.parts.map((p, i) => <path key={i} d={p.d} fill={p.fill ?? 'none'} stroke={p.stroke} strokeWidth={p.width} strokeLinecap="round" strokeLinejoin="round" />)}</svg>
     </div>
