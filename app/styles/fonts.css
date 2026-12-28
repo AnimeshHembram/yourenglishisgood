@@ -1,4 +1,5 @@
-/* Baloo 2 by Ek Type, for the interface. Andika by SIL, made for people learning to read, for the English being taught. Both SIL Open Font License 1.1. */
+/* Baloo 2 by Ek Type, for the interface. Andika by SIL, made for people learning to read, for the English being taught. Patrick Hand SC by Patrick Wagesreiter, for the calendar. All SIL Open Font License 1.1. */
 @font-face { font-family: 'Andika'; font-weight: 400; font-display: swap; src: url('@fontsource/andika/files/andika-latin-400-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Andika'; font-weight: 700; font-display: swap; src: url('@fontsource/andika/files/andika-latin-700-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Baloo 2'; font-weight: 400 800; font-display: swap; src: url('@fontsource-variable/baloo-2/files/baloo-2-latin-wght-normal.woff2') format('woff2-variations'); }
+@font-face { font-family: 'Patrick Hand SC'; font-weight: 400; font-display: swap; src: url('../assets/patrick-hand-sc.woff2') format('woff2'); }

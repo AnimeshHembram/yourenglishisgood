@@ -68,4 +68,4 @@ Three for IELTS (one is the General Training letter), two for TOEFL, one for Ame
 - Reminders on phones. They need a server to send them
 - Sign-in and syncing. A backup file moves progress between computers
 
-Fonts: Baloo 2 by Ek Type and Andika by SIL, both SIL Open Font License 1.1.
+Fonts: Baloo 2 by Ek Type, Andika by SIL and Patrick Hand SC by Patrick Wagesreiter, all SIL Open Font License 1.1.

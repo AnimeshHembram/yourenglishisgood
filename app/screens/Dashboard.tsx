@@ -13,6 +13,7 @@ import { WallSheet, Words } from '../components/Wallpaper'
 import { CourseSheet } from '../components/TopBar'
 import type { Go, PageProps } from '../app-types'
 import { COURSES } from '../content'
+import { GARDEN } from '../content/garden'
 import { wallOf } from '../content/walls'
 import { sfx } from '../core/effects'
 import { games } from '../core/games'
@@ -97,19 +98,30 @@ function Cover({ course, pick }: { course: Course; pick: () => void }) {
   )
 }
 
+const Doodle = ({ n }: { n: number }) => <svg viewBox="0 0 40 40" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: GARDEN[n % GARDEN.length] }} />
+/** A garden for the month: every day of practice grows its own drawing. */
 function Calendar({ now }: { now: Date }) {
   const { days } = useStore()
-  const y = now.getFullYear(), m = now.getMonth()
-  const count = new Date(y, m + 1, 0).getDate()
+  const y = now.getFullYear(), m = now.getMonth(), today = now.getDate()
+  const month = Array.from({ length: new Date(y, m + 1, 0).getDate() }, (_, i) => !!days[dayKey(new Date(y, m, i + 1))])
+  const grown = month.filter(Boolean).length, done = month[today - 1]
+  // Each month starts at another drawing, so the garden does not look the same twice.
+  const doodle = (day: number) => day - 1 + m * 5
   return (
     <section className="widget calendar" aria-label="Days you practised this month">
-      <h2>{now.toLocaleDateString('en', { month: 'long' })}</h2>
-      <ol style={{ '--skip': new Date(y, m, 1).getDay() + 1 } as CSSProperties}>
-        {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => <li key={`h${i}`} aria-hidden="true">{d}</li>)}
-        {Array.from({ length: count }, (_, i) => {
-          const on = !!days[dayKey(new Date(y, m, i + 1))]
-          return <li key={i} className={`${i ? '' : 'first'} ${on ? 'on' : ''} ${i + 1 === now.getDate() ? 'now' : ''}`}>{i + 1}{on && <span className="sr"> practised</span>}</li>
-        })}
+      <div className={done ? 'today grown' : 'today'}>
+        <h2>{now.toLocaleDateString('en', { month: 'long' })}</h2>
+        <p>{grown} {grown === 1 ? 'day' : 'days'}</p>
+        <Doodle n={doodle(today)} />
+        <p>{done ? 'Day complete' : 'Practise to grow'}</p>
+      </div>
+      <ol style={{ '--skip': ((new Date(y, m, 1).getDay() + 6) % 7) + 1 } as CSSProperties}>
+        {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => <li key={`h${i}`} aria-hidden="true">{d}</li>)}
+        {month.map((on, i) => (
+          <li key={i} className={`${i ? '' : 'first'} ${i + 1 === today ? 'now' : i + 1 < today ? 'gone' : ''}`} title={new Date(y, m, i + 1).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}>
+            {on ? <Doodle n={doodle(i + 1)} /> : <i />}<span className="sr">{i + 1}{on && ' practised'}</span>
+          </li>
+        ))}
       </ol>
     </section>
   )
