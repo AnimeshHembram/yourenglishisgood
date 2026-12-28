@@ -24,7 +24,7 @@ import { lessonSession } from '../player/session'
 
 const times = (n: number) => `${n} ${n === 1 ? 'round' : 'rounds'}`
 
-/** The dashboard is a desktop: a wallpaper, a menu bar, widgets and a few icons. */
+/** The dashboard is a desktop: a wallpaper, widgets and a few icons. */
 export function Dashboard(p: PageProps) {
   const [picking, setPicking] = useState(false)
   const [choosing, setChoosing] = useState(false)
@@ -32,7 +32,7 @@ export function Dashboard(p: PageProps) {
   const wall = wallOf(useStore().settings.wall)
   return (
     <div className="desk">
-      <MenuBar course={p.course} now={now} pick={() => setPicking(true)} />
+      <h1 className="sr">Dashboard</h1>
       {wall && <Words wall={wall} />}
       <div className="left">
         <Cover course={p.course} pick={() => setPicking(true)} />
@@ -60,23 +60,6 @@ function useClock() {
     return () => clearInterval(t)
   }, [])
   return now
-}
-
-function MenuBar({ course, now, pick }: { course: Course; now: Date; pick: () => void }) {
-  const s = useStore()
-  return (
-    <header className="menubar">
-      <h1 className="sr">Dashboard</h1>
-      <button className="bare which" aria-haspopup="dialog" onClick={pick}><b>{course.name}</b><Icon name="down" /></button>
-      <div className="links"><a href="#/learn">Learner</a><a href="#/games">Games</a><a href="#/settings">Settings</a></div>
-      <ul>
-        <li className={s.days[dayKey()] ? 'flame' : ''}><Icon name="flame" solid />{streak(s.days)}<span className="sr"> day streak</span></li>
-        <li><Icon name="bolt" solid />{s.points}<span className="wide">XP</span></li>
-        <li><Icon name="star" solid /><span className="wide">Level</span>{levelOf(s.points).level}</li>
-      </ul>
-      <time className="wide">{now.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}&ensp;{now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</time>
-    </header>
-  )
 }
 
 /* The course's cover: a heap of letters in the colours of the wallpaper. */

@@ -4,9 +4,6 @@ import { sfx } from '../core/effects'
 import { setSettings, useStore } from '../core/store'
 import { Sheet } from './Sheet'
 
-/** The menu bar takes a darker shade of the wallpaper. */
-export const barOf = (w: Wall) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(w.bg.slice(i, i + 2), 16) * 0.45).toString(16).padStart(2, '0')).join('')
-
 export function Words({ wall }: { wall: Wall }) {
   return (
     <div className="words" style={{ '--size': wall.size } as CSSProperties} role="img" aria-label={wall.name}>

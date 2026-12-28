@@ -58,13 +58,13 @@ assert.equal(JSON.parse(readFileSync(join(data, 'progress.json'), 'utf8')).cours
 
 // Progress must still be there after closing, and after losing the window's own storage.
 ;({ run, page } = await open())
-await page.locator('nav').waitFor()
+await page.locator('#main').waitFor()
 await page.evaluate(() => { location.hash = '/home' })
 await shot(page, '3-opened-again')
 await page.evaluate(() => { Object.defineProperty(window, 'x', { value: 1 }); localStorage.clear() })
 await run.close()
 ;({ run, page } = await open())
-await page.locator('nav').waitFor()
+await page.locator('#main').waitFor()
 await run.close()
 // During a practice test the window must ask, stay open for "Keep going" and close for "Close".
 ;({ run, page } = await open())

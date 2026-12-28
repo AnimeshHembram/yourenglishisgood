@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from 're
 import type { Go, Page } from './app-types'
 import { Icon } from './components/Icon'
 import { NameField } from './components/NameField'
-import { barOf } from './components/Wallpaper'
 import { UpdateReady } from './components/Updates'
 import { COURSES } from './content'
 import { wallOf } from './content/walls'
@@ -72,7 +71,7 @@ export function App() {
   const onCover = !!s.course && path !== 'placement' && !(path === 'session' && active) && !(path === 'test' && test)
   useEffect(() => {
     const dark = matchMedia('(prefers-color-scheme: dark)'), wide = matchMedia('(min-width: 900px)')
-    const paint = () => document.querySelector('meta[name=theme-color]')?.setAttribute('content', home && wall && onCover && !wide.matches ? barOf(wall) : getComputedStyle(document.documentElement).getPropertyValue(onCover && !wide.matches ? (home ? '--sky' : '--cover') : '--ground').trim())
+    const paint = () => document.querySelector('meta[name=theme-color]')?.setAttribute('content', home && wall && onCover && !wide.matches ? wall.bg : getComputedStyle(document.documentElement).getPropertyValue(onCover && !wide.matches ? (home ? '--sky' : '--cover') : '--ground').trim())
     paint()
     for (const m of [dark, wide]) m.addEventListener('change', paint)
     return () => { for (const m of [dark, wide]) m.removeEventListener('change', paint) }
@@ -94,7 +93,7 @@ export function App() {
   const page: Page = path in PAGES ? (path as Page) : 'home'
   const View = PAGES[page]
   return (
-    <div className={page !== 'home' ? 'shell' : `shell on-desk ${!wall ? 'meadow' : wall.light ? 'worded on-light' : 'worded'}`} style={wall && ({ '--paper': wall.bg, '--menubar': barOf(wall) } as CSSProperties)}>
+    <div className={page !== 'home' ? 'shell' : `shell on-desk ${!wall ? 'meadow' : wall.light ? 'worded on-light' : 'worded'}`} style={wall && ({ '--paper': wall.bg } as CSSProperties)}>
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }}>Skip to content</a>
       <Menu page={page} course={course} />
       <main id="main" tabIndex={-1}><View course={course} start={start} go={go} openTest={openTest} /></main>
