@@ -2,6 +2,7 @@
 .on-desk { position: relative; isolation: isolate; }
 .on-desk::before { content: ''; position: fixed; z-index: -1; inset: 0; background: var(--paper); transition: background-color 0.25s; }
 .on-desk.meadow::before { background: var(--wall) 40% 60% / cover no-repeat var(--grass); }
+.on-paper::before, .walls .paper-tile { background: url('../assets/paper-grain.webp') 0 0 / 300px, url('../assets/paper-folds.webp') center / cover, var(--paper); }
 .worded .playing { background: var(--slab); }
 .on-desk > main { padding-bottom: 0; }
 .desk { --glass: rgb(26 32 44 / 0.62); --slab: rgb(38 38 42 / 0.94); position: relative; overflow-x: clip; min-height: 100dvh; color: #fff; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Noto Sans', sans-serif; font-weight: 500; line-height: 1.3; }

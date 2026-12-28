@@ -19,7 +19,7 @@ export function WallSheet({ onClose }: { onClose: () => void }) {
   return (
     <Sheet title="Choose a wallpaper" onClose={onClose}>
       <ul className="walls">
-        {WALLS.map((w) => <li key={w.id}><button className="bare" aria-label={w.name} aria-pressed={now === w.id} style={{ '--paper': w.bg } as CSSProperties} onClick={() => pick(w.id)}><Words wall={w} /></button></li>)}
+        {WALLS.map((w) => <li key={w.id}><button className={w.paper ? 'bare paper-tile' : 'bare'} aria-label={w.name} aria-pressed={now === w.id} style={{ '--paper': w.bg } as CSSProperties} onClick={() => pick(w.id)}><Words wall={w} /></button></li>)}
         <li><button className="bare" aria-label="Pip in the meadow" aria-pressed={now === MEADOW} onClick={() => pick(MEADOW)}><i className="meadow-tile" /></button></li>
       </ul>
       <button className="primary" onClick={onClose}>Done</button>

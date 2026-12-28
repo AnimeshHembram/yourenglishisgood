@@ -93,7 +93,7 @@ export function App() {
   const page: Page = path in PAGES ? (path as Page) : 'home'
   const View = PAGES[page]
   return (
-    <div className={page !== 'home' ? 'shell' : `shell on-desk ${!wall ? 'meadow' : wall.light ? 'worded on-light' : 'worded'}`} style={wall && ({ '--paper': wall.bg } as CSSProperties)}>
+    <div className={page !== 'home' ? 'shell' : `shell on-desk ${!wall ? 'meadow' : wall.light ? 'worded on-light' : 'worded'}${wall?.paper ? ' on-paper' : ''}`} style={wall && ({ '--paper': wall.bg } as CSSProperties)}>
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }}>Skip to content</a>
       <Menu page={page} course={course} />
       <main id="main" tabIndex={-1}><View course={course} start={start} go={go} openTest={openTest} /></main>
