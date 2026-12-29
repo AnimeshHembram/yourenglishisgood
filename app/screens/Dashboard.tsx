@@ -52,7 +52,7 @@ function useClock() {
 }
 
 /* The course's cover: a heap of letters in the colours of the wallpaper. */
-const INKS = ['#fff', '#ffc531', '#ff8fa3', '#9be15d', '#8fd3ff', '#1a2338']
+const INKS = ['#fff', '#e5e7eb', '#a8c1f8', '#111827', '#7ea4f4', '#fff']
 const HEAP = Array.from({ length: 64 }, (_, i) => {
   const r = (k: number) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x) }
   return { x: (i % 8) * 14 + r(1) * 9 - 3, y: Math.floor(i / 8) * 14 + r(2) * 9 + 6, size: 11 + r(3) * 15, turn: r(4) * 90 - 45, ink: INKS[Math.floor(r(5) * 6)], c: 'AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz?!&'[Math.floor(r(6) * 55)] }
@@ -157,8 +157,8 @@ const CLOUD = 'M7 19a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.6-1.3A4.7 4.7 0 0 1 17.3 19
 /** Sunny when you practised, cloudy when you did not. */
 function Sky({ sun, cloud }: { sun: boolean; cloud: boolean }) {
   return <svg className="sky" viewBox="0 0 24 24" aria-hidden="true">
-    {sun && <g transform={cloud ? 'translate(7 -1) scale(.68)' : ''}><circle cx="12" cy="12" r="5" fill="#ffd23f" /><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.5 12H22M5 5l1.7 1.700M17.3 17.3 19 19M5 19l1.7-1.700M17.3 6.7 19 5" stroke="#ffd23f" strokeWidth="2" strokeLinecap="round" /></g>}
-    {cloud && <path d={CLOUD} fill="#fff" />}
+    {sun && <g transform={cloud ? 'translate(7 -1) scale(.68)' : ''}><circle cx="12" cy="12" r="5" fill="#fff" /><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.5 12H22M5 5l1.7 1.700M17.3 17.3 19 19M5 19l1.7-1.700M17.3 6.7 19 5" stroke="#fff" strokeWidth="2" strokeLinecap="round" /></g>}
+    {cloud && <path d={CLOUD} fill={sun ? "#c3d4fb" : "#8fb0f6"} />}
   </svg>
 }
 function Week() {

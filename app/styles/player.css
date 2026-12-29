@@ -2,7 +2,7 @@
 .player { height: 100dvh; max-width: 46rem; margin: 0 auto; padding: calc(var(--top) + 0.5rem) 1rem 0; display: flex; flex-direction: column; }
 .player > header { flex: none; display: flex; align-items: center; gap: 0.8rem; min-height: 52px; }
 .clock { font-size: 1.7rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-.combo { flex: none; display: flex; align-items: center; gap: 0.2rem; font-weight: 800; color: var(--fire); animation: pop 0.35s; }
+.combo { flex: none; display: flex; align-items: center; gap: 0.2rem; font-weight: 800; color: var(--line); animation: pop 0.35s; }
 /* The work scrolls when it is long. The buttons stay put at the bottom. */
 .step, .step-form { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .step { animation: enter 0.22s ease-out; }
@@ -56,7 +56,7 @@ button.on { border-color: var(--line); background: color-mix(in srgb, var(--line
 .talk li.me { justify-self: end; background: var(--line); border-color: var(--line); color: var(--on-line); border-radius: 20px 6px 20px 20px; }
 .passage { background: var(--surface); padding: 1.25rem 1.5rem; border: 2px solid var(--rule); border-radius: 20px; width: 100%; display: grid; gap: 0.6rem; }
 .passage p { font-size: 1.15rem; line-height: 1.5; max-width: 65ch; }
-.again { text-align: center; color: var(--fire); font-weight: 700; margin-top: 1rem; }
+.again { text-align: center; color: var(--line); font-weight: 700; margin-top: 1rem; }
 /* The verdict slides over the buttons, and the work above makes room for it. */
 .player > footer { flex: none; margin: 0 -1rem; padding: 1rem 1rem calc(1.2rem + var(--bottom)); display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1rem; background: var(--good-bg); border-top: 3px solid var(--good-line); max-height: 55dvh; overflow: auto; animation: rise 0.25s cubic-bezier(0.3, 1.4, 0.6, 1); }
 .player:has(> footer) .actions { display: none; }
@@ -64,21 +64,21 @@ button.on { border-color: var(--line); background: color-mix(in srgb, var(--line
 .player > footer.bad { background: var(--bad-bg); border-color: var(--bad-line); }
 .player > footer b { font-size: 1.4rem; font-weight: 800; color: var(--good); }
 .player > footer.bad b { color: var(--bad); }
-.plus { margin-left: 0.6rem; font-weight: 800; color: #1a2338; background: var(--sun); border-radius: 10px; padding: 0.1rem 0.6rem; display: inline-block; animation: pop 0.4s; }
+.plus { margin-left: 0.6rem; font-weight: 800; color: var(--on-line); background: var(--line); border-radius: 10px; padding: 0.1rem 0.6rem; display: inline-block; animation: pop 0.4s; }
 .player > footer .primary { flex: 1 0 100%; min-height: 56px; font-size: 1.15rem; background: #12794b; border-color: #12794b; color: #fff; box-shadow: 0 var(--up) 0 #0a5232; }
 .player > footer.bad .primary { background: #c42640; border-color: #c42640; box-shadow: 0 var(--up) 0 #8d1629; }
 .finish h1 { font-size: clamp(2.2rem, 7vw, 3.2rem); text-align: center; }
 .finish section, .prizes { width: 100%; }
 .finish h2 { margin-bottom: 0.4rem; }
 .prizes { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; }
-.prizes > div { --c: var(--sun); --t: #1a2338; background: var(--c); color: var(--t); border-radius: 18px; padding: 3px; flex: 1 1 6rem; animation: pop 0.4s backwards 0.15s; }
-.prizes .acc { --c: #12794b; --t: #fff; animation-delay: 0.35s; }
-.prizes .time { --c: #2563eb; --t: #fff; animation-delay: 0.55s; }
+.prizes > div { --c: var(--line); --t: var(--on-line); background: var(--c); color: var(--t); border-radius: 18px; padding: 3px; flex: 1 1 6rem; animation: pop 0.4s backwards 0.15s; }
+.prizes .acc { animation-delay: 0.35s; }
+.prizes .time { animation-delay: 0.55s; }
 .prizes dt { text-align: center; font-weight: 700; padding: 0.2rem 0.5rem 0.1rem; }
 .prizes dd { background: var(--surface); color: var(--ink); border-radius: 15px; padding: 0.8rem 0.6rem; font-size: 1.5rem; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 0.2rem; }
 .prizes dd .icon { margin-right: 0.2rem; }
-.prizes .xp dd .icon { color: var(--sun); stroke: var(--sun-edge); }
-.prizes .acc dd .icon { color: var(--good-line); }
+.prizes .xp dd .icon { color: var(--line); stroke: var(--line-edge); }
+.prizes .acc dd .icon { color: var(--line); }
 .flame-line { font-size: 1.25rem; font-weight: 800; display: flex; align-items: center; gap: 0.4rem; }
 .plain li { padding: 0.5rem 0; border-top: 2px solid var(--rule); }
 .center { margin: 0 auto; }
@@ -95,7 +95,7 @@ button.on { border-color: var(--line); background: color-mix(in srgb, var(--line
   .actions button { flex: none; min-width: 14rem; }
   .prizes > div { flex: none; min-width: 9.2rem; }
 }
-.flame-line .icon, .combo .icon { color: var(--fire); }
+.flame-line .icon, .combo .icon { color: var(--line); }
 
 /* The device's own Devanagari letters: Baloo 2 is loaded for English only. */
 .hindi { font: 600 1.2rem/1.5 'Noto Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', sans-serif; color: var(--line); }

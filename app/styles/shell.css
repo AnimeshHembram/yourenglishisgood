@@ -9,9 +9,9 @@
 .chips li { display: flex; align-items: center; gap: 0.15rem; }
 .chips b { font-weight: 800; }
 .chips .icon { width: 1.3em; height: 1.3em; }
-.topbar .flame .icon { color: #ff9a4d; stroke: #fff; }
+.topbar .flame .icon { color: #fff; }
 .topbar .flame.cold .icon { color: rgb(255 255 255 / 0.35); }
-.topbar .xp .icon, .topbar .lvl .icon { color: var(--sun); }
+.topbar .xp .icon, .topbar .lvl .icon { color: #fff; }
 .unit-name { display: none; white-space: pre; }
 
 nav { position: fixed; inset: auto 0 0; z-index: 6; background: var(--surface); border-top: 2px solid var(--rule); display: grid; grid-template-columns: repeat(4, 1fr); padding: 0.35rem 0.4rem calc(0.35rem + var(--bottom)); }
@@ -30,7 +30,7 @@ nav a[aria-current] .icon { animation: pop 0.3s; }
 .sheet p { font-size: 1.1rem; }
 .sheet > div > button { min-height: 56px; font-size: 1.15rem; }
 .sheet.tinted { background: var(--line); color: var(--on-line); }
-.sheet.tinted > div > button { background: #fff; color: #1a2338; border-color: #fff; box-shadow: 0 var(--up) 0 rgb(0 0 0 / 0.25); margin-top: 0.3rem; }
+.sheet.tinted > div > button { background: #fff; color: #111827; border-color: #fff; box-shadow: 0 var(--up) 0 rgb(0 0 0 / 0.25); margin-top: 0.3rem; }
 .books { display: grid; gap: 0.7rem; }
 .books button { width: 100%; justify-content: space-between; text-align: left; min-height: 60px; border-left: 12px solid var(--cover); padding-left: 1rem; }
 .books b, .books small { display: block; line-height: 1.25; }
@@ -47,9 +47,10 @@ nav a[aria-current] .icon { animation: pop 0.3s; }
   .topbar h1 { position: static; width: auto; height: auto; clip-path: none; font-size: 2.2rem; }
   .course { --up: 4px; background: var(--cover); color: #fff; box-shadow: 0 var(--up) 0 color-mix(in srgb, var(--cover) 72%, #000); }
   .chips { margin-left: auto; gap: 1.2rem; font-size: 1.12rem; }
-  .topbar .flame .icon { color: var(--fire); stroke: currentColor; }
+  .topbar .flame .icon { color: var(--line); stroke: currentColor; }
+  .topbar .xp .icon, .topbar .lvl .icon { color: var(--line); }
   .topbar .flame.cold .icon { color: var(--soft); opacity: 0.6; }
-  .topbar .xp .icon, .topbar .lvl .icon { stroke: var(--sun-edge); }
+  .topbar .xp .icon, .topbar .lvl .icon { stroke: var(--line-edge); }
   .unit-name { display: inline; }
 
   /* The spine of the notebook. Its menu button opens the cover. */
@@ -69,24 +70,24 @@ nav a[aria-current] .icon { animation: pop 0.3s; }
   nav.open .label { display: block; margin-bottom: 1rem; min-width: 14.5rem; }
   nav .label > b { display: block; font: 700 1.05rem/1.25 'Andika', sans-serif; text-align: center; padding-bottom: 0.35rem; }
   nav dl { display: grid; grid-template-columns: auto 1fr; font-size: 0.92rem; }
-  nav dt, nav dd { padding: 0.25rem 0 0; border-bottom: 1px solid #8fb4e3; }
-  nav dt { color: #55607a; padding-right: 0.6rem; }
+  nav dt, nav dd { padding: 0.25rem 0 0; border-bottom: 1px solid #e5e7eb; }
+  nav dt { color: #6b7280; padding-right: 0.6rem; }
   nav dd { font-weight: 700; }
 
   .sheet { margin: auto; width: 26rem; border-radius: 24px; animation: pop 0.2s; }
   .sheet > div { padding: 1.6rem; }
 }
-.label { background: #fff; color: #1a2338; border-radius: 10px; padding: 0.8rem 0.85rem 0.7rem; box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 5px var(--cover); }
+.label { background: #fff; color: #111827; border-radius: 10px; padding: 0.8rem 0.85rem 0.7rem; box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 5px var(--cover); }
 
 /* A new version is waiting */
 .update { position: fixed; z-index: 20; right: 1.5rem; bottom: 1.5rem; left: auto; max-width: min(30rem, calc(100vw - 2rem)); display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 0.9rem; padding: 0.9rem 1.1rem; background: var(--surface); border: 2px solid var(--line); border-radius: 18px; box-shadow: 0 5px 0 var(--edge); }
-.update .icon { color: var(--sun, #ffc531); font-size: 1.6rem; }
+.update .icon { color: var(--line); font-size: 1.6rem; }
 .update p { flex: 1 1 calc(100% - 4rem); line-height: 1.35; }
 @media (max-width: 899px) { .update { right: 1rem; left: 1rem; bottom: calc(6rem + var(--bottom)); } }
 
 /* The name, written on the cover like on a real notebook */
 .name { min-width: 0; width: 100%; font: inherit; font-weight: 700; color: inherit; background: none; border: 0; border-radius: 4px; padding: 0; text-overflow: ellipsis; }
 .name::placeholder { color: var(--soft); opacity: 1; font-weight: 400; }
-nav .label .name::placeholder { color: #55607a; }
+nav .label .name::placeholder { color: #6b7280; }
 .set:has(.name) b { white-space: nowrap; }
 .set .name { max-width: 13rem; min-height: 48px; padding: 0.4rem 0.9rem; border: 2px solid var(--rule); border-radius: 14px; background: var(--surface); font-size: 1.05rem; }

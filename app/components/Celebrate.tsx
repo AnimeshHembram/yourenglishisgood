@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react'
 
-const COLORS = ['#ffc531', '#ff6b81', '#3b82f6', '#22b07d', '#a56bf5']
+const COLORS = ['#2563eb', '#93b1f5', '#111827', '#60a5fa', '#d1d5db']
 export function Confetti() {
   const bits = useMemo(() => Array.from({ length: 60 }, (_, i) => ({
     left: `${Math.random() * 100}%`, background: COLORS[i % COLORS.length], animationDelay: `${Math.random() * 0.7}s`, animationDuration: `${1.8 + Math.random() * 1.6}s`,
