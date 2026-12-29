@@ -39,7 +39,7 @@ export interface Unit {
   reading?: Reading
   lessons: Lesson[]
 }
-export type LessonKind = 'letters' | 'words' | 'sentences' | 'dialogue' | 'reading' | 'check' | 'exam'
+export type LessonKind = 'letters' | 'words' | 'sentences' | 'dialogue' | 'reading' | 'use' | 'check' | 'exam'
 export interface Lesson { id: string; unitId: string; kind: LessonKind; title: string; items: Item[] }
 export interface Course {
   code: CourseCode
@@ -86,6 +86,9 @@ export type Exercise =
   | { kind: 'build'; skill: Skill; item: Item; tiles: string[] }
   | { kind: 'type'; skill: Skill; item: Item; listen?: boolean }
   | { kind: 'scramble'; skill: Skill; item: Item; tiles: string[] }
+  | { kind: 'dictation'; skill: Skill; item: Item }
+  /** The learner's own sentence with a word. `example` is one from the course, shown afterwards. */
+  | { kind: 'write'; skill: Skill; item: Item; least: number; example?: string }
   | { kind: 'trace'; item: Item }
   | { kind: 'speak'; text: string; cue?: string; say?: string }
   | { kind: 'flash'; item: Item }

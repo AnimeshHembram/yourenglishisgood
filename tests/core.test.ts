@@ -2,12 +2,12 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { allItems, CODES, COURSES, HINDI } from '../app/content'
 import { MOCKS } from '../app/content/mocks'
-import { checkOrder, checkTyped, isRight, normalize, pieces, rightAnswer, spokenParts, tokens } from '../app/core/check'
-import { lessonSteps } from '../app/core/exercises'
+import { checkDictation, checkOrder, checkTyped, isRight, sentencePoints, usesWord, normalize, pieces, rightAnswer, spokenParts, tokens } from '../app/core/check'
+import { canDictate, lessonSteps } from '../app/core/exercises'
 import { DAY, review } from '../app/core/srs'
-import { blankCourse, dayTotals, gameTotals, levelOf, compact, nextLesson, quests, blank, streak, unitOpen, type Entry } from '../app/core/store'
-import type { Exercise } from '../app/core/types'
-import { games } from '../app/core/games'
+import { blankCourse, holdOf, SKILLS, skillScores, dayTotals, gameTotals, levelOf, compact, nextLesson, quests, blank, streak, unitOpen, type Entry } from '../app/core/store'
+import type { Exercise, Item } from '../app/core/types'
+import { games, reviewRound, skillRound } from '../app/core/games'
 
 const good = (s: Exercise, where: string) => {
   if (s.kind === 'choice') {
@@ -201,4 +201,62 @@ it('keeps the dashboard\'s style names to the dashboard', () => {
     const used = [...text.matchAll(/className=(?:"([^"]*)"|\{([^}]*)\})/g)].flatMap((m) => (m[1] ?? m[2]).match(/[a-z][a-z-]*/g) ?? [])
     expect(used.filter((n) => own.has(n)), file).toEqual([])
   }
+})
+
+describe('dictation', () => {
+  const s = (t: string) => ({ id: 'x', kind: 'sentence', s: t, en: '', unitId: 'u' }) as Item
+  it('ignores capitals, marks and short forms', () => {
+    expect(checkDictation('i am going home', s("I'm going home.")).ok).toBe(true)
+    expect(checkDictation("I DON'T know!", s('I do not know')).ok).toBe(true)
+    expect(checkDictation('she cant swim', s("She can't swim")).ok).toBe(false)
+    expect(checkDictation('she cannot swim', s("She can't swim")).ok).toBe(true)
+  })
+  it('forgives one slip and names missing words', () => {
+    expect(checkDictation('Where is the staton', s('Where is the station?'))).toMatchObject({ ok: true, slip: 'station' })
+    expect(checkDictation('Where the station', s('Where is the station?'))).toMatchObject({ ok: false, missed: ['is'] })
+    expect(checkDictation('Where is is the station', s('Where is the station?'))).toMatchObject({ ok: false, extra: 1, missed: [] })
+    expect(checkDictation('station the is where', s('Where is the station?')).ok).toBe(false)
+  })
+  it('accepts every sentence of every course as written', () => {
+    for (const c of CODES) for (const i of allItems(c).values()) if (canDictate(i)) expect(checkDictation(i.s, i).ok, i.s).toBe(true)
+  })
+})
+describe('own sentences', () => {
+  it('finds a word in its usual forms and not inside other words', () => {
+    for (const [text, word] of [['She studies hard.', 'study'], ['We stopped there.', 'stop'], ['He is making tea.', 'make'], ['I went home.', 'go'], ['Two boxes fell.', 'box'], ['They were happier.', 'happy'], ['I looked after him.', 'look after'], ['The children ran.', 'child'], ['He took her advice.', "take someone's advice"]] as const) expect(usesWord(text, word), `${word}: ${text}`).toBe(true)
+    for (const [text, word] of [['I like cartoons.', 'car'], ['The category is new.', 'cat'], ['A capital city.', 'cap'], ['I am here.', 'go'], ['The sunset was red.', 'sun'], ['I like tea.', 'make tea']] as const) expect(usesWord(text, word), `${word}: ${text}`).toBe(false)
+  })
+  it('finds every word of every course in itself', () => {
+    for (const c of CODES) for (const i of allItems(c).values()) if (i.kind === 'word') expect(usesWord(`We say ${i.s} here.`, i.s), i.s).toBe(true)
+  })
+  it('checks the four points', () => {
+    const item = { id: 'x', kind: 'word', s: 'market', en: '', unitId: 'u' } as Item
+    expect(sentencePoints('I go to the market.', item, 5).every((p) => p.ok)).toBe(true)
+    expect(sentencePoints('i go to the market', item, 5).map((p) => p.ok)).toEqual([true, true, false, false])
+    expect(sentencePoints('Market.', item, 3).map((p) => p.ok)).toEqual([true, false, true, true])
+  })
+})
+describe('review, skills and rounds', () => {
+  it('fills a round for every skill in every course, for a new learner too', () => {
+    for (const c of CODES) for (const sound of [true, false]) for (const skill of SKILLS) {
+      const r = skillRound(COURSES[c], blankCourse(), skill, sound)
+      if (skill === 'listening' && !sound) expect(r.steps).toEqual([])
+      else expect(r.steps.length, `${c} ${skill}`).toBeGreaterThan(3)
+      r.steps.forEach((x) => good(x, `${c} ${skill}`))
+    }
+  })
+  it('keeps a review to a comfortable size', () => {
+    const due = [...allItems('pro').values()].slice(0, 40)
+    expect(reviewRound(COURSES.pro, due, true).steps).toHaveLength(15)
+    expect(reviewRound(COURSES.pro, due.slice(0, 1), true).steps).toHaveLength(1)
+  })
+  it('scores a skill only after a few answers', () => {
+    const l = { ...blankCourse(), skills: { reading: { recent: [1, 1, 0, 1] }, writing: { recent: [1, 0, 1, 0, 1] } } }
+    expect(skillScores(l).find((x) => x.skill === 'reading')?.score).toBeUndefined()
+    expect(skillScores(l).find((x) => x.skill === 'writing')?.score).toBeCloseTo(0.6)
+    expect([holdOf(), holdOf({ ivl: 3 }), holdOf({ ivl: 21 })]).toEqual(['new', 'learning', 'known'])
+  })
+  it('gives every unit a Use it lesson just before its check', () => {
+    for (const c of CODES) for (const u of COURSES[c].units) if (u.sentences.length) expect(u.lessons.at(-2)?.kind, u.id).toBe('use')
+  })
 })

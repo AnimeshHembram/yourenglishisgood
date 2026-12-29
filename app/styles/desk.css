@@ -112,7 +112,7 @@
   .key { width: 2.6em; height: 2.6em; }
   .track { margin-top: 0.1em; }
   .playing { grid-template-columns: 6.6em minmax(0, 1fr); }
-  .rings .collect { min-height: 2.4rem; }
+  .rings .collect { min-height: 44px; }
   .on-desk nav { background: rgb(16 28 48 / 0.72); -webkit-backdrop-filter: blur(24px) saturate(1.5); backdrop-filter: blur(24px) saturate(1.5); border-top-color: rgb(255 255 255 / 0.14); }
   .on-desk nav a { color: rgb(255 255 255 / 0.85); }
   .on-desk nav a[aria-current] { color: #fff; background: rgb(255 255 255 / 0.2); }

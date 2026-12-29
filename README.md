@@ -42,6 +42,14 @@ npm run release     # sends a new version to every phone and every Windows app
 
 Hindi meanings show under the English ones in levels A0 to A2 of Scratch to Pro. Settings turns them off.
 
+Every unit ends with **Use it**: type sentences you hear, write your own and say one aloud.
+
+## In the Learner
+
+- **Today's review** brings back words and sentences just before you would forget them.
+- **Notebook** keeps what you have learned: words, sentences, grammar notes and the sentences you wrote. Search looks through the whole course.
+- **Progress** shows six skills, from vocabulary to writing, with a practice round for each.
+
 ## Practice tests
 
 Three for IELTS (one is the General Training letter), two for TOEFL, one for American English and one job interview, on the Games page. Each part has its own clock. Listening, reading and sentence building are marked; writing and speaking come back with a model answer and a checklist. They are short versions and give no official score.

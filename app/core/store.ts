@@ -15,6 +15,8 @@ export interface CourseState {
   cards: Record<string, Card>
   skills: Partial<Record<Skill, { recent: number[] }>>
   mistakes: { id: string; at: number }[]
+  /** Sentences the learner wrote, newest last. */
+  mine: { word: string; text: string; at: number }[]
 }
 /** One lesson or one round of a game. Everything the dashboard says about time and games comes from these. */
 export interface Entry {
@@ -52,7 +54,7 @@ export interface State {
 export const NAME_LENGTH = 40
 const KEY = 'your-english-is-good'
 export const blank = (): State => ({ v: 1, name: '', courses: {}, days: {}, points: 0, log: [], past: [], tests: {}, claimed: {}, settings: { accent: 'auto', rate: 0.9, textSize: 1, goal: 20, theme: 'system', effects: true, buzz: true, hindi: true, wall: 'work' } })
-export const blankCourse = (): CourseState => ({ best: {}, placed: [], cards: {}, skills: {}, mistakes: [] })
+export const blankCourse = (): CourseState => ({ best: {}, placed: [], cards: {}, skills: {}, mistakes: [], mine: [] })
 
 export function isState(x: unknown): x is State {
   const s = x as State
@@ -162,6 +164,9 @@ export function logSession(e: Entry) {
     return { ...s, log: at < 0 ? [...s.log, e] : s.log.map((x, i) => (i === at ? e : x)) }
   })
 }
+/** Keep a sentence the learner wrote. The latest 100 stay. */
+export const keepSentence = (word: string, text: string) => patch((l) => ({ ...l, mine: [...l.mine.filter((m) => m.text !== text), { word, text, at: Date.now() }].slice(-100) }))
+export const dropSentence = (at: number) => patch((l) => ({ ...l, mine: l.mine.filter((m) => m.at !== at) }))
 export function finishLesson(lesson: Lesson, score: number) {
   patch((l) => ({ ...l, best: { ...l.best, [lesson.id]: Math.max(l.best[lesson.id] ?? 0, score) } }))
 }
@@ -231,6 +236,14 @@ export const unitOpen = (l: CourseState, c: Course, i: number) => !c.inOrder || 
 export function nextLesson(l: CourseState, units: Unit[]): { unit: Unit; lesson: Lesson } | undefined {
   const unit = units.find((u) => !unitDone(l, u))
   return unit && { unit, lesson: unit.lessons.find((x) => !lessonDone(l, x)) ?? unit.lessons[unit.lessons.length - 1] }
+}
+/** How well something is known: seen a few times, coming back after days, or held for three weeks. */
+export type Hold = 'new' | 'learning' | 'known'
+export const holdOf = (c?: { ivl: number }): Hold => (!c ? 'new' : c.ivl >= 21 ? 'known' : 'learning')
+export const SKILLS: Skill[] = ['vocabulary', 'grammar', 'listening', 'speaking', 'reading', 'writing']
+/** First-try accuracy in the last 30 answers. Fewer than 5 say too little. */
+export function skillScores(l: CourseState): { skill: Skill; score?: number; answers: number }[] {
+  return SKILLS.map((skill) => { const r = l.skills[skill]?.recent ?? []; return { skill, answers: r.length, ...(r.length >= 5 && { score: r.reduce((a, b) => a + b, 0) / r.length }) } })
 }
 export const dueIds = (l: CourseState, now = Date.now()) =>
   Object.entries(l.cards).filter(([, c]) => c.due <= now).sort((a, b) => a[1].due - b[1].due).map(([id]) => id)

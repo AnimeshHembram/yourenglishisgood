@@ -1,4 +1,4 @@
-import { checkOrder, pieces, tokens } from './check'
+import { checkOrder, pieces, tokens, usesWord } from './check'
 import type { Course, Exercise, Item, Lesson, Skill, Unit } from './types'
 
 export function shuffle<T>(list: readonly T[]): T[] {
@@ -55,6 +55,13 @@ export const ex = {
   type: (i: Item): Exercise => ({ kind: 'type', skill: 'writing', item: i }),
   spell: (i: Item): Exercise => ({ kind: 'type', skill: 'writing', item: i, listen: true }),
   scramble: (i: Item): Exercise => ({ kind: 'scramble', skill: 'writing', item: i, tiles: scrambled(pieces(i.s), (p) => p.join('') === i.s) }),
+  dictation: (i: Item): Exercise => ({ kind: 'dictation', skill: 'listening', item: i }),
+  /** Beginners write shorter sentences. */
+  write: (i: Item, course: Course): Exercise => {
+    const unit = course.units.find((u) => u.id === i.unitId)
+    const example = [...(unit?.sentences ?? []), ...course.units.flatMap((u) => u.sentences)].find((x) => usesWord(x.s, i.s))
+    return { kind: 'write', skill: 'writing', item: i, least: unit?.section === 'A1' ? 3 : 5, ...(example && { example: example.s }) }
+  },
   trace: (i: Item): Exercise => ({ kind: 'trace', item: i }),
   speak: (i: Item): Exercise => ({ kind: 'speak', text: i.s, cue: i.en, say: i.say }),
   flash: (i: Item): Exercise => ({ kind: 'flash', item: i }),
@@ -72,6 +79,8 @@ function distinct(items: Item[]): Item[] {
   return shuffle(items).filter((i) => !seen.has(i.en) && !seen.has(i.s) && seen.add(i.en) && seen.add(i.s))
 }
 export const canScramble = (i: Item) => i.kind === 'word' && /^[a-z]{4,}$/i.test(i.s)
+/** Short enough to hold in the head, and with no figures, which can be typed in two ways. */
+export const canDictate = (i: Item) => i.kind === 'sentence' && !/\d/.test(i.s) && i.s.split(' ').length <= 12
 export const canBuild = (i: Item) => { const n = tokens(i.s).length; return i.kind === 'sentence' && n >= 4 && n <= 12 }
 
 export function dialogueSteps(unit: Unit): Exercise[] {
@@ -132,6 +141,15 @@ export function lessonSteps(course: Course, lesson: Lesson, audio: boolean): Exe
     case 'dialogue':
       return [...dialogueSteps(unit), ...sample(unit.dialogue!.lines.filter((l) => l.me), 2).map((l): Exercise => ({ kind: 'speak', text: l.text, cue: l.cue }))]
     case 'reading': return readingSteps(unit)
+    // The learner makes the language: hears it, writes it and says it.
+    case 'use': {
+      const heard = sample(unit.sentences.filter(canDictate), 2)
+      return [
+        ...(audio ? heard.map(ex.dictation) : sample(unit.sentences.filter(canBuild), 2).map(ex.build)),
+        ...sample(unit.words, 3).map((w) => ex.write(w, course)),
+        ex.speak(sample(unit.sentences, 1)[0]),
+      ]
+    }
     case 'check': return mixed(lesson.items, 12, audio)
     case 'exam': return mixed(lesson.items, 24, audio)
   }
@@ -153,4 +171,19 @@ function question(i: Item, n: number, pool: Item[], audio: boolean): Exercise {
     : i.kind === 'word' ? [() => ex.recall(i, pool), () => ex.type(i), () => ex.read(i, pool), () => (canScramble(i) ? ex.scramble(i) : ex.recall(i, pool)), () => (audio ? ex.listen(i, pool) : ex.read(i, pool))]
     : [() => (canBuild(i) ? ex.build(i) : ex.missing(i)), () => ex.missing(i), () => ex.recall(i, pool), () => (audio ? ex.listen(i, pool) : ex.missing(i))]
   return kinds[(n + Math.floor(Math.random() * 2)) % kinds.length]()
+}
+
+/** A round for one skill, from the things the learner has met. */
+export function skillSteps(course: Course, skill: Skill, items: Item[], units: Unit[], audio: boolean): Exercise[] {
+  const words = items.filter((i) => i.kind === 'word'), sentences = items.filter((i) => i.kind === 'sentence')
+  const some = (list: Item[], n: number, make: (i: Item) => Exercise) => sample(list, n).map(make)
+  const talk = sample(units.filter((u) => u.dialogue), 1).flatMap(dialogueSteps), text = sample(units.filter((u) => u.reading), 1).flatMap(readingSteps)
+  switch (skill) {
+    case 'reading': return [...some(items, text.length ? 6 : 10, (i) => ex.read(i, items)), ...text]
+    case 'listening': return audio ? shuffle([...some(items, 7, (i) => ex.listen(i, items)), ...some(sentences.filter(canDictate), 3, ex.dictation)]) : []
+    case 'speaking': return [...talk, ...some([...sentences, ...words], 4, ex.speak)]
+    case 'writing': return [...some(words, 5, audio ? ex.spell : ex.type), ...some(words.filter(canScramble), 2, ex.scramble), ...some(words, 3, (i) => ex.write(i, course))]
+    case 'vocabulary': return [...some(words, 8, (i) => ex.recall(i, words)), ...(words.length > 4 ? [ex.match(words)] : [])]
+    case 'grammar': return shuffle([...some(sentences, 6, ex.missing), ...some(sentences.filter(canBuild), 5, ex.build)])
+  }
 }

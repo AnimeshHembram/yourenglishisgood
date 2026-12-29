@@ -67,7 +67,9 @@ export function App() {
   }, [theme, textSize, s.course])
 
   // The tabs have a coloured bar behind the phone's clock; lessons, tests and the welcome page do not.
-  const home = !(path in PAGES) || path === 'home'
+  const [top, sub] = path.split('/')
+  const page: Page = Object.hasOwn(PAGES, top) ? (top as Page) : 'home'
+  const home = page === 'home'
   const onCover = !!s.course && path !== 'placement' && !(path === 'session' && active) && !(path === 'test' && test)
   useEffect(() => {
     const dark = matchMedia('(prefers-color-scheme: dark)'), wide = matchMedia('(min-width: 900px)')
@@ -90,13 +92,12 @@ export function App() {
   if (path === 'placement') return <Placement onDone={() => go('learn')} />
   if (path === 'session' && active) return <Player key={active.key} session={active.session} course={s.course} onAgain={() => setActive({ ...active, session: active.make(), key: Date.now() })} />
   if (path === 'test' && test) return <Test key={test.key} mock={test.mock} />
-  const page: Page = path in PAGES ? (path as Page) : 'home'
   const View = PAGES[page]
   return (
     <div className={page !== 'home' ? 'shell' : `shell on-desk ${!wall ? 'meadow' : wall.light ? 'worded on-light' : 'worded'}${wall?.paper ? ' on-paper' : ''}`} style={wall && ({ '--paper': wall.bg } as CSSProperties)}>
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }}>Skip to content</a>
       <Menu page={page} course={course} />
-      <main id="main" tabIndex={-1}><View course={course} start={start} go={go} openTest={openTest} /></main>
+      <main id="main" tabIndex={-1}><View sub={sub} course={course} start={start} go={go} openTest={openTest} /></main>
       <UpdateReady />
     </div>
   )

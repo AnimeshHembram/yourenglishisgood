@@ -107,13 +107,14 @@ function NowPlaying({ course, start, go }: PageProps) {
   const [at, setAt] = useState(() => next ? list.findIndex((x) => x.lesson === next.lesson) : list.length - 1)
   const { unit, lesson } = list[Math.max(0, Math.min(at, list.length - 1))]
   const done = unitDone(l, unit) ? unit.lessons.length : unit.lessons.filter((x) => lessonDone(l, x)).length
+  const finished = !next && at === list.length - 1
   const step = (d: number) => { sfx.tap(); setAt(at + d) }
   return (
     <section className="widget playing" aria-label="Your lesson">
       <Heap />
       <div>
-        <h2 aria-live="polite">{next ? lesson.title : 'You finished every lesson!'}</h2>
-        <p>{next ? unit.title : course.name}</p>
+        <h2 aria-live="polite">{finished ? 'You finished every lesson!' : lesson.title}</h2>
+        <p>{finished ? course.name : unit.title}</p>
         <div className="keys">
           <button className="bare key" aria-label="Lesson before" disabled={at <= 0} onClick={() => step(-1)}><Glyph d="M12 5v14L3 12zM21 5v14l-9-7z" /></button>
           <button className="bare key main-key" aria-label={`Start ${lesson.title}`} onClick={() => start(lessonSession(course, unit, lesson))}><Glyph d="M7 4.5v15L20 12z" /></button>

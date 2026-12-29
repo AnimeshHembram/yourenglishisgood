@@ -7,21 +7,45 @@ import { SoundNotice } from '../components/Sound'
 import { TopBar } from '../components/TopBar'
 import { LEVELS } from '../content'
 import { sfx } from '../core/effects'
-import { courseState, lessonDone, nextLesson, unitDone, unitOpen, useStore } from '../core/store'
+import { dueItems, REVIEW_SIZE, reviewRound } from '../core/games'
+import { courseState, get, lessonDone, nextLesson, unitDone, unitOpen, useStore } from '../core/store'
 import type { Lesson, LessonKind, Unit } from '../core/types'
+import { canPlay, useVoices } from '../core/voice'
 import { lessonSession } from '../player/session'
+import { Notebook } from './Notebook'
+import { Progress } from './Progress'
 
+const PARTS: [string, string, IconName][] = [['', 'Lessons', 'learn'], ['notebook', 'Notebook', 'notebook'], ['progress', 'Progress', 'progress']]
 export function Learner(p: PageProps) {
+  const part = PARTS.some(([id]) => id === p.sub) ? p.sub! : ''
   return (
     <div className="page learner">
       <TopBar title="Learner" />
-      <SoundNotice />
-      <Path key={p.course.code} {...p} />
+      <div className="learn-parts" role="navigation" aria-label="Learner">{PARTS.map(([id, name, icon]) => <a key={id} href={`#/learn${id && `/${id}`}`} aria-current={part === id ? 'page' : undefined}><Icon name={icon} /><span>{name}</span></a>)}</div>
+      {part === 'notebook' ? <Notebook key={p.course.code} {...p} /> : part === 'progress' ? <Progress key={p.course.code} {...p} /> : <>
+        <SoundNotice />
+        <Today {...p} />
+        <Path key={p.course.code} {...p} />
+      </>}
     </div>
   )
 }
+/** Things that were learned and are about to be forgotten come first. */
+function Today({ course, start }: PageProps) {
+  const l = courseState(useStore())
+  useVoices()
+  const due = dueItems(course, l)
+  if (!due.length) return null
+  return (
+    <section className="review-now">
+      <Icon name="revision" />
+      <div><h2>Today's review</h2><p>{due.length === 1 ? '1 thing is' : `${due.length} things are`} ready to review{due.length > REVIEW_SIZE && `. This round takes ${REVIEW_SIZE}`}.</p></div>
+      <button className="primary" onClick={() => start(() => reviewRound(course, dueItems(course, courseState(get())), canPlay()))}>Review</button>
+    </section>
+  )
+}
 
-const LOOK: Record<LessonKind, IconName> = { letters: 'trace', words: 'flashcards', sentences: 'builder', dialogue: 'conversation', reading: 'reading', check: 'star', exam: 'trophy' }
+const LOOK: Record<LessonKind, IconName> = { letters: 'trace', words: 'flashcards', sentences: 'builder', dialogue: 'conversation', reading: 'reading', use: 'write', check: 'star', exam: 'trophy' }
 /** How far each step of the path sits from the middle. */
 const BEND = [0, 1, 1.5, 1, 0, -1, -1.5, -1]
 const stars = (best: number) => (best >= 1 ? 3 : best >= 0.85 ? 2 : 1)
@@ -35,10 +59,10 @@ function Path({ course, start, go }: PageProps) {
   const [picked, setPicked] = useState<{ unit: Unit; lesson: Lesson }>()
   const units = course.inOrder ? course.units.filter((u) => u.section === sec) : course.units
   const here = useRef<HTMLLIElement>(null)
-  // Come back to where the learner is, not to the top of a long path.
+  // Come back to where the learner is when that is far down, but leave today's review in sight otherwise.
   useEffect(() => {
     const r = here.current?.getBoundingClientRect()
-    if (r && r.bottom > window.innerHeight - 90) here.current!.scrollIntoView({ block: 'center' })
+    if (r && r.top > window.innerHeight * 1.3) here.current!.scrollIntoView({ block: 'center' })
   }, [])
   let n = 0
   return (

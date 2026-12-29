@@ -19,6 +19,7 @@ function addLessons(u: Unit) {
   add('sentences', u.notes[0]?.title ?? 'Sentences', u.sentences)
   if (u.dialogue) add('dialogue', `Talk: ${u.dialogue.title}`, [])
   if (u.reading) add('reading', `Read: ${u.reading.title}`, [])
+  add('use', 'Use it', [])
   add('check', 'Unit check', u.items)
 }
 /** `word = Hindi` and `! Note title = Hindi`, one per line. */

@@ -60,3 +60,55 @@ export function pieces(word: string): string[] {
   for (let i = 0; i < word.length; ) { const left = word.length - i; const n = left === 3 ? 3 : 2; out.push(word.slice(i, i + n)); i += n }
   return out
 }
+
+const SHORT: [RegExp, string][] = [[/\bcan't\b/g, 'cannot'], [/\bcan not\b/g, 'cannot'], [/\bwon't\b/g, 'will not'], [/\blet's\b/g, 'let us'], [/n't\b/g, ' not'], [/\b(i)'m\b/g, '$1 am'], [/'re\b/g, ' are'], [/'ve\b/g, ' have'], [/'ll\b/g, ' will'], [/\b(it|that|he|she|what|where|who|there|here|how)'s\b/g, '$1 is']]
+/** Words for comparing a dictation: "I'm" and "I am" sound right either way. */
+export const heardWords = (text: string) => normalize(SHORT.reduce((t, [a, b]) => t.replace(a, b), text.toLowerCase().replace(/[\u2018\u2019]/g, "'"))).split(' ').filter(Boolean)
+/** Marks each word of the sentence as typed or missed, and counts words that do not belong. */
+export function checkDictation(answer: string, item: Item): { ok: boolean; slip?: string; missed: string[]; extra: number } {
+  const got = heardWords(answer)
+  const results = [item.s, ...(item.alts ?? [])].map((right) => {
+    const want = heardWords(right)
+    // The longest run of words in common, in order.
+    const t = Array.from({ length: want.length + 1 }, () => new Array<number>(got.length + 1).fill(0))
+    const near = (a: string, b: string) => a === b || (a.length > 3 && distance(a, b) === 1)
+    for (let i = want.length - 1; i >= 0; i--) for (let j = got.length - 1; j >= 0; j--)
+      t[i][j] = near(want[i], got[j]) ? 1 + t[i + 1][j + 1] : Math.max(t[i + 1][j], t[i][j + 1])
+    const missed: string[] = [], slips: string[] = []
+    let i = 0, j = 0
+    while (i < want.length) {
+      if (j < got.length && near(want[i], got[j])) { if (want[i] !== got[j]) slips.push(want[i]); i++; j++ }
+      else if (j < got.length && t[i][j + 1] >= t[i + 1][j]) j++
+      else missed.push(want[i++])
+    }
+    const extra = got.length - (want.length - missed.length)
+    // One small spelling slip is not a listening mistake.
+    return { ok: !missed.length && !extra && slips.length < 2, slip: slips[0], missed: [...missed, ...(slips.length > 1 ? slips : [])], extra }
+  })
+  return results.find((r) => r.ok) ?? results[0]
+}
+
+const IRREGULAR = 'be am is are was were been being|have has had having|do does did done doing|go goes went gone|make made|take took taken|get got gotten|give gave given|see saw seen|come came|say said|tell told|think thought|know knew known|find found|leave left|feel felt|bring brought|buy bought|begin began begun|write wrote written|speak spoke spoken|read|eat ate eaten|drink drank drunk|sleep slept|run ran|sit sat|stand stood|teach taught|meet met|pay paid|send sent|spend spent|build built|lose lost|win won|hold held|keep kept|hear heard|choose chose chosen|break broke broken|drive drove driven|fly flew flown|wear wore worn|sell sold|catch caught|draw drew drawn|grow grew grown|fall fell fallen|rise rose risen|lead led|mean meant|understand understood|become became|forget forgot forgotten|swim swam swum|sing sang sung|wake woke woken|throw threw thrown|seek sought|strike struck|cut|put|set|let|cost|hit|shut|man men|woman women|child children|foot feet|tooth teeth|person people|good better best|bad worse worst|far further farther|knife knives|life lives|wife wives|leaf leaves|half halves|shelf shelves|mouse mice'.split('|').map((g) => g.split(' '))
+const STOP = new Set(['a', 'an', 'the', 'to', 'of', 'something', 'someone', 'someones', 'somebody', 'your', 'my', 'one', 'ones', 'oneself', 'sth'])
+function sameWord(word: string, typed: string): boolean {
+  if (word === typed || IRREGULAR.some((g) => g.includes(word) && g.includes(typed))) return true
+  const stem = word.replace(/(e|y)$/, '')
+  // Regular endings only: walk, walks, walked, walking, study, studies, stop, stopped.
+  return stem.length > 1 && typed.startsWith(stem) && /^(.)?(e|y|s|es|ies|ied|ed|d|ing|er|est|ier|iest|ly|ily|'s)?$/.test(typed.slice(stem.length)) && (typed.slice(stem.length).length < 2 || /(s|d|ing|er|est|ly)$/.test(typed))
+}
+/** True when the text uses the word or phrase, in any usual form. */
+export function usesWord(text: string, word: string): boolean {
+  const have = normalize(text).split(' '), want = normalize(word).split(' ')
+  const need = want.filter((w) => !STOP.has(w))
+  return (need.length ? need : want).every((w) => have.some((h) => sameWord(w, h)))
+}
+/** What an app can honestly check in a learner's own sentence. It does not judge the grammar. */
+export function sentencePoints(text: string, item: Item, least: number): { label: string; ok: boolean }[] {
+  const t = text.trim(), words = t.split(/\s+/).filter((w) => /[a-z]/i.test(w))
+  return [
+    { label: `Uses "${item.s}"`, ok: [item.s, ...(item.alts ?? [])].some((w) => usesWord(t, w)) },
+    { label: `Has ${least} words or more`, ok: words.length >= least },
+    { label: 'Starts with a capital letter', ok: /^["'\u2018\u201c]?[A-Z0-9]/.test(t) && !/(^|\s)i(?=[\s',.!?\u2019]|$)/.test(t) },
+    { label: 'Ends with . ! or ?', ok: /[.!?]["'\u2019\u201d]?$/.test(t) },
+  ]
+}
