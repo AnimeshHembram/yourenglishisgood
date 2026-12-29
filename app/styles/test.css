@@ -33,7 +33,7 @@ fieldset label, .checks label { display: flex; align-items: flex-start; gap: 0.7
 fieldset label:has(:checked) { border-color: var(--line); background: color-mix(in srgb, var(--line) 12%, var(--surface)); }
 fieldset input, .checks input { accent-color: var(--line); width: 1.25rem; height: 1.25rem; margin: 0.12rem 0 0; flex: none; }
 .writing { display: grid; gap: 0.5rem; align-content: start; }
-textarea { width: 100%; min-height: 45dvh; resize: vertical; font: 400 1.12rem/1.6 'Andika', sans-serif; color: inherit; background: var(--surface); border: 2px solid var(--edge); border-radius: 16px; padding: 1rem 1.1rem; }
+textarea { width: 100%; min-height: 45dvh; resize: vertical; font: 400 1.12rem/1.6 var(--read); color: inherit; background: var(--surface); border: 2px solid var(--edge); border-radius: 16px; padding: 1rem 1.1rem; }
 .writing p { font-weight: 700; color: var(--soft); text-align: right; font-variant-numeric: tabular-nums; }
 .writing .enough { color: var(--good); }
 .scroll { overflow-x: auto; max-width: 100%; }
@@ -60,7 +60,7 @@ td { text-align: right; }
 .marks audio { width: 100%; max-width: 26rem; }
 .inner summary { color: var(--line); font-weight: 700; padding: 0.3rem 0; }
 .inner p + p { margin-top: 0.7rem; }
-.paper { font-family: 'Andika', sans-serif; font-weight: 400; white-space: pre-wrap; line-height: 1.6; border-left: 3px solid var(--red); padding: 0.2rem 0 0.2rem 1rem; max-width: 68ch; }
+.paper { font-family: var(--read); font-weight: 400; white-space: pre-wrap; line-height: 1.6; border-left: 3px solid var(--red); padding: 0.2rem 0 0.2rem 1rem; max-width: 68ch; }
 .checks { display: grid; gap: 0.45rem; width: 100%; max-width: 34rem; }
 .checks label { border: 0; padding: 0.25rem 0; background: none; }
 .script { display: grid; gap: 0.5rem; width: 100%; margin-top: 0.5rem; }
@@ -85,9 +85,13 @@ td { text-align: right; }
   .test-bar .primary { padding-inline: 0.8rem; }
 }
 
-.fill { width: 100%; max-width: 22rem; min-height: 50px; font: 400 1.15rem 'Andika', sans-serif; color: inherit; background: var(--surface); border: 2px solid var(--edge); border-radius: 13px; padding: 0.4rem 0.9rem; }
+.fill { width: 100%; max-width: 22rem; min-height: 50px; font: 400 1.15rem var(--read); color: inherit; background: var(--surface); border: 2px solid var(--edge); border-radius: 13px; padding: 0.4rem 0.9rem; }
 .questions fieldset > button { justify-self: start; }
 .build { display: grid; gap: 0.7rem; }
 .build .tray { min-height: 60px; justify-content: flex-start; }
 .build .tiles { justify-content: flex-start; }
 .marks q { color: var(--soft); }
+
+/* Exam text is read closely, so only the headings and main buttons use the small capitals. */
+.test { font-family: var(--read); }
+.test h1:not(.ask), .test h2, .test .primary { font-family: var(--hand); }

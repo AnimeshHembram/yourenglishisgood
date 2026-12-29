@@ -68,7 +68,7 @@ nav a[aria-current] .icon { animation: pop 0.3s; }
   .burger:hover { background: rgb(255 255 255 / 0.16); }
   .scrim { display: block; position: fixed; inset: 0; z-index: 7; background: rgb(10 16 30 / 0.4); }
   nav.open .label { display: block; margin-bottom: 1rem; min-width: 14.5rem; }
-  nav .label > b { display: block; font: 700 1.05rem/1.25 'Andika', sans-serif; text-align: center; padding-bottom: 0.35rem; }
+  nav .label > b { display: block; font: 700 1.05rem/1.25 var(--read); text-align: center; padding-bottom: 0.35rem; }
   nav dl { display: grid; grid-template-columns: auto 1fr; font-size: 0.92rem; }
   nav dt, nav dd { padding: 0.25rem 0 0; border-bottom: 1px solid #e5e7eb; }
   nav dt { color: #6b7280; padding-right: 0.6rem; }

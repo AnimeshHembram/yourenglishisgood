@@ -1,5 +1,5 @@
-/* Baloo 2 by Ek Type, for the interface. Andika by SIL, made for people learning to read, for the English being taught. Patrick Hand SC by Patrick Wagesreiter, for the calendar. All SIL Open Font License 1.1. */
-@font-face { font-family: 'Andika'; font-weight: 400; font-display: swap; src: url('@fontsource/andika/files/andika-latin-400-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Andika'; font-weight: 700; font-display: swap; src: url('@fontsource/andika/files/andika-latin-700-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Baloo 2'; font-weight: 400 800; font-display: swap; src: url('@fontsource-variable/baloo-2/files/baloo-2-latin-wght-normal.woff2') format('woff2-variations'); }
-@font-face { font-family: 'Patrick Hand SC'; font-weight: 400; font-display: swap; src: url('../assets/patrick-hand-sc.woff2') format('woff2'); }
+/* One handwriting for the whole app, by Patrick Wagesreiter, SIL Open Font License 1.1.
+   --hand has small capitals, for menus, headings and buttons. --read has real small letters, for any English a learner reads or types. */
+@font-face { font-family: 'Patrick Hand SC'; font-weight: 400; font-display: swap; size-adjust: 110%; src: url('../assets/patrick-hand-sc.woff2') format('woff2'); }
+@font-face { font-family: 'Patrick Hand'; font-weight: 400; font-display: swap; size-adjust: 110%; src: url('../assets/patrick-hand.woff2') format('woff2'); }
+:root { --hand: 'Patrick Hand SC', 'Segoe Print', 'Comic Sans MS', cursive; --read: 'Patrick Hand', 'Segoe Print', 'Comic Sans MS', cursive; }

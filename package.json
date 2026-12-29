@@ -24,8 +24,6 @@
     "electron-updater": "^6.8.11"
   },
   "devDependencies": {
-    "@fontsource-variable/baloo-2": "^5.3.1",
-    "@fontsource/andika": "^5.3.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",

@@ -7,13 +7,13 @@ import type { StepProps } from './types'
 const SIZE = 300
 /** Where the four ruled lines sit on the pad, for letters drawn at FONT pixels. */
 const FONT = 190, BASE = 195
-const RULES = [BASE - 0.78 * FONT, BASE - 0.5 * FONT, BASE, BASE + 0.26 * FONT]
+const RULES = [BASE - 0.785 * FONT, BASE - 0.515 * FONT, BASE, BASE + 0.34 * FONT]
 function drawGlyph(ctx: CanvasRenderingContext2D, s: string, color: string) {
   ctx.clearRect(0, 0, SIZE, SIZE)
   ctx.fillStyle = color
   ctx.textAlign = 'center'
   ctx.textBaseline = 'alphabetic'
-  ctx.font = `400 ${FONT}px Andika`
+  ctx.font = `400 ${FONT}px 'Patrick Hand'`
   ctx.fillText(s, SIZE / 2, BASE, SIZE - 20)
 }
 export function Trace({ step: { item }, onDone }: StepProps<'trace'>) {
@@ -24,7 +24,7 @@ export function Trace({ step: { item }, onDone }: StepProps<'trace'>) {
   useEffect(() => {
     let live = true
     // Wait for the font, or the outline would come from a fallback.
-    void document.fonts.load(`400 ${FONT}px Andika`, item.s).finally(() => { if (live) drawGlyph(ghost.current!.getContext('2d')!, item.s, '#9ca3af') })
+    void document.fonts.load(`400 ${FONT}px 'Patrick Hand'`, item.s).finally(() => { if (live) drawGlyph(ghost.current!.getContext('2d')!, item.s, '#9ca3af') })
     return () => { live = false }
   }, [item])
   const at = (e: PointerEvent) => { const r = ink.current!.getBoundingClientRect(); return [((e.clientX - r.left) / r.width) * SIZE, ((e.clientY - r.top) / r.height) * SIZE] as const }
