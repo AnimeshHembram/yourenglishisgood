@@ -1,4 +1,5 @@
-import { comparison, enter, leftFor } from '../app/core/access'
+import { PLAN_TABLE } from '../app/content/plan-table'
+import { enter, leftFor } from '../app/core/access'
 import { checkKey, running } from '../app/core/licence'
 import { FEATURES, PLUS, SELLING, type Feature } from '../app/plans'
 import { PUBLIC_KEY } from '../app/public-key'
@@ -387,10 +388,32 @@ describe('free and paid', () => {
     enter(['tests', 'games', 'diary'], () => ran++)
     expect(ran).toBe(1)
   })
-  it('joins equal lines of a group in the comparison', () => {
-    const g = (free: boolean) => ({ name: `g${free}`, group: ['All games', 'The other games'] as [string, string], free })
-    expect(comparison({ a: g(true), b: g(true) })).toEqual([{ name: 'All games', free: true }])
-    expect(comparison({ a: g(true), b: g(true), c: g(false) })).toEqual([{ name: 'gfalse', free: false }, { name: 'The other games', free: true }])
+  it('never locks basic learning, games or small comforts', () => {
+    for (const [id, f] of Object.entries(FEATURES) as [string, Feature][])
+      if (/^(level|game)\.|^course\.(pro|us)$|^(lessons|practice|games|diary|weather|wallpapers)$/.test(id)) expect(f.free, id).toBe(true)
+  })
+  it('shows the agreed table, and says what is not built', () => {
+    expect(PLAN_TABLE.map((f) => [f.name, f.free, f.plus].join(' | '))).toEqual([
+      'Basic English lessons | Full | Full',
+      'Grammar and vocabulary | Full | Full',
+      'Educational games | Full | Full',
+      'Daily practice | Full | Full',
+      'Basic progress dashboard | Full | Full',
+      'Personal learning roadmap | Basic | Personalised',
+      'Smart revision system | Basic | Advanced',
+      'Progress reports | Basic | Detailed',
+      'IELTS and TOEFL preparation | Introductory | Full',
+      'Career English toolkit | Introductory | Full',
+      'Advanced mock tests and analytics | Limited | Full',
+      'Speaking and conversation practice | Basic | Advanced',
+    ])
+    // Take a name off this list only when the feature works.
+    expect(PLAN_TABLE.filter((f) => f.planned).map((f) => f.name)).toEqual(['Personal learning roadmap', 'Smart revision system', 'Progress reports', 'Advanced mock tests and analytics', 'Speaking and conversation practice'])
+  })
+  it('keeps the table apart from the locks', () => {
+    const read = (f: string) => readFileSync(new URL(`../app/${f}`, import.meta.url), 'utf8')
+    expect(read('content/plan-table.ts')).not.toMatch(/^import/m)
+    for (const f of ['plans.ts', 'core/access.ts', 'core/licence.ts', 'components/Plus.tsx']) expect(read(f), f).not.toMatch(/from .*plan-table/)
   })
   it('accepts a real key and nothing else', async () => {
     const key = makeKey(pair.privateKey, { id: 'ab12', name: 'Zoë अनु', until: '2027-01-31' })

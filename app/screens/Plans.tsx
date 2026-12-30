@@ -2,12 +2,13 @@ import { useState } from 'react'
 import type { PageProps } from '../app-types'
 import { Icon } from '../components/Icon'
 import { TopBar } from '../components/TopBar'
-import { comparison, selling } from '../core/access'
+import { PLAN_TABLE, type Offer } from '../content/plan-table'
+import { selling } from '../core/access'
 import { activate, dropKey, running, useLicence, type Checked } from '../core/licence'
-import { PLUS, type Rule } from '../plans'
+import { PLUS } from '../plans'
 
 const long = (day: string) => new Date(`${day}T12:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
-const Cell = ({ rule }: { rule: Rule }) => rule === true ? <><Icon name="check" /><span className="sr">Included</span></> : rule === false ? <span className="none"><span aria-hidden="true">–</span><span className="sr">Not included</span></span> : <>{rule} a day</>
+const Cell = ({ offer, planned }: { offer: Offer; planned?: string }) => <><span className="offer">{offer === 'Full' && <Icon name="check" />}{offer}</span>{planned && <small className="planned">{planned}</small>}</>
 const WHY = {
   wrong: 'That key does not work. Copy all of it from your email, from PLUS to the last letter, and try again.',
   stopped: 'That key has been stopped.',
@@ -30,9 +31,11 @@ export function Plans({ go }: PageProps) {
         {on && <button className="link" onClick={dropKey}>Take the key off this device</button>}
       </section>}
       {!selling && <section className="plan-on"><h2>{PLUS.name} is coming soon</h2><p>Until then, everything in the app is free for you. This is the plan so far, and it may change.</p></section>}
-      <section><h2>What you get</h2>
-        <table className="plan-table"><thead><tr><th scope="col"><span className="sr">Feature</span></th><th scope="col">Free</th><th scope="col">{PLUS.name}</th></tr></thead>
-          <tbody>{comparison().map((f) => <tr key={f.name}><th scope="row">{f.name}</th><td><Cell rule={f.free} /></td><td><Cell rule /></td></tr>)}</tbody></table>
+      <section className="plan-list"><h2>What you get</h2>
+        {/* The roles keep it a table for screen readers where narrow phones lay it out differently. */}
+        <table className="plan-table" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col"><span className="sr">Feature</span></th><th role="columnheader" scope="col">Free</th><th role="columnheader" scope="col">{PLUS.name}</th></tr></thead>
+          <tbody role="rowgroup">{PLAN_TABLE.map((f) => <tr role="row" key={f.name}><th role="rowheader" scope="row">{f.name}</th><td role="cell" data-plan="Free"><Cell offer={f.free} /></td><td role="cell" data-plan={PLUS.name}><Cell offer={f.plus} planned={f.planned} /></td></tr>)}</tbody></table>
+        {PLAN_TABLE.some((f) => f.planned) && <p className="quiet">Planned means we are still building it, so it does not work yet.</p>}
         {selling && !on && (PLUS.buy ? <><a className="button primary" href={PLUS.buy} target="_blank" rel="noreferrer">Get {PLUS.name}{PLUS.price && ` for ${PLUS.price}`}</a><p className="quiet">You pay on another page. Your key arrives by email.</p></> : <p className="quiet">{PLUS.name} is not on sale yet.</p>)}
       </section>
       {selling && !on && <section><h2>I have a key</h2>

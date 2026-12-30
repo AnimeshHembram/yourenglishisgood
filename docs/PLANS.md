@@ -1,6 +1,29 @@
 # Free and paid
 
-One file decides everything: `app/plans.ts`. **Plus** in the menu (in Settings on phones) shows its rules. While `SELLING` is `false` the page says that Plus is coming soon, and nothing is locked.
+Two files, kept apart on purpose:
+
+| File | What it does |
+|---|---|
+| `app/content/plan-table.ts` | The Free and Plus table people read on the Plus page. It locks nothing |
+| `app/plans.ts` | The real locks. Every feature is free now |
+
+**Plus** is in the menu, and in Settings on phones. While `SELLING` is `false` the page says that Plus is coming soon, and nothing is locked.
+
+## The table
+
+Changing a word in the table never changes a lock, and changing a lock never changes the table, so check both before you sell. A row with `planned` shows that text under the Plus label. Remove it only when the feature really works.
+
+| Row | What works today | What Plus still needs |
+|---|---|---|
+| Personal learning roadmap | A level test and one fixed path | A path made for the person |
+| Smart revision system | Spaced review and a mistakes game | Advanced revision |
+| Progress reports | Six skill scores and totals | Detailed reports |
+| IELTS and TOEFL preparation | 21 units and 5 practice tests, all free | A lock that leaves the introductory part open |
+| Career English toolkit | 12 units and 1 interview practice, all free | The same kind of lock |
+| Advanced mock tests and analytics | The tests, with the last score kept | Analytics, and a lock for some of the tests |
+| Speaking and conversation practice | Recording and comparing, and conversations with choices | Advanced practice |
+
+Always free, by decision: every level of Scratch to Pro, American English, grammar, vocabulary, games, the diary, the weather and wallpapers. A test checks this.
 
 ## Choose what is free
 
@@ -45,7 +68,7 @@ To stop a key, for example after a refund, put its number in `STOPPED` in `app/p
 
 ## Before you sell
 
-1. Set the rules in `app/plans.ts`.
+1. Build what the table marks as planned, or take those rows out. Then set the rules in `app/plans.ts` to match the table.
 2. Run `npm run keys:setup` and commit `app/public-key.ts`.
 3. Fill in `price`, `buy` (the address of your payment page) and `help` in `PLUS`.
 4. Solve the points below.

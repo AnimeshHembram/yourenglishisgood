@@ -44,18 +44,3 @@ export function useAccess(...ids: FeatureId[]): { open: boolean; left: number; l
   const all = ids.map(left), n = Math.min(Infinity, ...all)
   return { open: n > 0, left: n, limited: n !== Infinity }
 }
-
-/** The comparison of the two plans. The free features of a group become one line, after the ones that are not free. */
-export function comparison(features: Record<string, Feature> = FEATURES): { name: string; free: Rule }[] {
-  const all = Object.values(features), out: { name: string; free: Rule }[] = [], done = new Set<string>()
-  for (const f of all) {
-    if (!f.group) { out.push({ name: f.name, free: f.free }); continue }
-    const [whole, rest] = f.group
-    if (done.has(whole)) continue
-    done.add(whole)
-    const members = all.filter((x) => x.group?.[0] === whole), paid = members.filter((x) => x.free !== true)
-    out.push(...paid.map((x) => ({ name: x.name, free: x.free })))
-    if (paid.length < members.length) out.push({ name: paid.length ? rest : whole, free: true })
-  }
-  return out
-}
