@@ -2,12 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Confetti, Count } from '../components/Celebrate'
 import { Icon, type IconName } from '../components/Icon'
 import { Pip } from '../components/Pip'
+import { PlusMark } from '../components/Plus'
 import { Sheet } from '../components/Sheet'
 import { useBrowserBack } from '../core/back'
 import { sfx } from '../core/effects'
 import { isRight, rightAnswer } from '../core/check'
 import { shuffle } from '../core/exercises'
-import { dayKey, get, keepTest, logSession, minutes, record } from '../core/store'
+import { dayKey, get, keepAttempt, keepTest, logSession, minutes, record, type Attempt } from '../core/store'
 import type { Mock, TestPart, TestQuestion } from '../core/types'
 import { useAwake } from '../core/useAwake'
 import { canPlay, playTalk, stop } from '../core/voice'
@@ -16,7 +17,7 @@ import { useRecorder } from '../player/useRecorder'
 
 type Of<K extends TestPart['kind']> = Extract<TestPart, { kind: K }>
 /** What the learner did in one part. Answers are the words of the chosen option. */
-interface Work { answers?: (string | undefined)[]; text?: string; recordings?: (string | undefined)[] }
+interface Work { answers?: (string | undefined)[]; text?: string; recordings?: (string | undefined)[]; /** The clock ended the part. */ ranOut?: boolean }
 
 const NAMES: Record<TestPart['kind'], [string, IconName]> = { listen: ['Listening', 'listen'], read: ['Reading', 'reading'], write: ['Writing', 'spelling'], speak: ['Speaking', 'say'] }
 /** The skill a part is marked under. Some writing tasks look like reading ones. */
@@ -124,8 +125,8 @@ function Timed({ mock, index, part, onLeave, onDone }: { mock: Mock; index: numb
   const [answers, setAnswers] = useState<(string | undefined)[]>([])
   const [text, setText] = useState(() => (part.kind === 'write' ? draft.get(key) : ''))
   const [sure, setSure] = useState(false)
-  const done = () => onDone(part.kind === 'write' ? { text } : { answers })
-  const left = useCountdown(part.minutes * 60, true, done)
+  const done = (ranOut = false) => onDone({ ...(part.kind === 'write' ? { text } : { answers }), ...(ranOut && { ranOut }) })
+  const left = useCountdown(part.minutes * 60, true, () => done(true))
   const missing = part.kind === 'write' ? 0 : part.questions.length - answers.filter(Boolean).length
   const n = countWords(text)
   return <>
@@ -138,7 +139,7 @@ function Timed({ mock, index, part, onLeave, onDone }: { mock: Mock; index: numb
     {sure && <Sheet title="Finish this part?" onClose={() => setSure(false)}>
       <p>{part.kind === 'write' ? `You have written ${n} of ${part.words} words.` : `${missing} ${missing === 1 ? 'question has' : 'questions have'} no answer yet. A guess never costs you marks.`}</p>
       <button className="primary" autoFocus onClick={() => setSure(false)}>Go back</button>
-      <button onClick={done}>Finish anyway</button>
+      <button onClick={() => done()}>Finish anyway</button>
     </Sheet>}
     <div className={`test-work ${part.kind}`}>
       <section className="source">
@@ -240,6 +241,25 @@ function Prompt({ prompt, label, onLeave, onNext }: { prompt: Of<'speak'>['promp
   </>
 }
 
+/** What the detailed report keeps of a test: marks for each part and each kind of question. */
+export function attemptOf(mock: Mock, work: Work[], seconds: number, now = new Date()): Attempt {
+  const types: Attempt['types'] = {}
+  let blank = 0
+  const parts = mock.parts.map((p, i) => {
+    const name = NAMES[skill(p)][0], late = work[i]?.ranOut && { ranOut: true }
+    if (p.kind !== 'listen' && p.kind !== 'read') return { name, title: p.title, right: 0, total: 0, ...late }
+    let right = 0
+    p.questions.forEach((q, k) => {
+      const mine = work[i]?.answers?.[k], ok = isRight(q, mine), type = q.build ? 'build' : q.typed ? 'typed' : q.options?.includes('Not Given') ? 'truefalse' : 'options'
+      const [a, b] = types[type] ?? [0, 0]
+      types[type] = [a + Number(ok), b + 1]
+      right += Number(ok)
+      blank += Number(!mine)
+    })
+    return { name, title: p.title, right, total: p.questions.length, ...late }
+  })
+  return { mock: mock.id, at: now.getTime(), day: dayKey(now), seconds, parts, types, blank }
+}
 function Results({ mock, work, seconds, onClose }: { mock: Mock; work: Work[]; seconds: number; onClose: () => void }) {
   const marked = mock.parts.flatMap((p, i) => (p.kind === 'listen' || p.kind === 'read' ? [{ p, right: p.questions.filter((q, k) => isRight(q, work[i]?.answers?.[k])).length }] : []))
   const right = marked.reduce((n, m) => n + m.right, 0)
@@ -263,6 +283,7 @@ function Results({ mock, work, seconds, onClose }: { mock: Mock; work: Work[]; s
     // A test handed in empty earns nothing and is not a round played.
     if (!tried) return
     keepTest(mock.id, right, total)
+    keepAttempt(attemptOf(mock, work, seconds))
     logSession({ id: Date.now() + Math.random(), day: dayKey(), course: mock.course, kind: 'game', key: `test:${mock.id}`, title: mock.title, right, total, seconds, done: true })
     setXp(get().points - before.current)
     sfx.finish()
@@ -307,6 +328,7 @@ function Results({ mock, work, seconds, onClose }: { mock: Mock; work: Work[]; s
             </div>
           </details>
         ))}
+        {tried && <a className="more-link" href="#/learn/report">What your tests show <PlusMark needs={['plus.report']} /></a>}
         <button className="primary wide" onClick={onClose}>Done</button>
       </div>
     </main>

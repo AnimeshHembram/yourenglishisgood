@@ -27,6 +27,9 @@ const course = (name: string): Feature => ({ name, free: true, onOff: true })
 const level = (name: string): Feature => ({ name: `Scratch to Pro: ${name}`, free: true, onOff: true })
 const game = (name: string): Feature => ({ name: `Game: ${name}`, free: true })
 
+/** How many units of the IELTS, TOEFL and business courses are free. */
+export const INTRO = 3
+
 export const FEATURES = {
   'course.pro': course('Scratch to Pro'),
   'course.ielts': course('IELTS course'),
@@ -66,6 +69,17 @@ export const FEATURES = {
   'game.write': game('Write a sentence'),
   'game.conversation': game('Conversations'),
   'game.reading': game('Reading'),
+
+  // The introduction of these courses is free. INTRO says how many units that is.
+  'more.ielts': { name: 'The full IELTS course', free: false, onOff: true },
+  'more.toefl': { name: 'The full TOEFL course', free: false, onOff: true },
+  'more.work': { name: 'The full Business and profession course', free: false, onOff: true },
+  'tests.more': { name: 'More practice tests', free: false, onOff: true },
+  'plus.plan': { name: 'Your personal plan', free: false, onOff: true },
+  'plus.revision': { name: 'Smart revision', free: false, onOff: true },
+  'plus.report': { name: 'The detailed report', free: false, onOff: true },
+  'plus.speaking': { name: 'The speaking studio', free: false, onOff: true },
+  'plus.toolkit': { name: 'The career toolkit', free: false, onOff: true },
 
   diary: { name: 'Writing in the diary', free: true, onOff: true },
   weather: { name: 'Weather in your city', free: true, onOff: true },

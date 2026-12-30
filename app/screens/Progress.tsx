@@ -1,5 +1,6 @@
 import type { PageProps } from '../app-types'
 import { Icon, type IconName } from '../components/Icon'
+import { PlusMark } from '../components/Plus'
 import { Bar } from '../components/Paper'
 import { SKILL_NAMES, skillRound } from '../core/games'
 import { courseState, get, holdOf, minutes, skillScores, unitDone, useStore, weekReport } from '../core/store'
@@ -43,6 +44,7 @@ export function Progress({ course, start }: PageProps) {
   return (
     <section className="progress" aria-label="Progress">
       <Week />
+      <a className="tool-link" href="#/learn/report"><Icon name="progress" /><span><b>Detailed report</b><small>Compare weeks and months, skills over time and practice tests</small></span><PlusMark needs={['plus.report']} /></a>
       <h2>{course.name}</h2>
       <dl className="pg-facts">{facts.map(([n, of, name]) => <div key={name}><dt>{name}</dt><dd>{n}<small>{of}</small></dd></div>)}</dl>
       <p className="quiet">Learned counts words and sentences you have met. Known well means you still remembered them after weeks.</p>

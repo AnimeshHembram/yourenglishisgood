@@ -81,8 +81,8 @@ else {
     servePages()
     // Otherwise Chromium downloads dictionaries that nothing here uses.
     session.defaultSession.setSpellCheckerEnabled(false)
-    // The microphone, for recording yourself, and lasting storage. Nothing else is ever allowed.
-    const allowed = (wc, name, details) => wc?.getURL().startsWith(HOME) && (name === 'persistent-storage' || (name === 'media' && !(details.mediaTypes ?? [details.mediaType]).includes('video')))
+    // The microphone, for recording yourself, lasting storage, and copying text out. Nothing else is ever allowed, reading the clipboard included.
+    const allowed = (wc, name, details) => wc?.getURL().startsWith(HOME) && (name === 'persistent-storage' || name === 'clipboard-sanitized-write' || (name === 'media' && !(details.mediaTypes ?? [details.mediaType]).includes('video')))
     session.defaultSession.setPermissionRequestHandler((wc, name, done, details) => done(!!allowed(wc, name, details)))
     session.defaultSession.setPermissionCheckHandler((wc, name, _, details) => !!allowed(wc, name, details))
 

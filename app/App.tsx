@@ -7,6 +7,7 @@ import { UpdateReady } from './components/Updates'
 import { COURSES } from './content'
 import { wallOf } from './content/walls'
 import { enter, selling } from './core/access'
+import { testNeeds } from './core/needs'
 import { courseStage, courseState, get, levelOf, useStore } from './core/store'
 import type { Course, Mock } from './core/types'
 import { PLUS, courseFeature, type FeatureId } from './plans'
@@ -92,7 +93,7 @@ export function App() {
     go('session')
   }), [])
 
-  const openTest = useCallback((mock: Mock) => enter([courseFeature(mock.course), 'tests'], () => { setTest({ mock, key: Date.now() }); go('test') }), [])
+  const openTest = useCallback((mock: Mock) => enter([courseFeature(mock.course), ...testNeeds(mock)], () => { setTest({ mock, key: Date.now() }); go('test') }), [])
 
   if (!s.course) return <Welcome onReady={() => go('learn')} onTest={() => go('placement')} />
   const course = COURSES[s.course]

@@ -2,6 +2,8 @@ import { useSyncExternalStore } from 'react'
 import { CODES, COURSES } from '../content'
 import { desktop } from './device'
 import { review, type Card } from './srs'
+import type { Study } from './plan'
+import type { Voiced } from './talk'
 import type { Course, CourseCode, Item, Lesson, Skill, Unit } from './types'
 
 export const PASS = 0.8
@@ -17,7 +19,13 @@ export interface CourseState {
   mistakes: { id: string; at: number }[]
   /** Sentences the learner wrote, newest last. */
   mine: { word: string; text: string; at: number }[]
+  /** Right answers and all answers per skill and day, for the detailed report. */
+  daily: Record<string, Partial<Record<Skill, [number, number]>>>
 }
+/** One practice test from start to end. */
+export interface Attempt { mock: string; at: number; day: string; seconds: number; parts: { name: string; title: string; right: number; total: number; ranOut?: boolean }[]; types: Record<string, [number, number]>; /** Questions left empty. */ blank: number }
+/** One recorded answer in the speaking studio. The sound itself is never kept. */
+export interface Talk { at: number; day: string; course: CourseCode; kind: 'topic' | 'role' | 'echo'; id: string; title: string; goal: number; voiced?: Voiced; /** The learner's own marks, 1 to 3. */ marks: number[] }
 /** One lesson or one round of a game. Everything the dashboard says about time and games comes from these. */
 export interface Entry {
   id: number
@@ -49,6 +57,12 @@ export interface State {
   past: GameTotal[]
   /** The last result of each practice test, kept for good. */
   tests: Record<string, { right: number; total: number }>
+  attempts: Attempt[]
+  talks: Talk[]
+  /** The personal plan of each course. */
+  study: Partial<Record<CourseCode, Study>>
+  /** What was typed into the career toolkit. */
+  kit: Record<string, Record<string, string>>
   /** Quests whose reward was collected, per day. */
   claimed: Record<string, string[]>
   /** The key of the paid plan. See core/licence.ts. */
@@ -72,8 +86,8 @@ export function settled(b: State['settings'], s?: Partial<State['settings']>): S
   }
   return x
 }
-export const blank = (): State => ({ v: 1, name: '', courses: {}, days: {}, points: 0, log: [], past: [], tests: {}, claimed: {}, diary: {}, used: { day: '', n: {} }, settings: { accent: 'auto', rate: 0.9, textSize: 1, goal: 20, theme: 'dark', effects: true, buzz: true, hindi: true, wall: 'hello', city: null, look: LOOK } })
-export const blankCourse = (): CourseState => ({ best: {}, placed: [], cards: {}, skills: {}, mistakes: [], mine: [] })
+export const blank = (): State => ({ v: 1, name: '', courses: {}, days: {}, points: 0, log: [], past: [], tests: {}, attempts: [], talks: [], study: {}, kit: {}, claimed: {}, diary: {}, used: { day: '', n: {} }, settings: { accent: 'auto', rate: 0.9, textSize: 1, goal: 20, theme: 'dark', effects: true, buzz: true, hindi: true, wall: 'hello', city: null, look: LOOK } })
+export const blankCourse = (): CourseState => ({ best: {}, placed: [], cards: {}, skills: {}, mistakes: [], mine: [], daily: {} })
 
 export function isState(x: unknown): x is State {
   const s = x as State
@@ -98,6 +112,10 @@ function merge(s: State): State {
     // Before results had their own place, they were read from the log.
     tests: { ...Object.fromEntries(s.log.filter((e) => e?.key?.startsWith('test:')).map((e) => [e.key.slice(5), { right: e.right, total: e.total }])), ...s.tests },
     past: Array.isArray(s.past) ? s.past : [],
+    attempts: Array.isArray(s.attempts) ? s.attempts.filter((a) => a && Array.isArray(a.parts) && a.types) : [],
+    talks: Array.isArray(s.talks) ? s.talks.filter((t) => t && Array.isArray(t.marks)) : [],
+    study: Object.fromEntries(Object.entries(s.study ?? {}).filter(([k, x]) => CODES.includes(k as CourseCode) && x && Array.isArray(x.days) && x.days.length && x.minutes > 0)),
+    kit: s.kit && typeof s.kit === 'object' ? s.kit : {},
     diary: Object.fromEntries(Object.entries(s.diary && typeof s.diary === 'object' ? s.diary : {}).filter(([k, t]) => /^\d{4}-\d\d-\d\d$/.test(k) && typeof t === 'string' && t.trim())),
     licence: typeof s.licence === 'string' ? s.licence : undefined,
     used: s.used && typeof s.used.day === 'string' && s.used.n && typeof s.used.n === 'object' ? s.used : b.used,
@@ -106,8 +124,10 @@ function merge(s: State): State {
   })
 }
 /** Keep 45 days of detail and fold older rounds into totals, so saving stays quick on a phone after years of use. */
+/** Two periods of 30 days, so the report can compare them. */
+const KEEP = 62
 export function compact(s: State, today = new Date()): State {
-  const edge = dayKey(dayBefore(today, 45))
+  const edge = dayKey(dayBefore(today, KEEP))
   const old = s.log.filter((e) => e.day < edge)
   return old.length ? { ...s, past: gameTotals(old, s.past), log: s.log.filter((e) => e.day >= edge) } : s
 }
@@ -169,6 +189,10 @@ export function joinDiaries(a: State['diary'], b: State['diary']): State['diary'
 /** Taking the level test again can open more, but never closes what is open. */
 export const setPlaced = (ids: string[]) => patch((l) => ({ ...l, placed: [...new Set([...l.placed, ...ids])] }))
 export const keepTest = (id: string, right: number, total: number) => set((s) => ({ ...s, tests: { ...s.tests, [id]: { right, total } } }))
+export const keepAttempt = (a: Attempt) => set((s) => ({ ...s, attempts: [...s.attempts, a].slice(-80) }))
+export const keepTalk = (t: Talk) => set((s) => ({ ...s, talks: [...s.talks, t].slice(-200) }))
+export const setStudy = (course: CourseCode, x?: Study) => set((s) => { const { [course]: _, ...rest } = s.study; return { ...s, study: x ? { ...rest, [course]: x } : rest } })
+export const setKit = (id: string, field: string, text: string) => set((s) => ({ ...s, kit: { ...s.kit, [id]: { ...s.kit[id], [field]: text.slice(0, 600) } } }))
 /** Forget everything, unfinished writing from practice tests included. The diary goes only when asked, and a bought plan stays. */
 export function eraseAll(diaryToo = false) {
   set((s) => ({ ...blank(), diary: diaryToo ? {} : s.diary, licence: s.licence, used: s.used }))
@@ -195,7 +219,10 @@ export function record(skill: Skill, items: Item[], correct: boolean, now = Date
     const mistakes = l.mistakes.filter((m) => !ids.has(m.id))
     if (!correct) mistakes.push(...items.map((i) => ({ id: i.id, at: now })))
     const skills = { ...l.skills, [skill]: { recent: [...(l.skills[skill]?.recent ?? []), Number(correct)].slice(-30) } }
-    return { ...next, courses: { ...s.courses, [s.course]: { ...l, cards, skills, mistakes: mistakes.slice(-60) } } }
+    const old = l.daily[day]?.[skill] ?? [0, 0]
+    const keep = dayKey(dayBefore(new Date(now), 90))
+    const daily = { ...Object.fromEntries(Object.entries(l.daily).filter(([d]) => d >= keep)), [day]: { ...l.daily[day], [skill]: [old[0] + Number(correct), old[1] + 1] as [number, number] } }
+    return { ...next, courses: { ...s.courses, [s.course]: { ...l, cards, skills, daily, mistakes: mistakes.slice(-60) } } }
   })
 }
 /** Add or update one session in the log. */

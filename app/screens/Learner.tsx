@@ -11,15 +11,23 @@ import { sfx } from '../core/effects'
 import { dueItems, REVIEW_SIZE, reviewRound } from '../core/games'
 import { courseState, get, lessonDone, nextLesson, unitDone, unitOpen, useStore } from '../core/store'
 import type { Lesson, Unit } from '../core/types'
-import { courseFeature, type FeatureId } from '../plans'
+import { lessonNeeds } from '../core/needs'
+import { courseFeature } from '../plans'
 import { canPlay, useVoices } from '../core/voice'
 import { lessonSession } from '../player/session'
 import { Notebook } from './Notebook'
 import { Progress } from './Progress'
+import { Report } from './Report'
+import { Revision } from './Revision'
 import { Roadmap } from './Roadmap'
+import { Speaking } from './Speaking'
+import { Toolkit } from './Toolkit'
 
 const PARTS: [string, string, IconName][] = [['', 'Lessons', 'learn'], ['roadmap', 'Roadmap', 'map'], ['notebook', 'Notebook', 'notebook'], ['progress', 'Progress', 'progress']]
+/** The larger tools have a page of their own, without the tabs. */
+const TOOLS = { revision: Revision, report: Report, speaking: Speaking, toolkit: Toolkit }
 export function Learner(p: PageProps) {
+  if (p.sub && Object.hasOwn(TOOLS, p.sub)) { const Tool = TOOLS[p.sub as keyof typeof TOOLS]; return <div className="page learner"><Tool key={p.course.code} {...p} /></div> }
   const part = PARTS.some(([id]) => id === p.sub) ? p.sub! : ''
   return (
     <div className="page learner">
@@ -28,6 +36,10 @@ export function Learner(p: PageProps) {
       {part === 'roadmap' ? <Roadmap key={p.course.code} {...p} /> : part === 'notebook' ? <Notebook key={p.course.code} {...p} /> : part === 'progress' ? <Progress key={p.course.code} {...p} /> : <>
         <SoundNotice />
         <Today {...p} />
+        <div className="tool-links">
+          <a className="tool-link" href="#/learn/revision"><Icon name="revision" /><span><b>Smart revision</b></span><PlusMark needs={['plus.revision']} /></a>
+          {p.course.code === 'work' && <a className="tool-link" href="#/learn/toolkit"><Icon name="write" /><span><b>Career toolkit</b></span><PlusMark needs={['plus.toolkit']} /></a>}
+        </div>
         <Path key={p.course.code} {...p} />
       </>}
     </div>
@@ -104,7 +116,7 @@ function Path({ course, start, go }: PageProps) {
   function LessonSheet({ unit, lesson, onClose }: { unit: Unit; lesson: Lesson; onClose: () => void }) {
     const open = unitOpen(l, course, course.units.indexOf(unit))
     const best = l.best[lesson.id]
-    const needs: FeatureId[] = [...(course.inOrder ? [`level.${unit.section}` as FeatureId] : []), 'lessons']
+    const needs = lessonNeeds(course, unit)
     const jump = lesson.kind === 'check' && !lessonDone(l, lesson) && next?.lesson !== lesson
     return (
       <Sheet title={lesson.title} tone={open ? 'tinted' : undefined} onClose={onClose}>

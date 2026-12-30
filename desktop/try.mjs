@@ -63,6 +63,12 @@ const refused = await page.evaluate(async () => {
 wrong.splice(0, wrong.length, ...wrong.filter((m) => !m.includes('Failed to load resource') && !m.includes('open-meteo.com')))
 assert.deepEqual(refused, [])
 assert.ok(about.fonts > 0)
+// The career toolkit copies its text.
+await page.evaluate(() => { location.hash = '/learn/toolkit' })
+await page.locator('button', { hasText: 'Cover letter' }).click()
+await page.getByRole('button', { name: 'Copy the text' }).click()
+await page.getByText('Copied.').waitFor()
+await shot(page, '4-toolkit')
 await run.close()
 assert.equal(JSON.parse(readFileSync(join(data, 'progress.json'), 'utf8')).course, 'pro')
 

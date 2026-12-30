@@ -5,25 +5,27 @@ Two files, kept apart on purpose:
 | File | What it does |
 |---|---|
 | `app/content/plan-table.ts` | The Free and Plus table people read on the Plus page. It locks nothing |
-| `app/plans.ts` | The real locks. Every feature is free now |
+| `app/plans.ts` | The real locks. They do nothing while `SELLING` is `false` |
 
 **Plus** is in the menu, and in Settings on phones. While `SELLING` is `false` the page says that Plus is coming soon, and nothing is locked.
 
 ## The table
 
-Changing a word in the table never changes a lock, and changing a lock never changes the table, so check both before you sell. A row with `planned` shows that text under the Plus label. Remove it only when the feature really works.
+Changing a word in the table never changes a lock, and changing a lock never changes the table, so check both before you sell. If a row's Plus side is not built, give it `planned: 'Planned'` and the table says so.
 
-| Row | What works today | What Plus still needs |
+| Row | Free | Plus, and its name in `app/plans.ts` |
 |---|---|---|
-| Personal learning roadmap | A level test and a roadmap of every stage, the same for everyone | A path made for the person |
-| Smart revision system | Spaced review and a mistakes game | Advanced revision |
-| Progress reports | The last seven days, six skill scores and totals | Detailed reports |
-| IELTS and TOEFL preparation | 21 units and 5 practice tests, all free | A lock that leaves the introductory part open |
-| Career English toolkit | 12 units and 1 interview practice, all free | The same kind of lock |
-| Advanced mock tests and analytics | The tests, with the last score kept | Analytics, and a lock for some of the tests |
-| Speaking and conversation practice | Recording and comparing, and conversations with choices | Advanced practice |
+| Personal learning roadmap | A level test and a roadmap of every stage | `plus.plan`: chosen days, time and date, tasks for each day with the reason, and a forecast |
+| Smart revision system | Today's review and the mistakes game | `plus.revision`: memory, the week ahead, the hardest words, and rounds built from them |
+| Progress reports | The last seven days, six skill scores and totals | `plus.report`: 7 or 30 days against the period before, skills, time, twelve weeks |
+| IELTS and TOEFL preparation | The first 3 units of each | `more.ielts`, `more.toefl`: all units |
+| Career English toolkit | The first 3 units of the business course | `more.work` and `plus.toolkit`: all units and twelve texts to fill in |
+| Advanced mock tests and analytics | The first test of each course, with the last score | `tests.more` and `plus.report`: all tests, weak sections and question types |
+| Speaking and conversation practice | Say it aloud, and conversations with choices | `plus.speaking`: 24 timed topics, follow-ups, playing a part, repeating after the voice |
 
-Always free, by decision: every level of Scratch to Pro, American and British English, grammar, vocabulary, games, the diary, the weather and wallpapers. A test checks this.
+`INTRO` in `app/plans.ts` is the number of free units. Always free, by decision: every level of Scratch to Pro, American and British English, grammar, vocabulary, games, the diary, the weather and wallpapers. A test checks this.
+
+None of these tools uses AI. The plan and the advice come from fixed rules, the speaking studio measures time and silence, and learners mark themselves.
 
 ## Choose what is free
 
@@ -68,7 +70,7 @@ To stop a key, for example after a refund, put its number in `STOPPED` in `app/p
 
 ## Before you sell
 
-1. Build what the table marks as planned, or take those rows out. Then set the rules in `app/plans.ts` to match the table.
+1. Check that the rules in `app/plans.ts` still match the table.
 2. Run `npm run keys:setup` and commit `app/public-key.ts`.
 3. Fill in `price`, `buy` (the address of your payment page) and `help` in `PLUS`.
 4. Solve the points below.

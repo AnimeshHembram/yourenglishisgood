@@ -1,7 +1,7 @@
 import { allItems } from '../content'
 import { canBuild, canDictate, canScramble, dialogueSteps, ex, mixed, readingSteps, sample, skillSteps } from './exercises'
 import { dueIds, unitOpen, type CourseState } from './store'
-import type { Course, Exercise, Item, Skill } from './types'
+import type { Course, Exercise, Item, Skill, Unit } from './types'
 
 /** What to play with: things already met, topped up from open units while that is too little. */
 export function pool(course: Course, l: CourseState): Item[] {
@@ -35,7 +35,7 @@ export function reviewRound(course: Course, due: Item[], sound: boolean) {
   return { title: 'Revision', game: 'revision', steps: mixed(due.slice(0, REVIEW_SIZE), Math.min(REVIEW_SIZE, due.length), sound, [...allItems(course.code).values()]) }
 }
 
-type Game = { id: string; title: string; about: string; blocked?: string | false; steps: () => Exercise[]; clock?: number }
+type Game = { id: string; title: string; about: string; blocked?: string | false; steps: () => Exercise[]; clock?: number; /** Where a conversation or a text comes from. */ unit?: Unit }
 export function games(course: Course, l: CourseState, sound: boolean): [string, Game[]][] {
   const all = allItems(course.code)
   const { items, words, sentences, letters } = material(course, l)
@@ -70,8 +70,8 @@ export function games(course: Course, l: CourseState, sound: boolean): [string, 
       { id: 'spelling', title: 'Spelling', about: sound ? 'Hear a word and type it' : 'See the meaning and type the word', steps: () => sample(words, 8).map(sound ? ex.spell : ex.type) },
       { id: 'write', title: 'Write a sentence', about: 'Your own sentences, kept in your notebook', steps: () => sample(words, 4).map((w) => ex.write(w, course)) },
     ]],
-    ['Conversations', scenes.filter((u) => u.dialogue).map((u) => ({ id: 'conversation', title: u.dialogue!.title, about: 'Choose what you would say', steps: () => dialogueSteps(u) }))],
-    ['Reading', scenes.filter((u) => u.reading).map((u) => ({ id: 'reading', title: u.reading!.title, about: 'Read a short text and answer', steps: () => readingSteps(u) }))],
+    ['Conversations', scenes.filter((u) => u.dialogue).map((u) => ({ id: 'conversation', title: u.dialogue!.title, about: 'Choose what you would say', steps: () => dialogueSteps(u), unit: u }))],
+    ['Reading', scenes.filter((u) => u.reading).map((u) => ({ id: 'reading', title: u.reading!.title, about: 'Read a short text and answer', steps: () => readingSteps(u), unit: u }))],
   ]
   return list.filter(([, g]) => g.length)
 }

@@ -45,3 +45,13 @@ A question has one of these:
 
 Add `say` to a question for a line that is heard once. Add `hear: true` to a speaking prompt for a sentence to repeat. A test can have several parts of the same kind.
  Leave the `id` alone once people use a test, because their last score is stored under it.
+
+## Speaking topics and work texts
+
+`app/content/talks.txt` holds the topics of the speaking studio, one on each line under `== everyday`, `== exam` or `== work`:
+
+```
+id | question | seconds to think | seconds to speak | points ; points | beginnings ; beginnings | follow-up ; follow-up
+```
+
+`app/content/toolkit.ts` holds the texts of the career toolkit. `{name}` marks a gap, and every gap needs a field with the same name. `npm test` checks both.

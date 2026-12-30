@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import type { PageProps } from '../app-types'
-import { Icon } from '../components/Icon'
+import { PlusMark } from '../components/Plus'
+import { Icon, type IconName } from '../components/Icon'
 import { TopBar } from '../components/TopBar'
 import { PLAN_TABLE, type Offer } from '../content/plan-table'
 import { selling } from '../core/access'
 import { activate, dropKey, running, useLicence, type Checked } from '../core/licence'
-import { PLUS } from '../plans'
+import { PLUS, type FeatureId } from '../plans'
 
 const long = (day: string) => new Date(`${day}T12:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 const Cell = ({ offer, planned }: { offer: Offer; planned?: string }) => <><span className="offer">{offer === 'Full' && <Icon name="check" />}{offer}</span>{planned && <small className="planned">{planned}</small>}</>
@@ -15,6 +16,13 @@ const WHY = {
   unable: 'This browser cannot check keys here. Open the website or the Windows app and try there.',
 }
 
+const TOOLS: [FeatureId, string, IconName, string, string][] = [
+  ['plus.plan', 'learn/roadmap', 'map', 'Your plan', 'Tasks for today, chosen from your results'],
+  ['plus.revision', 'learn/revision', 'revision', 'Smart revision', 'See what is fading and practise exactly that'],
+  ['plus.report', 'learn/report', 'progress', 'Detailed report', 'Skills over time, and what your tests show'],
+  ['plus.speaking', 'learn/speaking', 'say', 'Speaking studio', 'Timed topics, follow-ups and conversations'],
+  ['plus.toolkit', 'learn/toolkit', 'write', 'Career toolkit', 'Twelve texts for jobs, interviews and work'],
+]
 export function Plans({ go }: PageProps) {
   const licence = useLicence()
   const on = running(licence)
@@ -30,7 +38,8 @@ export function Plans({ go }: PageProps) {
         <p>{licence.name && `For ${licence.name}. `}{!licence.until ? 'It never ends.' : on ? `It works until ${long(licence.until)}.` : `It ended on ${long(licence.until)}. Everything you made is still here.`}</p>
         {on && <button className="link" onClick={dropKey}>Take the key off this device</button>}
       </section>}
-      {!selling && <section className="plan-on"><h2>{PLUS.name} is coming soon</h2><p>Until then, everything in the app is free for you. This is the plan so far, and it may change.</p></section>}
+      {!selling && <section className="plan-on"><h2>{PLUS.name} is coming soon</h2><p>Until then, everything in the app is free for you, the Plus tools below included. This is the plan so far, and it may change.</p></section>}
+      <section><h2>{PLUS.name} tools</h2><ul className="plus-tools">{TOOLS.map(([need, to, icon, name, about]) => <li key={to}><a className="tool-link" href={`#/${to}`}><Icon name={icon} /><span><b>{name}</b><small>{about}</small></span><PlusMark needs={[need]} /></a></li>)}</ul></section>
       <section className="plan-list"><h2>What you get</h2>
         {/* The roles keep it a table for screen readers where narrow phones lay it out differently. */}
         <table className="plan-table" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col"><span className="sr">Feature</span></th><th role="columnheader" scope="col">Free</th><th role="columnheader" scope="col">{PLUS.name}</th></tr></thead>

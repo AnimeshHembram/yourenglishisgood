@@ -1,14 +1,16 @@
 import type { PageProps } from '../app-types'
 import { Icon } from '../components/Icon'
+import { MyPlan } from './MyPlan'
 import { Bar } from '../components/Paper'
 import { roadmap } from '../core/roadmap'
 import { courseState, unitDone, useStore } from '../core/store'
-import type { FeatureId } from '../plans'
+import { lessonNeeds } from '../core/needs'
 import { lessonSession } from '../player/session'
 
 const lessons = (n: number) => `${n} ${n === 1 ? 'lesson' : 'lessons'}`
 /** The whole course on one page: what is done, where you are and what comes after. */
-export function Roadmap({ course, start }: PageProps) {
+export function Roadmap(p: PageProps) {
+  const { course, start } = p
   const l = courseState(useStore())
   const { stages, next, lessonsLeft } = roadmap(course, l)
   const here = stages.find((s) => s.state === 'here')
@@ -16,9 +18,11 @@ export function Roadmap({ course, start }: PageProps) {
     <section className="roadmap" aria-label="Roadmap">
       {next && here ? <div className="rm-now">
         <div><small>You are here</small><h2>{course.inOrder ? here.title : next.unit.title}</h2><p>Next: {course.inOrder && `${next.unit.title}, `}{next.lesson.title}</p></div>
-        <button className="primary" onClick={() => start([...(course.inOrder ? [`level.${next.unit.section}` as FeatureId] : []), 'lessons'], lessonSession(course, next.unit, next.lesson))}>Continue</button>
+        <button className="primary" onClick={() => start(lessonNeeds(course, next.unit), lessonSession(course, next.unit, next.lesson))}>Continue</button>
       </div> : <div className="rm-now"><div><h2>You reached the end of {course.name}</h2><p>Keep it fresh with games and today's review.</p></div></div>}
-      <ol>{stages.map((s) => (
+      <MyPlan {...p} />
+      <h2 className="rm-road">The whole road</h2>
+      <ol className="rm-stages">{stages.map((s) => (
         <li key={s.id} className={s.state}>
           <span className="rm-mark" aria-hidden="true">{s.state === 'done' ? <Icon name="check" /> : s.state === 'here' ? <Icon name="star" solid /> : ''}</span>
           <details open={s.state === 'here'}>

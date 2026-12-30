@@ -1,3 +1,11 @@
+import { fill, TOOLS } from '../app/content/toolkit'
+import { GROUP_OF, GROUPS, TOPICS } from '../app/content/talks'
+import { lessonNeeds, testNeeds, unitNeeds } from '../app/core/needs'
+import { doneTasks, forecast, makeTasks, MINUTES } from '../app/core/plan'
+import { report, testReport } from '../app/core/report'
+import { choose, dueWeek, known, memory, smartSteps, type Choice } from '../app/core/revision'
+import { measure, talkAdvice } from '../app/core/talk'
+import { attemptOf } from '../app/screens/Test'
 import { roadmap, GOALS } from '../app/core/roadmap'
 import { catchUp, weekReport } from '../app/core/store'
 import { PLAN_TABLE } from '../app/content/plan-table'
@@ -394,7 +402,7 @@ describe('free and paid', () => {
     for (const [id, f] of Object.entries(FEATURES) as [string, Feature][])
       if (/^(level|game)\.|^course\.(pro|us|uk)$|^(lessons|practice|games|diary|weather|wallpapers)$/.test(id)) expect(f.free, id).toBe(true)
   })
-  it('shows the agreed table, and says what is not built', () => {
+  it('shows the agreed table', () => {
     expect(PLAN_TABLE.map((f) => [f.name, f.free, f.plus].join(' | '))).toEqual([
       'Basic English lessons | Full | Full',
       'Grammar and vocabulary | Full | Full',
@@ -409,8 +417,8 @@ describe('free and paid', () => {
       'Advanced mock tests and analytics | Limited | Full',
       'Speaking and conversation practice | Basic | Advanced',
     ])
-    // Take a name off this list only when the feature works.
-    expect(PLAN_TABLE.filter((f) => f.planned).map((f) => f.name)).toEqual(['Personal learning roadmap', 'Smart revision system', 'Progress reports', 'Advanced mock tests and analytics', 'Speaking and conversation practice'])
+    // A row that is not built yet must say so here and in the table.
+    expect(PLAN_TABLE.filter((f) => f.planned).map((f) => f.name)).toEqual([])
   })
   it('keeps the table apart from the locks', () => {
     const read = (f: string) => readFileSync(new URL(`../app/${f}`, import.meta.url), 'utf8')
@@ -460,5 +468,103 @@ describe('roadmap and week', () => {
     const e = (day: string, kind: 'game' | 'lesson', done = true) => ({ id: Math.random(), day, course: 'pro' as const, kind, key: 'x', title: 'x', right: 1, total: 1, seconds: 60, done })
     const w = weekReport({ ...blank(), days: { '2026-12-23': 9, '2026-12-24': 4, '2026-12-30': 6 }, log: [e('2026-12-23', 'game'), e('2026-12-24', 'lesson'), e('2026-12-30', 'game'), e('2026-12-30', 'lesson', false)] }, new Date(2026, 11, 30))
     expect([w.days.length, w.active, w.answers, w.seconds, w.lessons, w.games]).toEqual([7, 2, 10, 180, 1, 1])
+  })
+})
+
+describe('Plus tools', () => {
+  const pro = COURSES.pro, now = new Date(2026, 11, 30, 12), today = '2026-12-30'
+  const items = pro.units.filter((u) => u.section === 'A1').slice(0, 3).flatMap((u) => u.items)
+  const learned = () => {
+    const l = blankCourse()
+    items.forEach((i, n) => { l.cards[i.id] = { due: now.getTime() + (n % 9 - 3) * DAY, ivl: 1 + n % 6, reps: 2, ease: n % 5 ? 2.4 : 1.8, lapses: n % 5 ? 0 : 3 } as (typeof l.cards)[string] })
+    return l
+  }
+  const state = (l = learned()) => ({ ...blank(), course: 'pro' as const, courses: { pro: l } })
+  const entry = (kind: 'game' | 'lesson', key: string, more: Partial<Entry> = {}): Entry => ({ id: Math.random(), day: today, course: 'pro', kind, key, title: key, right: 1, total: 1, seconds: 60, done: true, ...more })
+
+  it('keeps a free introduction in the exam and business courses only', () => {
+    for (const c of CODES) COURSES[c].units.forEach((u, i) => expect(unitNeeds(COURSES[c], u).length, u.id).toBe(['ielts', 'toefl', 'work'].includes(c) && i >= 3 ? 1 : 0))
+    expect(lessonNeeds(pro, pro.units[40]).every((n) => FEATURES[n].free === true)).toBe(true)
+    for (const c of new Set(MOCKS.map((m) => m.course))) expect(MOCKS.filter((m) => m.course === c).map((m) => testNeeds(m).includes('tests.more'))).toEqual(MOCKS.filter((m) => m.course === c).map((_, i) => i > 0))
+  })
+  it('makes a plan that fits the time, gives a reason and ticks what was done', () => {
+    for (const c of CODES) for (const minutes of MINUTES) for (const s of [blank(), state()]) {
+      const t = makeTasks(COURSES[c], s, { days: [1], minutes }, true)
+      expect(t.length).toBeGreaterThan(0)
+      expect(t.reduce((n, x) => n + x.minutes, 0)).toBeLessThanOrEqual(minutes + 1)
+      for (const x of t) expect(x.title && x.why).toBeTruthy()
+    }
+    const two = [0, 1].map(() => ({ kind: 'lesson' as const, minutes: 5, title: 'a', why: 'b' }))
+    expect(doneTasks(two, [entry('lesson', 'x')], 'pro', today)).toEqual([true, false])
+    expect(doneTasks(two, [entry('lesson', 'x', { day: '2026-12-29' }), entry('lesson', 'x', { done: false }), entry('lesson', 'x', { course: 'us' })], 'pro', today)).toEqual([false, false])
+  })
+  it('works out when the course ends', () => {
+    const study = { days: [1, 2, 3, 4, 5], minutes: 20 }, f = forecast(pro, blank(), { ...study, target: '2027-01-06' }, now)
+    expect([f.measured, f.perWeek, f.onTime, f.needed]).toEqual([false, 10, false, f.left])
+    expect(forecast(pro, blank(), { ...study, target: '2036-01-01' }, now).onTime).toBe(true)
+    const s = { ...blank(), log: Array.from({ length: 8 }, () => entry('lesson', 'x')) }
+    expect(forecast(pro, s, study, now)).toMatchObject({ measured: true, perWeek: 4 })
+    expect(forecast(pro, state({ ...blankCourse(), placed: pro.units.map((u) => u.id) }), study, now).left).toBe(0)
+  })
+  it('lets memory fade and picks the weakest first', () => {
+    const c = { ...learned().cards[items[0].id], ivl: 4, due: now.getTime() }
+    expect(memory(c, now.getTime())).toBeCloseTo(0.9)
+    expect(memory(c, now.getTime() + 4 * DAY)).toBeCloseTo(0.81)
+    const l = learned(), m = known(pro, l, now.getTime())
+    expect(dueWeek(l, now).reduce((n, d) => n + d.count, 0)).toBe(m.filter((k) => k.card.due < new Date(2027, 0, 6).getTime()).length)
+    const base: Choice = { from: 'all', kinds: 'both', unit: '', style: 'mixed', size: 15 }
+    const order = choose(pro, l, base, now.getTime()).map((i) => memory(l.cards[i.id], now.getTime()))
+    expect(order).toEqual([...order].sort((a, b) => a - b))
+    for (const from of ['all', 'due', 'hard', 'fading'] as const) for (const style of ['mixed', 'choose', 'recall', 'listen'] as const) for (const sound of [true, false]) {
+      const steps = smartSteps(pro, l, { ...base, from, style }, sound, now.getTime())
+      expect(steps.length, from).toBeGreaterThan(0)
+      expect(steps.length).toBeLessThanOrEqual(15)
+      steps.forEach((x) => good(x, `${from} ${style}`))
+    }
+    expect(choose(pro, l, { ...base, from: 'mistakes' })).toEqual([])
+    expect(choose(pro, l, { ...base, kinds: 'words', unit: items[0].unitId }).every((i) => i.kind !== 'sentence' && i.unitId === items[0].unitId)).toBe(true)
+  })
+  it('compares two periods and judges only with enough answers', () => {
+    const l = { ...learned(), daily: { '2026-12-29': { vocabulary: [9, 10] as [number, number], grammar: [1, 2] as [number, number] }, '2026-12-20': { vocabulary: [5, 10] as [number, number] }, '2026-11-01': { vocabulary: [0, 50] as [number, number] } } }
+    const r = report({ ...state(l), log: [entry('lesson', 'x'), entry('game', 'talk:topic'), entry('game', 'mix', { course: 'us' })], days: { [today]: 5 } }, pro, 7, now)
+    expect(r.skills.find((x) => x.skill === 'vocabulary')).toMatchObject({ now: 0.9, before: 0.5 })
+    expect(r.skills.find((x) => x.skill === 'grammar')).toMatchObject({ now: undefined, answers: 2 })
+    expect([r.now.answers, r.now.seconds, r.calendar.length, r.calendar[83].answers]).toEqual([12, 120, 84, 5])
+    expect(r.insights[0]).toContain('went up from 50% to 90%')
+    expect(() => report(blank(), pro, 30, now)).not.toThrow()
+  })
+  it('keeps how each kind of test question went', () => {
+    for (const m of MOCKS) {
+      const answers = m.parts.map((p) => 'questions' in p ? { answers: p.questions.map((q) => rightAnswer(q)) } : {}), a = attemptOf(m, answers, 60, now)
+      const total = m.parts.reduce((n, p) => n + ('questions' in p ? p.questions.length : 0), 0)
+      expect(a.parts.reduce((n, p) => n + p.right, 0), m.id).toBe(total)
+      expect(Object.values(a.types).reduce((n, [, t]) => n + t, 0)).toBe(total)
+      expect(attemptOf(m, [], 60, now).blank).toBe(total)
+      expect(testReport([a, attemptOf(m, [{ ranOut: true }], 60, now)], COURSES[m.course])).toMatchObject({ count: 2, late: 1, blank: total })
+    }
+  })
+  it('measures speaking and silence', () => {
+    const rate = 16000, talk = (from: number, to: number) => (t: number) => t >= from && t < to
+    const make = (seconds: number, on: ((t: number) => boolean)[]) => Float32Array.from({ length: seconds * rate }, (_, i) => (on.some((f) => f(i / rate)) ? 0.3 : 0.001) * Math.sin(i / 8))
+    const v = measure(make(10, [talk(1, 4), talk(4.3, 5), talk(7, 9)]), rate)!
+    expect(v.speaking).toBeCloseTo(6, 0)
+    expect(v.longest).toBeCloseTo(2, 0)
+    expect([v.pauses, Math.round(v.begin)]).toEqual([1, 1])
+    expect(measure(new Float32Array(rate * 3), rate)!.speaking).toBe(0)
+    expect(talkAdvice(v, 60)[0]).toContain('6 of 60')
+  })
+  it('has complete speaking topics and work texts', () => {
+    expect(new Set(TOPICS.map((t) => t.id)).size).toBe(TOPICS.length)
+    for (const g of Object.keys(GROUPS)) expect(TOPICS.filter((t) => t.group === g).length).toBeGreaterThanOrEqual(8)
+    for (const c of CODES) expect(GROUPS[GROUP_OF[c]]).toBeTruthy()
+    for (const t of TOPICS) expect([t.points.length >= 3, t.phrases.length >= 3, t.follow.length, t.prep > 0, t.seconds > 0], t.id).toEqual([true, true, 2, true, true])
+    expect(new Set(TOOLS.map((t) => t.id)).size).toBe(12)
+    for (const t of TOOLS) {
+      expect(new Set(t.text.match(/\{(\w+)\}/g)), t.id).toEqual(new Set(t.fields.map((f) => `{${f.id}}`)))
+      expect(fill(t).some((p) => p.gap)).toBe(true)
+      const full = fill(t, Object.fromEntries(t.fields.map((f) => [f.id, `${f.hint}.`])))
+      expect(full.some((p) => p.gap)).toBe(false)
+      expect(full.map((p) => p.text).join('')).not.toMatch(/\.\.|[{}[\]]/)
+    }
   })
 })

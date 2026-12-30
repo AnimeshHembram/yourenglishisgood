@@ -5,6 +5,7 @@ import { stop as hush } from '../core/voice'
 export function useRecorder() {
   const [state, setState] = useState<'idle' | 'recording' | 'done' | 'blocked'>('idle')
   const [url, setUrl] = useState<string>()
+  const [blob, setBlob] = useState<Blob>()
   const rec = useRef<MediaRecorder>(undefined)
   const alive = useRef(true)
   const finish = useRef<(url?: string) => void>(undefined)
@@ -22,9 +23,10 @@ export function useRecorder() {
       r.ondataavailable = (e) => parts.push(e.data)
       r.onstop = () => {
         stream.getTracks().forEach((t) => t.stop())
-        const made = URL.createObjectURL(new Blob(parts, { type: r.mimeType }))
+        const sound = new Blob(parts, { type: r.mimeType }), made = URL.createObjectURL(sound)
         if (!alive.current) { URL.revokeObjectURL(made); return }
         setUrl(made)
+        setBlob(sound)
         setState('done')
         finish.current?.(made)
       }
@@ -39,5 +41,5 @@ export function useRecorder() {
     finish.current = done
     rec.current.stop()
   }), [])
-  return { state, url, start, stop }
+  return { state, url, blob, start, stop }
 }

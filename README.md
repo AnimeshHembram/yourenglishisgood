@@ -52,6 +52,18 @@ Every unit ends with **Use it**: type sentences you hear, write your own and say
 - **Notebook** keeps what you have learned: words, sentences, grammar notes and the sentences you wrote. Search looks through the whole course.
 - **Progress** shows your last seven days. It also shows six skills, from vocabulary to writing, with a practice round for each.
 
+## Plus tools
+
+Built and open to everyone while Plus is not on sale. No AI: fixed rules make the plan and the advice.
+
+- **Your plan** (in Roadmap): choose days, minutes and a date. It picks today's tasks, says why, and tells you if you are on time.
+- **Smart revision**: what is fading, what comes back this week, and rounds built from it.
+- **Detailed report**: compares weeks and months, and shows what your practice tests say.
+- **Speaking studio**: 24 timed topics with follow-up questions, conversations where you speak a part, and repeating after the voice. It measures time and silence. It does not score pronunciation. Recordings are not kept.
+- **Career toolkit**: twelve texts for jobs, interviews and work, ready to fill in and copy.
+
+[docs/PLANS.md](docs/PLANS.md) explains what is free, what is Plus and how to sell it.
+
 ## Diary
 
 A page for every day, opened from the dashboard. It saves while you write, suggests ideas and lets you practise words from your lessons. The diary stays on your device and in the backups you save yourself. It is not locked with a password.
