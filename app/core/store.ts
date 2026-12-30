@@ -49,6 +49,8 @@ export interface State {
   tests: Record<string, { right: number; total: number }>
   /** Quests whose reward was collected, per day. */
   claimed: Record<string, string[]>
+  /** Diary pages by day. They belong to the person, not to a course. */
+  diary: Record<string, string>
   settings: { accent: Accent; rate: number; textSize: number; goal: number; theme: 'system' | 'light' | 'dark'; effects: boolean; buzz: boolean; hindi: boolean; /** The dashboard's wallpaper. */ wall: string; /** Which main look these settings have seen. */ look: number }
 }
 export const NAME_LENGTH = 40
@@ -64,7 +66,7 @@ export function settled(b: State['settings'], s?: Partial<State['settings']>): S
   }
   return x
 }
-export const blank = (): State => ({ v: 1, name: '', courses: {}, days: {}, points: 0, log: [], past: [], tests: {}, claimed: {}, settings: { accent: 'auto', rate: 0.9, textSize: 1, goal: 20, theme: 'dark', effects: true, buzz: true, hindi: true, wall: 'hello', look: LOOK } })
+export const blank = (): State => ({ v: 1, name: '', courses: {}, days: {}, points: 0, log: [], past: [], tests: {}, claimed: {}, diary: {}, settings: { accent: 'auto', rate: 0.9, textSize: 1, goal: 20, theme: 'dark', effects: true, buzz: true, hindi: true, wall: 'hello', look: LOOK } })
 export const blankCourse = (): CourseState => ({ best: {}, placed: [], cards: {}, skills: {}, mistakes: [], mine: [] })
 
 export function isState(x: unknown): x is State {
@@ -84,6 +86,7 @@ function merge(s: State): State {
     // Before results had their own place, they were read from the log.
     tests: { ...Object.fromEntries(s.log.filter((e) => e?.key?.startsWith('test:')).map((e) => [e.key.slice(5), { right: e.right, total: e.total }])), ...s.tests },
     past: Array.isArray(s.past) ? s.past : [],
+    diary: Object.fromEntries(Object.entries(s.diary && typeof s.diary === 'object' ? s.diary : {}).filter(([k, t]) => /^\d{4}-\d\d-\d\d$/.test(k) && typeof t === 'string' && t.trim())),
     log: s.log.filter((e) => e && CODES.includes(e.course) && typeof e.title === 'string'),
     settings: settled(b.settings, s.settings),
   })
@@ -138,15 +141,27 @@ function patch(fn: (l: CourseState) => CourseState) {
 export const setCourse = (course: CourseCode) => set((s) => ({ ...s, course, courses: { ...s.courses, [course]: s.courses[course] ?? blankCourse() } }))
 export const setName = (name: string) => set((s) => ({ ...s, name: name.slice(0, NAME_LENGTH) }))
 export const setSettings = (p: Partial<State['settings']>) => set((s) => ({ ...s, settings: { ...s.settings, ...p } }))
+export const DIARY_LENGTH = 6000
+export const countWords = (text: string) => text.trim().split(/\s+/).filter(Boolean).length
+/** An empty page is no page. */
+export const setDiary = (day: string, text: string) => set((s) => { const { [day]: _, ...rest } = s.diary; return { ...s, diary: text.trim() ? { ...rest, [day]: text.slice(0, DIARY_LENGTH) } : rest } })
+/** Puts two diaries together without losing a word: a day written in both keeps both texts. */
+export function joinDiaries(a: State['diary'], b: State['diary']): State['diary'] {
+  const out = { ...a }
+  for (const [k, t] of Object.entries(b)) out[k] = !out[k] || t.includes(out[k].trim()) ? t : out[k].includes(t.trim()) ? out[k] : `${out[k].trimEnd()}\n\n${t}`
+  return out
+}
 /** Taking the level test again can open more, but never closes what is open. */
 export const setPlaced = (ids: string[]) => patch((l) => ({ ...l, placed: [...new Set([...l.placed, ...ids])] }))
 export const keepTest = (id: string, right: number, total: number) => set((s) => ({ ...s, tests: { ...s.tests, [id]: { right, total } } }))
-/** Forget everything, unfinished writing from practice tests included. */
-export function eraseAll() {
-  replaceState(blank())
+/** Forget everything, unfinished writing from practice tests included. The diary goes only when asked. */
+export function eraseAll(diaryToo = false) {
+  set((s) => ({ ...blank(), diary: diaryToo ? {} : s.diary }))
+  save()
   try { for (const k of Object.keys(localStorage)) if (k.startsWith(`${KEY}:`)) localStorage.removeItem(k) } catch { /* nothing was stored */ }
 }
-export const replaceState = (next: State) => { set(() => merge(next)); save() }
+/** Load a backup. Diary pages written since the backup stay. */
+export const replaceState = (next: State) => { set((s) => { const m = merge(next); return { ...m, diary: joinDiaries(m.diary, s.diary) } }); save() }
 
 export const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 export const dayBefore = (d = new Date(), n = 1) => new Date(d.getFullYear(), d.getMonth(), d.getDate() - n)

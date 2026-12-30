@@ -7,10 +7,11 @@ import { Words } from '../components/Wallpaper'
 import { CourseSheet } from '../components/TopBar'
 import type { Go, PageProps } from '../app-types'
 import { COURSES } from '../content'
+import { PROMPTS } from '../content/prompts'
 import { GARDEN } from '../content/garden'
 import { wallOf } from '../content/walls'
 import { sfx } from '../core/effects'
-import { claim, courseState, dayBefore, dayKey, dayTotals, gameTotals, lessonDone, levelOf, minutes, nextLesson, quests, streak, unitDone, unitOpen, useStore } from '../core/store'
+import { claim, countWords, courseState, dayBefore, dayKey, dayTotals, gameTotals, lessonDone, levelOf, minutes, nextLesson, quests, streak, unitDone, unitOpen, useStore } from '../core/store'
 import type { Course } from '../core/types'
 import { lessonSession } from '../player/session'
 
@@ -31,6 +32,7 @@ export function Dashboard(p: PageProps) {
       </div>
       <div className="side-b">
         <NowPlaying key={p.course.code} {...p} />
+        <DiaryCard now={now} />
         <Rings />
         <Week />
         <Yesterday go={p.go} />
@@ -129,6 +131,20 @@ function NowPlaying({ course, start, go }: PageProps) {
 }
 const Glyph = ({ d }: { d: string }) => <svg className="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d={d} fill="currentColor" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /></svg>
 
+/** The way into the diary. It never shows what was written, because others may see the screen. */
+function DiaryCard({ now }: { now: Date }) {
+  const { diary } = useStore()
+  const n = countWords(diary[dayKey(now)] ?? ''), pages = Object.keys(diary).length
+  return (
+    <a className="widget diary-card" href="#/home/diary">
+      <span className="name-of">Diary</span>
+      <b className="none">{n ? 'Page written' : 'Dear diary,'}</b>
+      <span className="ask-me">{n ? `${n} ${n === 1 ? 'word' : 'words'} today` : PROMPTS[now.getDate() - 1]}</span>
+      <span className="pen"><Icon name="write" />{n ? 'Write more' : 'Write'}</span>
+      {pages > 0 && <small>{pages} {pages === 1 ? 'page' : 'pages'} so far</small>}
+    </a>
+  )
+}
 function Ring({ value, icon, children }: { value: number; icon: IconName; children: ReactNode }) {
   const v = Math.max(0, Math.min(1, value))
   return <li><span className="ring"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" />{v > 0 && <circle className="fill" cx="30" cy="30" r="26" pathLength="100" strokeDasharray={`${v * 100} 100`} />}</svg><Icon name={icon} /></span>{children}</li>

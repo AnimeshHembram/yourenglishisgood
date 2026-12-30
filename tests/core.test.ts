@@ -5,7 +5,7 @@ import { MOCKS } from '../app/content/mocks'
 import { checkDictation, checkOrder, checkTyped, isRight, sentencePoints, usesWord, normalize, pieces, rightAnswer, spokenParts, tokens } from '../app/core/check'
 import { canDictate, lessonSteps } from '../app/core/exercises'
 import { DAY, review } from '../app/core/srs'
-import { settled, blankCourse, holdOf, SKILLS, skillScores, dayTotals, gameTotals, levelOf, compact, nextLesson, quests, blank, streak, unitOpen, type Entry } from '../app/core/store'
+import { joinDiaries, countWords, settled, blankCourse, holdOf, SKILLS, skillScores, dayTotals, gameTotals, levelOf, compact, nextLesson, quests, blank, streak, unitOpen, type Entry } from '../app/core/store'
 import type { Exercise, Item } from '../app/core/types'
 import { games, reviewRound, skillRound } from '../app/core/games'
 
@@ -268,4 +268,12 @@ it('moves settings to the main look once and keeps later choices', () => {
   expect(pick({ wall: 'work', theme: 'system' })).toEqual(['hello', 'dark'])
   expect(pick({ wall: 'dream', theme: 'light' })).toEqual(['dream', 'light'])
   expect(pick({ wall: 'work', theme: 'system', look: b.look })).toEqual(['work', 'system'])
+})
+
+it('never loses diary pages when a backup is put back', () => {
+  const now = { '2026-12-29': 'Old and more.', '2026-12-30': 'New today.' }, backup = { '2026-12-28': 'Before.', '2026-12-29': 'Old' }
+  expect(joinDiaries(backup, now)).toEqual({ '2026-12-28': 'Before.', '2026-12-29': 'Old and more.', '2026-12-30': 'New today.' })
+  expect(joinDiaries({ a: 'One' }, { a: 'Two' })).toEqual({ a: 'One\n\nTwo' })
+  expect(joinDiaries({ a: 'One' }, { a: 'One' })).toEqual({ a: 'One' })
+  expect([countWords(''), countWords('  I  am\nhappy. ')]).toEqual([0, 3])
 })

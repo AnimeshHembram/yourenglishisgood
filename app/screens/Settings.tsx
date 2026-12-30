@@ -18,11 +18,13 @@ const Row = ({ name, children }: { name: string; children: ReactNode }) => <labe
 const Switch = ({ on, set }: { on: boolean; set: (on: boolean) => void }) => <input type="checkbox" role="switch" checked={on} onChange={(e) => set(e.target.checked)} />
 
 export function Settings({ course, go }: PageProps) {
-  const { settings: x } = useStore()
+  const { settings: x, diary } = useStore()
+  const pages = Object.keys(diary).length
   useVoices()
   const file = useRef<HTMLInputElement>(null)
   const [msg, setMsg] = useState('')
   const [erasing, setErasing] = useState(false)
+  const [diaryToo, setDiaryToo] = useState(false)
   const [choosing, setChoosing] = useState(false)
   const v = voice()
   const restore = async (f?: File) => {
@@ -53,22 +55,23 @@ export function Settings({ course, go }: PageProps) {
       </section>
       <section><h2>Your progress</h2>
         <p>{desktop ? 'Progress is kept on this computer.' : 'Progress is kept on this device, in this browser.'} There is no account, and nothing is uploaded.</p>
-        <p>To move it to another phone or computer, save a backup in one place and restore it in the other.</p>
+        <p>To move it to another phone or computer, save a backup in one place and restore it in the other.{pages > 0 && ' The backup includes your diary, and anyone with the file can read it.'}</p>
         {didSaveFail() && <p className="notice">Storage is blocked here, so progress will be lost when you close the page. Save a backup first.</p>}
         <div className="row start">
           <button onClick={() => void giveFile(`english-progress-${dayKey()}.json`, JSON.stringify(get())).catch(() => setMsg('The backup could not be saved. Try again.'))}>Save backup</button>
           <button onClick={() => file.current?.click()}>Restore backup</button>
-          <button onClick={() => setErasing(true)}>Erase progress</button>
+          <button onClick={() => { setDiaryToo(false); setErasing(true) }}>Erase progress</button>
         </div>
         <input ref={file} type="file" accept="application/json,.json" hidden onChange={(e) => { void restore(e.target.files?.[0]); e.target.value = '' }} />
         <p role="status">{msg}</p>
       </section>
       <AboutApp />
       {choosing && <WallSheet onClose={() => setChoosing(false)} />}
-      {erasing && <Sheet title="Erase everything?" onClose={() => setErasing(false)}>
+      {erasing && <Sheet title="Erase progress?" onClose={() => setErasing(false)}>
         <p>Your streak, XP and lessons in all five courses will be gone. This cannot be undone.</p>
+        {pages > 0 && <label className="set"><b>Erase my diary too ({pages} {pages === 1 ? 'page' : 'pages'})</b><input type="checkbox" role="switch" checked={diaryToo} onChange={(e) => setDiaryToo(e.target.checked)} /></label>}
         <button autoFocus onClick={() => setErasing(false)}>Keep my progress</button>
-        <button className="danger" onClick={() => { eraseAll(); go('home') }}>Erase everything</button>
+        <button className="danger" onClick={() => { eraseAll(diaryToo); go('home') }}>Erase progress</button>
       </Sheet>}
     </div>
   )

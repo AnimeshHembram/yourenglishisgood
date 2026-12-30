@@ -50,6 +50,10 @@ Every unit ends with **Use it**: type sentences you hear, write your own and say
 - **Notebook** keeps what you have learned: words, sentences, grammar notes and the sentences you wrote. Search looks through the whole course.
 - **Progress** shows six skills, from vocabulary to writing, with a practice round for each.
 
+## Diary
+
+A page for every day, opened from the dashboard. It saves while you write, suggests ideas and lets you practise words from your lessons. The diary stays on your device and in the backups you save yourself. It is not locked with a password.
+
 ## Practice tests
 
 Three for IELTS (one is the General Training letter), two for TOEFL, one for American English and one job interview, on the Games page. Each part has its own clock. Listening, reading and sentence building are marked; writing and speaking come back with a model answer and a checklist. They are short versions and give no official score.

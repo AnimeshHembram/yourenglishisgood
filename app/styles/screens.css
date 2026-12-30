@@ -173,3 +173,33 @@
   .review-now { flex-wrap: wrap; }
   .review-now .primary { flex: 1 0 100%; }
 }
+
+/* Diary: a ruled page, with ideas beside it */
+.dy h2 { font-size: 1.4rem; font-weight: 800; }
+.dy-page, .dy-help { min-width: 0; background: var(--surface); border: 2px solid var(--rule); border-radius: 18px; }
+.dy-page { overflow: hidden; }
+.dy-page header { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; padding: 0.8rem 1rem; border-bottom: 2px solid var(--rule); }
+.dy-page h2 { text-align: center; line-height: 1.2; }
+.dy-page h2 small { display: block; font-weight: 500; }
+.dy-back .icon { rotate: 90deg; }
+.dy-next .icon { rotate: -90deg; }
+.dy-text { --row: 2.3rem; display: block; width: 100%; min-height: calc(var(--row) * 10 + 0.6rem); padding: 0.6rem 1.2rem 0 3.4rem; border: 0; border-radius: 0; outline: 0; resize: none; overflow: hidden; color: inherit; font: 400 1.45rem/var(--row) var(--read);
+  background: linear-gradient(90deg, transparent 2.5rem, color-mix(in srgb, var(--line) 55%, transparent) 2.5rem calc(2.5rem + 2px), transparent calc(2.5rem + 2px)), repeating-linear-gradient(transparent 0 calc(var(--row) - 1px), var(--rule) calc(var(--row) - 1px) var(--row)) 0 0.35rem, var(--surface); }
+.dy-text::placeholder { color: var(--soft); opacity: 1; }
+.dy-page:focus-within { border-color: var(--line); }
+.dy-page footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 52px; padding: 0.3rem 1.2rem; border-top: 2px solid var(--rule); color: var(--soft); }
+.dy-help { padding: 1rem 1.2rem 1.2rem; display: grid; gap: 0.7rem; align-content: start; justify-items: start; }
+.dy-help > p.english { font-size: 1.3rem; line-height: 1.35; }
+.dy-help ul { display: grid; gap: 0.6rem; }
+.dy-help li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 0.7rem; align-items: center; }
+.dy-help li b { font-size: 1.2rem; }
+.dy-help li small { grid-column: 2; }
+.dy-help .done .icon, .dy-help .done b { color: var(--good); }
+.dy-past ul { display: grid; gap: 0.6rem; margin: 0.6rem 0; }
+.dy-past li button { width: 100%; display: grid; justify-items: start; text-align: left; padding: 0.6rem 1rem; }
+.dy-past li span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--soft); font-weight: 500; }
+.dy-done { justify-self: center; min-width: min(20rem, 100%); }
+@media (min-width: 900px) {
+  .dy { grid-template-columns: minmax(0, 1fr) 17rem; align-items: start; }
+  .dy > .topbar, .dy-past, .dy-done { grid-column: 1 / -1; }
+}
