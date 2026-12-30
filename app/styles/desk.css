@@ -98,9 +98,9 @@
 .diary-card .name-of { color: var(--line); }
 .diary-card .none { font-size: 1.3em; line-height: 1.3; font-weight: 600; }
 .diary-card .ask-me { font: 400 1em/1.45 var(--read); color: var(--soft); }
-.diary-card .pen { display: inline-flex; align-items: center; gap: 0.4em; margin-top: 0.5em; padding: 0.3em 0.9em; border-radius: 2em; background: var(--line); color: var(--on-line); font-weight: 700; }
+.diary-card .pen { display: inline-flex; align-items: center; gap: 0.4em; margin-top: 0.5em; padding: 0.3em 0.9em; border-radius: 2em; background: #fff; color: #111827; box-shadow: 0 0 0 1px var(--edge); font-weight: 700; }
 .diary-card .pen .icon { width: 1.1em; height: 1.1em; }
-@media (hover: hover) { .diary-card:hover .pen { filter: brightness(1.08); } }
+@media (hover: hover) { .diary-card:hover .pen { background: #e5e7eb; } }
 @media (hover: hover) { .desk .bare:hover:not(:disabled) { filter: brightness(1.08); } }
 
 .desk .install h2 { font-size: 1.2rem; font-weight: 750; }
