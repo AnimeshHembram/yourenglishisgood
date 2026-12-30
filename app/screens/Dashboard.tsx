@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { InstallCard } from '../components/Install'
 import { Icon, type IconName } from '../components/Icon'
-import { CourseArt, LessonArt } from '../components/Art'
+import { CourseArt, RecordArt } from '../components/Art'
 import { CitySheet } from '../components/City'
 import { Bar } from '../components/Paper'
 import { Sheet } from '../components/Sheet'
@@ -14,9 +14,10 @@ import { GARDEN } from '../content/garden'
 import { wallOf } from '../content/walls'
 import { sfx } from '../core/effects'
 import { degrees, skyOf, useWeather, type SkyKind } from '../core/weather'
-import { claim, countWords, courseState, dayBefore, dayKey, dayTotals, gameTotals, lessonDone, levelOf, minutes, nextLesson, quests, streak, unitDone, unitOpen, useStore } from '../core/store'
+import { claim, countWords, courseState, dayBefore, dayKey, dayTotals, gameTotals, levelOf, minutes, quests, streak, unitDone, useStore } from '../core/store'
+import { comprehensionRound, PARTS, partsToday, type PartId } from '../core/comprehension'
 import type { Course } from '../core/types'
-import { lessonSession } from '../player/session'
+import { canPlay } from '../core/voice'
 
 const times = (n: number) => `${n} ${n === 1 ? 'round' : 'rounds'}`
 
@@ -95,30 +96,30 @@ function Calendar({ now }: { now: Date }) {
   )
 }
 
-/** The next lesson, as a track that is ready to play. */
-function NowPlaying({ course, start, go }: PageProps) {
-  const l = courseState(useStore())
-  const next = nextLesson(l, course.units)
-  const list = course.units.filter((_, i) => unitOpen(l, course, i)).flatMap((unit) => unit.lessons.map((lesson) => ({ unit, lesson })))
-  const [at, setAt] = useState(() => next ? list.findIndex((x) => x.lesson === next.lesson) : list.length - 1)
-  const { unit, lesson } = list[Math.max(0, Math.min(at, list.length - 1))]
-  const done = unitDone(l, unit) ? unit.lessons.length : unit.lessons.filter((x) => lessonDone(l, x)).length
-  const finished = !next && at === list.length - 1
+const TRACK: Record<PartId, IconName> = { questions: 'check', words: 'listen', paragraph: 'write' }
+/** Dictation, as a record with three tracks: normal questions, words, then a paragraph. It plays on from the chosen one. */
+function NowPlaying({ course, start }: PageProps) {
+  const s = useStore()
+  const l = courseState(s)
+  const done = partsToday(s.log, course.code)
+  const have = PARTS.filter((p) => done.has(p.id)).length
+  const [at, setAt] = useState(() => Math.max(0, PARTS.findIndex((p) => !done.has(p.id))))
+  const part = PARTS[at]
   const step = (d: number) => { sfx.tap(); setAt(at + d) }
   return (
-    <section className="widget playing" aria-label="Your lesson">
-      <LessonArt kind={lesson.kind} />
+    <section className="widget playing" aria-label="Dictation, listening and writing comprehension">
+      <RecordArt icon={TRACK[part.id]} />
       <div>
-        <h2 aria-live="polite">{finished ? 'You finished every lesson!' : lesson.title}</h2>
-        <p>{finished ? course.name : unit.title}</p>
+        <h2>Dictation</h2>
+        <p className="feature">Listening and writing comprehension</p>
         <div className="keys">
-          <button className="bare key" aria-label="Lesson before" disabled={at <= 0} onClick={() => step(-1)}><Glyph d="M12 5v14L3 12zM21 5v14l-9-7z" /></button>
-          <button className="bare key main-key" aria-label={`Start ${lesson.title}`} onClick={() => start(lessonSession(course, unit, lesson))}><Glyph d="M7 4.5v15L20 12z" /></button>
-          {next || at < list.length - 1 ? <button className="bare key" aria-label="Lesson after" disabled={at >= list.length - 1} onClick={() => step(1)}><Glyph d="M12 5v14l9-7zM3 5v14l9-7z" /></button>
-            : <button className="bare key" aria-label="Go to games" onClick={() => go('games')}><Icon name="games" /></button>}
+          <button className="bare key" aria-label="Part before" disabled={!at} onClick={() => step(-1)}><Glyph d="M12 5v14L3 12zM21 5v14l-9-7z" /></button>
+          <button className="bare key main-key" aria-label={`Start: ${part.name}`} onClick={() => start(() => comprehensionRound(course, l, s.log, part.id, canPlay()))}><Glyph d="M7 4.5v15L20 12z" /></button>
+          <button className="bare key" aria-label="Next part" disabled={at === PARTS.length - 1} onClick={() => step(1)}><Glyph d="M12 5v14l9-7zM3 5v14l9-7z" /></button>
         </div>
-        <div className="track"><small>{done} done</small><small>{unit.lessons.length - done} left</small></div>
-        <Bar value={done / unit.lessons.length} label="Lessons done in this unit" />
+        <p className="part-now" aria-live="polite">{at + 1}. {part.name}{done.has(part.id) && <Icon name="check" />}</p>
+        <div className="track"><small>{have} done</small><small>{PARTS.length - have} left</small></div>
+        <Bar value={have / PARTS.length} label="Parts done today" />
       </div>
     </section>
   )

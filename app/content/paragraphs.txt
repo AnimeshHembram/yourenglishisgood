@@ -1,0 +1,59 @@
+== A0
+My cat = This is my cat.
+A red bus = I see a red bus.
+The sun = The sun is hot today.
+Breakfast = I eat an egg. I drink milk.
+My dog = I have a dog. It is big.
+The fish = The fish is in the water. It is blue.
+My book = I have a red book. It is on my bed.
+At home = I am at home. My sister is here. She is happy.
+
+== A1
+My friend = My friend is a teacher. She works in a small school near my house.
+Morning = I get up at six. I wash my face and drink a cup of tea.
+The market = On Sunday we go to the market. We buy fruit, rice and fresh bread.
+My room = My room is small but clean. There is a bed, a table and a big window.
+A rainy day = It is raining today. The children are at home. They are playing a game and eating hot soup.
+My job = My brother is a bus driver. He starts work very early. He likes his job because he meets many people.
+The way to the park = Go straight and turn left at the bank. The park is next to the hospital. You can see it from the road.
+My family = There are five people in my family. My father cooks dinner every evening, and my mother tells us funny stories about her work.
+
+== A2
+A lost phone = Yesterday I lost my phone on the train. A kind woman found it and called my home. I was so happy that I bought her some flowers.
+A new kitchen = We are going to paint our kitchen next weekend. My wife wants a yellow wall, but I think white is better because the room is quite dark.
+Feeling ill = I had a bad headache last night, so I went to bed early. The doctor said I should drink more water and look at my computer less often.
+Cheap shoes = These shoes are cheaper than the black ones, but they are not as comfortable. I walk a lot every day, so I will pay a little more for the better pair.
+First day at school = On my first day at the new school I did not know anybody. At lunch a boy sat next to me and shared his food. We are still good friends today.
+The cooking lesson = First, cut the onions and fry them in a little oil. Then add the tomatoes and some salt. Cook everything slowly for ten minutes and serve it with warm rice.
+The late bus = The bus was late again this morning, so I decided to walk to work. The streets were quiet and the air was cool. I arrived on time and felt much better than usual.
+A trip to the sea = Last summer we visited a small village by the sea. We stayed with an old fisherman who took us out in his boat every morning. The food was simple, but it was the best holiday of my life.
+
+== B1
+Learning to cook = I have never been a good cook, but last year I decided to learn. I started with simple meals and made a lot of mistakes. Now my friends ask me to cook for them, which would have surprised me a year ago.
+Working from home = Working from home saves me two hours of travel every day. However, I sometimes miss talking to people in the office. The best solution for me is to stay at home for three days and meet my team on the other two.
+The wrong suitcase = When I opened my suitcase at the hotel, I found someone else's clothes inside. It looked exactly like mine, so I had taken the wrong one at the airport. Luckily, there was a phone number on the label, and we met the same evening.
+Less plastic = Our town has tried to use less plastic since the river became dirty. Shops no longer give away free bags, and people bring their own bottles to the market. It was difficult at first, but most families agree that the change was worth it.
+An old friend = I met an old school friend while I was waiting for a train. We had not spoken for almost ten years because of a silly argument. We both laughed about it, had a coffee together and promised that we would not lose touch again.
+A slow computer = If your computer is getting slow, do not buy a new one immediately. First, delete the programs that you never use and check how much space is left. You should also restart it more often, because many people simply leave it running for weeks.
+The storm = Suddenly the lights went out and the whole street became dark. We could hear the wind pushing against the windows, so my grandmother lit some candles and began to tell us about the storms of her childhood. By the time the lights came back, nobody wanted her to stop.
+Changing jobs = After six years in the same company, I felt that I was not learning anything new. I talked to my manager, who listened carefully and offered me a different position. I accepted it because it was a chance to work with young people, and I have not regretted that decision for a single day.
+
+== B2
+Saving money = Most people believe that they would save more if they earned more, but research suggests that this is rarely true. As our income rises, our habits usually become more expensive as well. The people who save successfully tend to move a fixed amount into another account on the day they are paid, before they have a chance to spend it.
+The job interview = If I had prepared properly, I would have got the job. The interviewer asked me to describe a problem I had solved at work, and my mind went completely blank. Since then, I have always written down three short stories before every interview, so that I can answer calmly even when a question takes me by surprise.
+Sleep = Doctors have been warning us for years that we do not sleep enough, yet many people are still proud of working late into the night. A tired brain makes poor decisions, forgets simple things and reacts more slowly to danger. It would be far more sensible to treat sleep as part of our work rather than a break from it.
+City trees = A line of trees can make a street several degrees cooler in summer, which is why many cities have begun to plant them again. They also clean the air and encourage people to walk instead of driving. Critics point out that young trees need water and care for years, but the cost is small compared with the benefits they bring.
+News online = It has never been easier to publish a story, and it has never been harder to know whether it is true. Before sharing something that makes you angry, find out who wrote it and whether anyone else has reported it. False stories spread quickly because they surprise us, while the careful reports that correct them are often ignored.
+A difficult customer = The customer was furious because her order had arrived two weeks late, and nobody had answered her messages. Instead of defending the company, I let her finish, said sorry and explained exactly what I was going to do. She calmed down almost at once. I understood that most people do not expect perfection; they simply want to be taken seriously.
+Learning a language = People often give up on a language because they compare themselves with native speakers after only a few months. A better approach is to look back at what you could not do last year. Progress is slow and uneven, and there will be weeks when nothing seems to improve. Those who keep going are not more talented, but they have learned to be patient with themselves.
+The quiet village = The village had been losing its young people for decades until a group of artists bought the empty school and turned it into a workshop. At first the older residents were suspicious, as they had seen many plans fail. Gradually, however, visitors began to arrive, the bakery opened again and the last bus was no longer empty. What saved the place was not money but curiosity.
+
+== C1
+The value of boredom = We have become remarkably good at avoiding boredom. Every pause in the day, from the queue at the bank to the ride in the lift, is filled with a glance at a screen. Yet boredom has a purpose, since it is often in these empty moments that the mind wanders and makes unexpected connections. By removing them entirely, we may be giving up the very conditions under which our most original ideas tend to appear.
+Good intentions = Rarely does a policy fail because its aims were bad. More often, those who designed it had never spoken to the people it was supposed to help. A free bus service is of little use to workers whose shifts end after midnight, however generous it may look on paper. What matters is not simply the amount of money that is spent, but whether anyone has taken the trouble to ask what is actually needed.
+The honest expert = There is an understandable tendency to trust people who sound certain. An expert who admits that the evidence is mixed will almost inevitably seem less convincing than a rival who promises a simple answer. Nevertheless, the willingness to say that something is not yet known is arguably the clearest sign of real knowledge. We would make far better decisions if we rewarded careful doubt as warmly as we reward confidence.
+Preserving buildings = Old buildings are often defended on the grounds that they are beautiful, but this is perhaps the weakest argument for keeping them, because taste changes with every generation. A stronger case is that they carry a record of how ordinary people once lived and worked. Once a street has been demolished, no photograph can fully replace it. That said, a city which refuses to change anything will sooner or later become a museum rather than a home.
+The meeting that never ends = Few habits are as costly, or as widely accepted, as the unnecessary meeting. Ten people spend an hour in a room to hear what could have been read in three minutes, and nobody dares to suggest that their time might be better spent elsewhere. The problem is not that meetings are useless, but that they feel productive. Unless somebody is prepared to ask what each one is meant to decide, they will continue to multiply.
+Memory = We like to think of memory as a kind of library, in which each event is stored safely on its own shelf until we come back for it. The truth is considerably stranger. Every time we recall a moment, we rebuild it from fragments, and we may quietly add details that were never there. This does not mean that our memories are worthless, but it should make us more cautious when we insist that we remember something perfectly.
+Choice = It seems obvious that more choice must be a good thing, and up to a point it is. Faced with thirty kinds of jam, however, many shoppers walk away without buying any of them, and those who do choose are less satisfied afterwards. The difficulty is that every option we reject remains in our mind as something we might have enjoyed. Having fewer possibilities can therefore feel surprisingly like freedom, provided that we were the ones who decided to limit them.
+Reading slowly = Speed is usually treated as a virtue in reading, as though a book were a distance to be covered. Yet the writers who reward us most are seldom those we can hurry through. They leave gaps for us to fill, and they expect us to pause, to disagree and occasionally to turn back a page. To read slowly is not a failure of ability but a form of respect, both for the person who chose each word and for our own capacity to be changed by what we read.

@@ -112,3 +112,43 @@ export function sentencePoints(text: string, item: Item, least: number): { label
     { label: 'Ends with . ! or ?', ok: /[.!?]["'\u2019\u201d]?$/.test(t) },
   ]
 }
+
+/** Pieces short enough to remember while writing. They end where a reader would pause. */
+export function dictationParts(text: string): string[] {
+  const out: string[] = []
+  for (const sentence of text.match(/[^.!?]+[.!?]+/g) ?? [text]) {
+    const words = sentence.trim().split(/\s+/)
+    let now: string[] = []
+    words.forEach((w, i) => {
+      now.push(w)
+      const left = words.length - i - 1
+      const pause = (now.length > 3 && /[,;:]$/.test(w)) || (now.length > 4 && /^(and|but|or|because|that|which|who|when|while|if|so|as|than|until|before|after|since|although|to|for|from|with|in|on|at|of|by)$/i.test(words[i + 1] ?? ''))
+      if (left > 2 && (pause || now.length > 8)) { out.push(now.join(' ')); now = [] }
+    })
+    if (now.length) out.push(now.join(' '))
+  }
+  return out
+}
+export interface PassageWord { text: string; mark: 'right' | 'slip' | 'missed' }
+/** Compares a written paragraph with the spoken one, word by word. A small spelling slip counts as half. */
+export function checkPassage(answer: string, text: string): { words: PassageWord[]; right: number; extra: number; score: number } {
+  const got = heardWords(answer)
+  const shown = text.split(/\s+/).filter(Boolean), forms = shown.map(heardWords)
+  const want = forms.flatMap((f, at) => f.map((w) => ({ w, at })))
+  const worth = (a: string, b: string) => (a === b ? 2 : a.length > 3 && distance(a, b) === 1 ? 1 : 0)
+  const t = Array.from({ length: want.length + 1 }, () => new Array<number>(got.length + 1).fill(0))
+  for (let i = want.length - 1; i >= 0; i--) for (let j = got.length - 1; j >= 0; j--) {
+    const v = worth(want[i].w, got[j])
+    t[i][j] = Math.max(t[i + 1][j], t[i][j + 1], v ? v + t[i + 1][j + 1] : 0)
+  }
+  const marks = shown.map((): PassageWord['mark'] => 'right')
+  let i = 0, j = 0, used = 0
+  while (i < want.length) {
+    const v = j < got.length ? worth(want[i].w, got[j]) : 0
+    if (v && t[i][j] === v + t[i + 1][j + 1]) { if (v === 1 && marks[want[i].at] === 'right') marks[want[i].at] = 'slip'; i++; j++; used++ }
+    else if (j < got.length && t[i][j] === t[i][j + 1]) j++
+    else marks[want[i++].at] = 'missed'
+  }
+  const right = marks.filter((m) => m === 'right').length, slips = marks.filter((m) => m === 'slip').length, extra = got.length - used
+  return { words: shown.map((w, k) => ({ text: w, mark: marks[k] })), right, extra, score: (right + slips / 2) / Math.max(1, shown.length + extra) }
+}

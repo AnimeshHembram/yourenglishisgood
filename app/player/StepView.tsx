@@ -4,6 +4,7 @@ import { Write } from './Write'
 import { Flash, Intro, NoteStep } from './Cards'
 import { Choice } from './Choice'
 import { Match } from './Match'
+import { Passage } from './Passage'
 import { Speak } from './Speak'
 import { Tiles } from './Tiles'
 import { Trace } from './Trace'
@@ -21,6 +22,7 @@ export function StepView(p: Any) {
     case 'build': case 'scramble': return <Tiles {...p} step={p.step} />
     case 'type': return <Typing {...p} step={p.step} />
     case 'dictation': return <Dictation {...p} step={p.step} />
+    case 'passage': return <Passage {...p} step={p.step} />
     case 'write': return <Write {...p} step={p.step} />
     case 'trace': return <Trace {...p} step={p.step} />
     case 'speak': return <Speak {...p} step={p.step} />

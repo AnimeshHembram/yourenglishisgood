@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Hindi } from '../components/Hindi'
 import { Play } from '../components/Sound'
 import { checkTyped } from '../core/check'
 import { canPlay } from '../core/voice'
@@ -17,7 +18,8 @@ export function Typing({ step, answered, onAnswer }: StepProps<'type'>) {
     <form className="step-form" onSubmit={(e) => { e.preventDefault(); if (!answered && text.trim()) check() }}>
     <Frame title={listen ? 'Type what you hear' : 'Type the word'} actions={!answered && <button className="primary" disabled={!text.trim()}>Check</button>}>
       {listen && <div className="row"><Play text={step.item.s} big /><Play text={step.item.s} slow big /></div>}
-      <p className={listen ? 'hint' : 'prompt'}>{step.item.en}</p>
+      <p className="prompt">{step.item.en}</p>
+      <Hindi>{step.item.hi}</Hindi>
       {!listen && <p className="hint">Starts with "{step.item.s[0]}", {step.item.s.replace(/ /g, '').length} letters{step.item.s.includes(' ') ? ` in ${step.item.s.split(' ').length} words` : ''}</p>}
       <input className="answer" autoFocus value={text} readOnly={answered} onChange={(e) => setText(e.target.value)} aria-label="Your answer" autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} enterKeyHint="done" />
     </Frame>

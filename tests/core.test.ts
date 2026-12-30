@@ -1,3 +1,6 @@
+import { COMPREHENSION, comprehensionRound, PARAGRAPHS, paragraphFor, PARTS, partsToday, stage } from '../app/core/comprehension'
+import { letterWord, LETTER_UNITS } from '../app/content/letters'
+import { checkPassage, dictationParts } from '../app/core/check'
 import { cityOf, degrees, namesFor, readWeather, skyOf } from '../app/core/weather'
 import { BY_TIME, CASUAL, greetingFor, partOf } from '../app/content/greetings'
 import { readdirSync, readFileSync } from 'node:fs'
@@ -296,4 +299,58 @@ it('the weather is read safely', () => {
   expect(cityOf({ name: 'Ranchi', lat: 23.34, lon: 85.31 })).toEqual({ name: 'Ranchi', area: '', lat: 23.34, lon: 85.31, f: false })
   expect(readWeather('1,2', { daily: { time: ['2026-12-30', '2026-12-31'], weather_code: [3, null] }, current: { temperature_2m: 21, weather_code: 1, is_day: 0 } }, 5)).toEqual({ place: '1,2', at: 5, day: false, days: { '2026-12-30': 3 }, temp: 21, code: 1 })
   expect(readWeather('1,2', { error: true }, 5).days).toEqual({})
+})
+
+describe('dictation, listening and writing', () => {
+  const size = (t: string) => t.split(' ').length
+  const pro = COURSES.pro
+  it('has eight paragraphs for each level, and they grow', () => {
+    expect(Object.keys(PARAGRAPHS)).toEqual(['A0', 'A1', 'A2', 'B1', 'B2', 'C1'])
+    let last = 0
+    for (const list of Object.values(PARAGRAPHS)) {
+      expect(list).toHaveLength(8)
+      for (const p of list) { expect(size(p.text)).toBeGreaterThanOrEqual(last); last = size(p.text); expect(p.text, p.title).toMatch(/^[A-Z][A-Za-z ,.;'-]+\.$/) }
+    }
+    expect([0, 1, 2, 3, 4].map((n) => paragraphFor('A1', 0, n))[4]).toBe(paragraphFor('A1', 0, 0))
+    expect(paragraphFor('A1', 1, 3)).toBe(PARAGRAPHS.A1[7])
+  })
+  it('cuts a paragraph into short pieces without losing a word', () => {
+    for (const p of Object.values(PARAGRAPHS).flat()) {
+      expect(dictationParts(p.text).join(' ')).toBe(p.text)
+      expect(Math.max(...dictationParts(p.text).map(size)), p.title).toBeLessThanOrEqual(12)
+    }
+  })
+  it('marks a paragraph word by word', () => {
+    const t = "I have a dog. It's very big."
+    expect(checkPassage('i have a dog it is very big', t).score).toBe(1)
+    const r = checkPassage('I have dog. It is veri big today', t)
+    expect(r.words.map((w) => w.mark)).toEqual(['right', 'right', 'missed', 'right', 'right', 'slip', 'right'])
+    expect(r.extra).toBe(1)
+    expect(checkPassage('', t).score).toBe(0)
+  })
+  it('makes three questions, five words and a paragraph for every course', () => {
+    for (const course of Object.values(COURSES)) for (const audio of [true, false]) {
+      const r = comprehensionRound(course, blankCourse(), [], 'questions', audio)
+      expect(r.parts.map((p) => p.id)).toEqual(PARTS.map((p) => p.id))
+      expect(r.steps.slice(0, r.parts[0].until).filter((x) => x.kind !== 'intro')).toHaveLength(3)
+      const words = r.steps.slice(r.parts[0].until, r.parts[1].until)
+      expect(words).toHaveLength(5)
+      for (const w of words) expect(w.kind === 'type' && !!w.item.en && !!w.listen === audio).toBe(true)
+      expect(r.steps.at(-1)!.kind).toBe('passage')
+      expect(comprehensionRound(course, blankCourse(), [], 'paragraph', audio).steps).toHaveLength(1)
+    }
+  })
+  it('follows the level', () => {
+    expect(stage(pro, blankCourse()).level).toBe('A0')
+    const upTo = (level: string) => ({ ...blankCourse(), placed: pro.units.slice(0, pro.units.findIndex((u) => u.section === level)).map((u) => u.id) })
+    for (const lv of ['A1', 'A2', 'B1', 'B2', 'C1']) expect(stage(pro, upTo(lv))).toEqual({ level: lv, far: 0 })
+    expect(stage(pro, { ...blankCourse(), placed: pro.units.map((u) => u.id) })).toEqual({ level: 'C1', far: 1 })
+    expect(comprehensionRound(pro, upTo('A2'), [], 'words', true).steps.filter((x) => x.kind === 'type')).toHaveLength(5)
+  })
+  it('knows the meaning of every letter word, and which parts are done', () => {
+    for (const i of LETTER_UNITS.flatMap((u) => u.items).map(letterWord)) { expect(i.hi, i.s).toBeTruthy(); expect(i.en.split(' ').length, i.s).toBeGreaterThan(2) }
+    const e = { id: 1, day: '2026-12-30', course: 'pro' as const, kind: 'lesson' as const, key: COMPREHENSION, title: '', right: 1, total: 1, seconds: 1, done: true, parts: ['words'] }
+    expect([...partsToday([e], 'pro', '2026-12-30')]).toEqual(['words'])
+    expect(partsToday([e], 'ielts', '2026-12-30').size).toBe(0)
+  })
 })

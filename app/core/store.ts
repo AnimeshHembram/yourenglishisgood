@@ -31,6 +31,8 @@ export interface Entry {
   total: number
   seconds: number
   done: boolean
+  /** The finished parts of a round that has several. */
+  parts?: string[]
 }
 export type Accent = 'auto' | 'en-US' | 'en-GB' | 'en-IN' | 'en-AU'
 export interface State {

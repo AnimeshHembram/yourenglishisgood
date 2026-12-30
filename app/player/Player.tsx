@@ -14,7 +14,7 @@ import type { Result } from './types'
 import { useActiveTime } from './useActiveTime'
 
 /** A lesson, or one round of a game. `game` is the id the dashboard counts it under. */
-export interface Session { title: string; steps: Exercise[]; lesson?: Lesson; game?: string; clock?: number }
+export interface Session { title: string; steps: Exercise[]; lesson?: Lesson; game?: string; clock?: number; /** Named stretches of the steps. `until` is the first step after it. */ parts?: { id: string; name: string; until: number }[] }
 type Queued = { step: Exercise; again?: boolean }
 
 const itemsOf = (s: Exercise): Item[] => (s.kind === 'match' ? s.items : 'item' in s && s.item ? [s.item] : [])
@@ -46,7 +46,7 @@ export function Player({ session, course, onAgain }: { session: Session; course:
   // Saved after every step, so a round left halfway still shows on the dashboard.
   const saveRound = useCallback(() => {
     if (at === 0 && !first.total) return
-    logSession({ ...started.current, course, kind: session.lesson ? 'lesson' : 'game', key: session.game ?? session.lesson?.id ?? session.title, title: session.title, ...first, seconds: active.current, done: over })
+    logSession({ ...started.current, course, kind: session.lesson || session.parts ? 'lesson' : 'game', key: session.game ?? session.lesson?.id ?? session.title, title: session.title, ...first, seconds: active.current, done: over, ...(session.parts && { parts: session.parts.filter((p) => at >= p.until).map((p) => p.id) }) })
   }, [at, first, over, course, session, active])
   useEffect(() => { saveRound() }, [saveRound])
 
@@ -72,7 +72,7 @@ export function Player({ session, course, onAgain }: { session: Session; course:
     setFirst((f) => ({ right: f.right + Number(r.ok), total: f.total + 1 }))
     if (r.ok) return
     if (s.kind !== 'match') setMissed((m) => [...m.filter((x) => !itemsOf(s).includes(x)), ...itemsOf(s)])
-    if (!session.clock && !strict) setQueue((q) => [...q, { step: s, again: true }])
+    if (!session.clock && !strict && s.kind !== 'passage') setQueue((q) => [...q, { step: s, again: true }])
   }
   const advance = () => { setResult(undefined); setAt((x) => x + 1); window.scrollTo(0, 0) }
   const risk = !over && (at > 0 || !!result)
@@ -95,7 +95,7 @@ export function Player({ session, course, onAgain }: { session: Session; course:
         <div className="step">
           <div className="work">
           <Pip mood={passed ? 'cheer' : 'oops'} size={130} />
-          <h1>{levelUp ? `Level ${level}!` : !passed ? 'So close!' : !session.lesson ? 'Round finished!' : strict ? 'You passed!' : 'Lesson complete!'}</h1>
+          <h1>{levelUp ? `Level ${level}!` : !passed ? 'So close!' : session.parts ? 'Dictation finished!' : !session.lesson ? 'Round finished!' : strict ? 'You passed!' : 'Lesson complete!'}</h1>
           {!passed && <p className="lead">You need {need * 100}% to move on. Your XP is still yours.</p>}
           <dl className="prizes">
             <div className="xp"><dt>XP earned</dt><dd><Icon name="bolt" solid /><Count to={xp} /></dd></div>
@@ -114,6 +114,7 @@ export function Player({ session, course, onAgain }: { session: Session; course:
     )
   }
   const item = itemsOf(now.step)[0]
+  const part = session.parts?.findIndex((p) => at < p.until) ?? -1
   return (
     <main className="player">
       <header>
@@ -126,6 +127,7 @@ export function Player({ session, course, onAgain }: { session: Session; course:
         <button className="primary" autoFocus onClick={() => setLeaving(false)}>Keep going</button>
         <button onClick={leave}>Leave</button>
       </Sheet>}
+      {part >= 0 && <p className="part-name">{session.parts!.length > 1 && `${part + 1} of ${session.parts!.length}: `}{session.parts![part].name}</p>}
       {now.again && !result && <p className="again">One more try at this</p>}
       <StepView key={at} step={now.step} answered={!!result} onAnswer={answer} onDone={advance} />
       {result && (

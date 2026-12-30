@@ -22,6 +22,10 @@ Add `say: KOFF` in a note to show how a tricky word sounds.
 
 Each unit has 8 words, 5 sentences, 1 note, and a conversation or a reading text. A word may appear only once in a course, and its meaning must not contain the word itself. Run `npm test` after editing; it names the line or the word if something is wrong. Then `npm start` shows it in the app, and `npm run release` sends it to everyone.
 
+## Dictation paragraphs
+
+`app/content/paragraphs.txt` has eight for each level, one per line as `Title = Text`, under `== A0` to `== C1`. The app puts them in order of length. Write numbers as words, and avoid words that British and American English spell differently.
+
 ## Practice tests
 
 `app/content/mocks.ts` holds every practice test. Copy one, give it a new `id`, and change the words.

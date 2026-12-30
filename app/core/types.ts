@@ -87,6 +87,8 @@ export type Exercise =
   | { kind: 'type'; skill: Skill; item: Item; listen?: boolean }
   | { kind: 'scramble'; skill: Skill; item: Item; tiles: string[] }
   | { kind: 'dictation'; skill: Skill; item: Item }
+  /** A whole paragraph to write down. */
+  | { kind: 'passage'; skill: Skill; title: string; text: string; level: string }
   /** The learner's own sentence with a word. `example` is one from the course, shown afterwards. */
   | { kind: 'write'; skill: Skill; item: Item; least: number; example?: string }
   | { kind: 'trace'; item: Item }

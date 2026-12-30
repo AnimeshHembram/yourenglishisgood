@@ -58,6 +58,14 @@ A page for every day, opened from the dashboard. It saves while you write, sugge
 
 The streak card shows the real weather of the last seven days and the temperature now, once a city is chosen. It comes from [Open-Meteo](https://open-meteo.com/), which is free for apps that do not make money. Only the city's location is sent, never progress or the diary.
 
+## Dictation
+
+The record on the dashboard plays a round of listening and writing in three parts:
+
+1. **Three questions** from the next lesson.
+2. **Write the words.** Five words are read out, with the meaning on screen.
+3. **Write the paragraph.** A short text is read out, whole and in pieces, and marked word by word. It grows from 4 words at A0 to about 90 at C1.
+
 ## Practice tests
 
 Three for IELTS (one is the General Training letter), two for TOEFL, one for American English and one job interview, on the Games page. Each part has its own clock. Listening, reading and sentence building are marked; writing and speaking come back with a model answer and a checklist. They are short versions and give no official score.

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
-import type { CourseCode, LessonKind } from '../core/types'
-import { Icon, LESSON_ICON } from './Icon'
+import type { CourseCode } from '../core/types'
+import { Icon, type IconName } from './Icon'
 
 /* Pictures for the dashboard, in the app's blues. Each is drawn around a 108 by 108 square,
    and the ground and sky go on past its sides, so a wide card on a phone shows more of the same scene. */
@@ -48,8 +48,8 @@ const SCENES: Record<CourseCode, ReactNode> = {
 }
 export const CourseArt = ({ code }: { code: CourseCode }) => <svg className="art" viewBox="0 0 108 108" aria-hidden="true">{SCENES[code]}</svg>
 
-/** A record with the kind of lesson on its label. */
-export function LessonArt({ kind }: { kind: LessonKind }) {
+/** A record with a picture of what is playing on its label. */
+export function RecordArt({ icon }: { icon: IconName }) {
   return (
     <span className="art record" aria-hidden="true">
       <svg viewBox="0 0 108 108">
@@ -58,7 +58,7 @@ export function LessonArt({ kind }: { kind: LessonKind }) {
         <path d="M54 54 27 17a46 46 0 0 1 14-7zM54 54l27 37a46 46 0 0 1-14 7z" fill={WHITE} opacity="0.16" />
         <circle cx="54" cy="54" r="25" fill={PALE} />
       </svg>
-      <Icon name={LESSON_ICON[kind]} />
+      <Icon name={icon} />
     </span>
   )
 }
