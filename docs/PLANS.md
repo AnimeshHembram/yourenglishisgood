@@ -1,6 +1,6 @@
 # Free and paid
 
-One file decides everything: `app/plans.ts`.
+One file decides everything: `app/plans.ts`. **Plus** in the menu (in Settings on phones) shows its rules. While `SELLING` is `false` the page says that Plus is coming soon, and nothing is locked.
 
 ## Choose what is free
 
@@ -22,7 +22,7 @@ shows the app with paying switched on, on your computer only. Nobody else sees i
 
 ## Keys
 
-Someone who pays gets a key, a long text that starts with `PLUS.`. They paste it in **Settings**, **See Plus**. The app checks it by itself, without the internet or an account, and it works on the website, on phones and in the Windows app.
+Someone who pays gets a key, a long text that starts with `PLUS.`. They paste it in **Plus**. The app checks it by itself, without the internet or an account, and it works on the website, on phones and in the Windows app.
 
 Once, on your own computer:
 

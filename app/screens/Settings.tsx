@@ -9,10 +9,9 @@ import { SoundNotice } from '../components/Sound'
 import { Sheet } from '../components/Sheet'
 import { TopBar } from '../components/TopBar'
 import { PLANS_PAGE } from '../components/Plus'
-import { enter, selling } from '../core/access'
+import { enter } from '../core/access'
 import { running, useLicence } from '../core/licence'
 import { PLUS } from '../plans'
-import { Plans } from './Plans'
 import { desktop, giveFile } from '../core/device'
 import { canBuzz, sfx } from '../core/effects'
 import { dayKey, didSaveFail, eraseAll, get, isState, replaceState, setSettings, useStore, type Accent } from '../core/store'
@@ -24,9 +23,7 @@ const accentName = (code: string) => ACCENTS.find(([a]) => a.toLowerCase() === c
 const Row = ({ name, children }: { name: string; children: ReactNode }) => <label className="set"><b>{name}</b>{children}</label>
 const Switch = ({ on, set }: { on: boolean; set: (on: boolean) => void }) => <input type="checkbox" role="switch" checked={on} onChange={(e) => set(e.target.checked)} />
 
-export function Settings(p: PageProps) { return selling && p.sub === 'plans' ? <Plans {...p} /> : <Options {...p} /> }
-
-function Options({ course, go }: PageProps) {
+export function Settings({ course, go }: PageProps) {
   const plus = running(useLicence())
   const { settings: x, diary, licence } = useStore()
   const pages = Object.keys(diary).length
@@ -47,7 +44,7 @@ function Options({ course, go }: PageProps) {
     <div className="page settings">
       <TopBar title="Settings" />
       <InstallCard />
-      {selling && <section><h2>Your plan</h2><Row name={plus ? `${PLUS.name} is on` : 'Free'}><button onClick={() => { window.location.hash = PLANS_PAGE.slice(1) }}>{plus ? 'See your plan' : `See ${PLUS.name}`}</button></Row></section>}
+      <section><h2>Your plan</h2><Row name={plus ? `${PLUS.name} is on` : 'Free'}><button onClick={() => { window.location.hash = PLANS_PAGE.slice(1) }}>{plus ? 'See your plan' : `See ${PLUS.name}`}</button></Row></section>
       <section><h2>Learning</h2>
         <Row name="Your name"><NameField /></Row>
         <Row name="Daily goal"><select value={x.goal} onChange={(e) => setSettings({ goal: Number(e.target.value) })}>{[10, 20, 40, 60].map((n) => <option key={n} value={n}>{n} answers</option>)}</select></Row>

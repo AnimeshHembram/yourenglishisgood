@@ -3,7 +3,7 @@ import { FEATURES, PLUS, type FeatureId } from '../plans'
 import { Icon } from './Icon'
 import { Sheet } from './Sheet'
 
-export const PLANS_PAGE = '#/settings/plans'
+export const PLANS_PAGE = '#/plus'
 /** A small mark on something that is in the paid plan, or how often it is still free today. Nothing when it is open. */
 export function PlusMark({ needs, what }: { needs: FeatureId[]; what?: [string, string] }) {
   const a = useAccess(...needs)

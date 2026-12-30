@@ -9,18 +9,19 @@ import { wallOf } from './content/walls'
 import { enter, selling } from './core/access'
 import { courseStage, courseState, get, levelOf, useStore } from './core/store'
 import type { Course, Mock } from './core/types'
-import { courseFeature, type FeatureId } from './plans'
+import { PLUS, courseFeature, type FeatureId } from './plans'
 import { Player, type Session } from './player/Player'
 import { Diary } from './screens/Diary'
 import { Dashboard } from './screens/Dashboard'
 import { Games } from './screens/Games'
 import { Learner } from './screens/Learner'
+import { Plans } from './screens/Plans'
 import { Settings } from './screens/Settings'
 import { Test } from './screens/Test'
 import { Placement, Welcome } from './screens/Welcome'
 
-const PAGES = { home: Dashboard, learn: Learner, games: Games, settings: Settings }
-const NAV: [Page, string][] = [['home', 'Dashboard'], ['learn', 'Learner'], ['games', 'Games'], ['settings', 'Settings']]
+const PAGES = { home: Dashboard, learn: Learner, games: Games, plus: Plans, settings: Settings }
+const NAV: [Page, string][] = [['home', 'Dashboard'], ['learn', 'Learner'], ['games', 'Games'], ['plus', PLUS.name], ['settings', 'Settings']]
 const here = () => window.location.hash.replace(/^#\//, '') || 'home'
 const go: Go = (to) => { window.location.hash = `/${to}` }
 
@@ -43,7 +44,7 @@ function Menu({ page, course }: { page: Page; course: Course }) {
         <b>Your English Is Good</b>
         <dl><dt>Name</dt><dd><NameField /></dd><dt>Subject</dt><dd>{course.name}</dd><dt>{course.inOrder ? 'Class' : 'Done'}</dt><dd>{courseStage(courseState(s), course)}</dd><dt>Level</dt><dd>{levelOf(s.points).level}</dd></dl>
       </div>
-      {NAV.map(([p, name]) => <a key={p} className={p} href={`#/${p}`} aria-current={page === p ? 'page' : undefined} onClick={() => setOpen(false)}><Icon name={p} /><span>{name}</span></a>)}
+      {NAV.map(([p, name]) => <a key={p} className={`to-${p}`} href={`#/${p}`} aria-current={page === p ? 'page' : undefined} onClick={() => setOpen(false)}><Icon name={p} /><span>{name}</span></a>)}
     </nav>
   </>
 }

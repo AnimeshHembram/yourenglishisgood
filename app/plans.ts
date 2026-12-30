@@ -5,7 +5,7 @@ import type { CourseCode } from './core/types'
    Read docs/PLANS.md first.
    --------------------------------------------------------------------------- */
 
-/** While this is false, everything is free and nobody sees a word about paying. */
+/** While this is false, everything is free. The Plus page shows the rules below as a plan that is coming. */
 export const SELLING = false
 
 /** The paid plan. `buy` is the address of your payment page. `help` is where a buyer writes when a key does not work. */
@@ -29,7 +29,7 @@ const game = (name: string): Feature => ({ name: `Game: ${name}`, free: true, gr
 
 export const FEATURES = {
   'course.pro': course('Scratch to Pro'),
-  'course.ielts': course('IELTS course'),
+  'course.ielts': { ...course('IELTS course'), free: false },
   'course.toefl': course('TOEFL course'),
   'course.us': course('American English course'),
   'course.work': course('Business and profession course'),
@@ -37,24 +37,24 @@ export const FEATURES = {
   'level.A0': level('A0, letters'),
   'level.A1': level('A1'),
   'level.A2': level('A2'),
-  'level.B1': level('B1'),
+  'level.B1': { ...level('B1'), free: false },
   'level.B2': level('B2'),
   'level.C1': level('C1'),
 
   lessons: { name: 'Lessons', free: true },
   review: { name: "Today's review", free: true },
   practice: { name: 'Skill and grammar practice', free: true },
-  dictation: { name: 'Dictation, listening and writing', free: true },
-  tests: { name: 'Practice tests for IELTS and TOEFL', free: true },
+  dictation: { name: 'Dictation, listening and writing', free: 1 },
+  tests: { name: 'Practice tests for IELTS and TOEFL', free: false },
 
-  games: { name: 'Rounds of any game', free: true },
+  games: { name: 'Rounds of any game', free: 3 },
   'game.revision': game('Revision'),
   'game.mistakes': game('Mistakes'),
   'game.flashcards': game('Flashcards'),
   'game.mix': game('Quick mix'),
   'game.match': game('Match the words'),
   'game.scramble': game('Word scramble'),
-  'game.speed': game('Speed round'),
+  'game.speed': { ...game('Speed round'), free: false },
   'game.builder': game('Sentence builder'),
   'game.missing': game('Missing word'),
   'game.listen': game('Listen and identify'),
@@ -66,9 +66,9 @@ export const FEATURES = {
   'game.conversation': game('Conversations'),
   'game.reading': game('Reading'),
 
-  diary: { name: 'Writing in the diary', free: true, onOff: true },
-  weather: { name: 'Weather in your city', free: true, onOff: true },
-  wallpapers: { name: 'Changing the wallpaper', free: true, onOff: true },
+  diary: { name: 'Writing in the diary', free: false, onOff: true },
+  weather: { name: 'Weather in your city', free: false, onOff: true },
+  wallpapers: { name: 'Changing the wallpaper', free: false, onOff: true },
 } satisfies Record<string, Feature>
 
 export type FeatureId = keyof typeof FEATURES
