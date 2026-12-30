@@ -1,6 +1,6 @@
 # The desktop app
 
-The app is the same page as the browser version, shown in its own window by Electron. It works without the internet. Nothing is uploaded.
+The app is the same page as the browser version, shown in its own window by Electron. It works without the internet. Progress is never uploaded. If someone chooses a city, its location is sent to Open-Meteo to get the weather, and that is the only service the app may contact apart from GitHub for updates.
 
 ## Give it to people
 

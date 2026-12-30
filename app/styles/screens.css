@@ -203,3 +203,12 @@
   .dy { grid-template-columns: minmax(0, 1fr) 17rem; align-items: start; }
   .dy > .topbar, .dy-past, .dy-done { grid-column: 1 / -1; }
 }
+
+/* Choosing a city */
+.city-box { width: 100%; min-height: 52px; padding: 0.4rem 1rem; border: 2px solid var(--rule); border-radius: 14px; background: var(--ground); font-size: 1.15rem; }
+.sheet .city-note { font-size: 1rem; color: var(--soft); }
+.sheet .city-note:empty { display: none; }
+.cities { display: grid; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+.cities button { width: 100%; display: block; text-align: left; padding: 0.55rem 1rem; }
+.cities b, .cities small { display: block; line-height: 1.3; }
+.cities small { color: var(--soft); font-weight: 400; }

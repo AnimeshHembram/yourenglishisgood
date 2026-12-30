@@ -1,3 +1,4 @@
+import { cityOf, degrees, namesFor, readWeather, skyOf } from '../app/core/weather'
 import { BY_TIME, CASUAL, greetingFor, partOf } from '../app/content/greetings'
 import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
@@ -284,4 +285,15 @@ it('the dashboard greets by the time of day, then casually', () => {
   expect(greetingFor('morning', 0)).toBe(BY_TIME.morning)
   expect(greetingFor('evening', 6)).toBe(BY_TIME.evening)
   expect(new Set(CASUAL.map((_, i) => greetingFor('night', i * 2 + 1))).size).toBe(CASUAL.length)
+})
+
+it('the weather is read safely', () => {
+  expect([0, 2, 3, 45, 51, 65, 73, 80, 86, 95].map((c) => skyOf(c).kind)).toEqual(['sun', 'part', 'cloud', 'fog', 'rain', 'rain', 'snow', 'rain', 'snow', 'storm'])
+  expect(skyOf(0, false).kind).toBe('moon')
+  expect([degrees(24.4, false), degrees(-0.3, false), degrees(0, true)]).toEqual(['24°', '0°', '32°'])
+  expect(namesFor(' Bangalore ')).toEqual(['Bengaluru', 'Bangalore'])
+  expect(cityOf({ name: 'X', lat: '1', lon: 2 })).toBeUndefined()
+  expect(cityOf({ name: 'Ranchi', lat: 23.34, lon: 85.31 })).toEqual({ name: 'Ranchi', area: '', lat: 23.34, lon: 85.31, f: false })
+  expect(readWeather('1,2', { daily: { time: ['2026-12-30', '2026-12-31'], weather_code: [3, null] }, current: { temperature_2m: 21, weather_code: 1, is_day: 0 } }, 5)).toEqual({ place: '1,2', at: 5, day: false, days: { '2026-12-30': 3 }, temp: 21, code: 1 })
+  expect(readWeather('1,2', { error: true }, 5).days).toEqual({})
 })

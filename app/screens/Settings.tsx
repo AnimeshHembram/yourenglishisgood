@@ -1,6 +1,7 @@
 import { useRef, useState, type ReactNode } from 'react'
 import type { PageProps } from '../app-types'
 import { InstallCard } from '../components/Install'
+import { CitySheet } from '../components/City'
 import { WallSheet } from '../components/Wallpaper'
 import { NameField } from '../components/NameField'
 import { AboutApp } from '../components/Updates'
@@ -10,6 +11,7 @@ import { TopBar } from '../components/TopBar'
 import { desktop, giveFile } from '../core/device'
 import { canBuzz, sfx } from '../core/effects'
 import { dayKey, didSaveFail, eraseAll, get, isState, replaceState, setSettings, useStore, type Accent } from '../core/store'
+import { cityOf } from '../core/weather'
 import { play, useVoices, voice, wantedAccent } from '../core/voice'
 
 const ACCENTS: [Accent, string][] = [['auto', 'Match the course'], ['en-US', 'American'], ['en-GB', 'British'], ['en-IN', 'Indian'], ['en-AU', 'Australian']]
@@ -26,6 +28,8 @@ export function Settings({ course, go }: PageProps) {
   const [erasing, setErasing] = useState(false)
   const [diaryToo, setDiaryToo] = useState(false)
   const [choosing, setChoosing] = useState(false)
+  const [moving, setMoving] = useState(false)
+  const city = cityOf(x.city)
   const v = voice()
   const restore = async (f?: File) => {
     if (!f) return
@@ -51,10 +55,11 @@ export function Settings({ course, go }: PageProps) {
       <section><h2>Display</h2>
         <Row name="Text size"><input type="range" min="0.9" max="1.4" step="0.1" value={x.textSize} onChange={(e) => setSettings({ textSize: Number(e.target.value) })} aria-valuetext={`${Math.round(x.textSize * 100)}%`} /></Row>
         <Row name="Wallpaper"><button aria-haspopup="dialog" onClick={() => setChoosing(true)}>Choose</button></Row>
+        <Row name="City for the weather"><button aria-haspopup="dialog" onClick={() => setMoving(true)}>{city?.name ?? 'Choose'}</button></Row>
         <Row name="Theme"><select value={x.theme} onChange={(e) => setSettings({ theme: e.target.value as typeof x.theme })}><option value="system">Match device</option><option value="light">Light</option><option value="dark">Dark</option></select></Row>
       </section>
       <section><h2>Your progress</h2>
-        <p>{desktop ? 'Progress is kept on this computer.' : 'Progress is kept on this device, in this browser.'} There is no account, and nothing is uploaded.</p>
+        <p>{desktop ? 'Progress is kept on this computer.' : 'Progress is kept on this device, in this browser.'} There is no account, and your progress is never uploaded.{city && ` Only the location of ${city.name} is sent, to get its weather.`}</p>
         <p>To move it to another phone or computer, save a backup in one place and restore it in the other.{pages > 0 && ' The backup includes your diary, and anyone with the file can read it.'}</p>
         {didSaveFail() && <p className="notice">Storage is blocked here, so progress will be lost when you close the page. Save a backup first.</p>}
         <div className="row start">
@@ -66,6 +71,7 @@ export function Settings({ course, go }: PageProps) {
         <p role="status">{msg}</p>
       </section>
       <AboutApp />
+      {moving && <CitySheet onClose={() => setMoving(false)} />}
       {choosing && <WallSheet onClose={() => setChoosing(false)} />}
       {erasing && <Sheet title="Erase progress?" onClose={() => setErasing(false)}>
         <p>Your streak, XP and lessons in all five courses will be gone. This cannot be undone.</p>

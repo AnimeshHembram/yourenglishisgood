@@ -54,6 +54,10 @@ Every unit ends with **Use it**: type sentences you hear, write your own and say
 
 A page for every day, opened from the dashboard. It saves while you write, suggests ideas and lets you practise words from your lessons. The diary stays on your device and in the backups you save yourself. It is not locked with a password.
 
+## Weather
+
+The streak card shows the real weather of the last seven days and the temperature now, once a city is chosen. It comes from [Open-Meteo](https://open-meteo.com/), which is free for apps that do not make money. Only the city's location is sent, never progress or the diary.
+
 ## Practice tests
 
 Three for IELTS (one is the General Training letter), two for TOEFL, one for American English and one job interview, on the Games page. Each part has its own clock. Listening, reading and sentence building are marked; writing and speaking come back with a model answer and a checklist. They are short versions and give no official score.

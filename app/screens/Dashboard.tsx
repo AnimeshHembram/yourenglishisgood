@@ -1,6 +1,7 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { InstallCard } from '../components/Install'
 import { Icon, type IconName } from '../components/Icon'
+import { CitySheet } from '../components/City'
 import { Bar } from '../components/Paper'
 import { Sheet } from '../components/Sheet'
 import { Greeting, Words } from '../components/Wallpaper'
@@ -11,6 +12,7 @@ import { PROMPTS } from '../content/prompts'
 import { GARDEN } from '../content/garden'
 import { wallOf } from '../content/walls'
 import { sfx } from '../core/effects'
+import { degrees, skyOf, useWeather, type SkyKind } from '../core/weather'
 import { claim, countWords, courseState, dayBefore, dayKey, dayTotals, gameTotals, lessonDone, levelOf, minutes, nextLesson, quests, streak, unitDone, unitOpen, useStore } from '../core/store'
 import type { Course } from '../core/types'
 import { lessonSession } from '../player/session'
@@ -170,25 +172,41 @@ function Rings() {
 }
 
 const CLOUD = 'M7 19a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.6-1.3A4.7 4.7 0 0 1 17.3 19z'
-/** Sunny when you practised, cloudy when you did not. */
-function Sky({ sun, cloud }: { sun: boolean; cloud: boolean }) {
+const RAYS = 'M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.7 1.7M17.3 17.3 19 19M5 19l1.7-1.7M17.3 6.7 19 5'
+const MOON = 'M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.500z'
+const FALLS: Partial<Record<SkyKind, ReactNode>> = {
+  rain: <path d="M8 17.500l-1.3 4M12.5 17.500l-1.3 4M17 17.500l-1.3 4" />,
+  snow: <path d="M7.5 18.500v0M12 18.500v0M16.5 18.500v0M9.7 21.700v0M14.3 21.700v0" strokeWidth="2.6" />,
+  storm: <path d="M13 15.500l-3 4h3.500l-2.5 4" />,
+  fog: <path d="M5 18.500h14M7.5 22h9" />,
+}
+/** One picture of the weather, in white on the blue card. */
+function Sky({ kind }: { kind: SkyKind }) {
+  const behind = kind === 'part' || kind === 'moon-part'
   return <svg className="sky" viewBox="0 0 24 24" aria-hidden="true">
-    {sun && <g transform={cloud ? 'translate(7 -1) scale(.68)' : ''}><circle cx="12" cy="12" r="5" fill="#fff" /><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.5 12H22M5 5l1.7 1.700M17.3 17.3 19 19M5 19l1.7-1.700M17.3 6.7 19 5" stroke="#fff" strokeWidth="2" strokeLinecap="round" /></g>}
-    {cloud && <path d={CLOUD} fill={sun ? "#c3d4fb" : "#8fb0f6"} />}
+    {(kind === 'sun' || kind === 'part') && <g transform={behind ? 'translate(7 -1) scale(.68)' : ''}><circle cx="12" cy="12" r="5" fill="#fff" /><path d={RAYS} stroke="#fff" strokeWidth="2" strokeLinecap="round" /></g>}
+    {(kind === 'moon' || kind === 'moon-part') && <path d={MOON} fill="#fff" transform={behind ? 'translate(9 -1) scale(.62)' : ''} />}
+    {behind ? <path d={CLOUD} fill="#c3d4fb" /> : kind === 'cloud' ? <path d={CLOUD} fill="#c3d4fb" /> : FALLS[kind] && <><path d={CLOUD} fill="#c3d4fb" transform="translate(0 -4)" /><g stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none">{FALLS[kind]}</g></>}
   </svg>
 }
+/** The streak and each day's answers, with the real weather of the person's city. */
 function Week() {
   const { days } = useStore()
+  const { city, now, days: weather } = useWeather()
+  const [asking, setAsking] = useState(false)
   const run = streak(days), today = days[dayKey()] ?? 0
-  return (
+  return <>
     <section className="widget week-sky" aria-label="This week">
-      <div className="head"><div><h2>Streak</h2><p className="big">{run}<small>{run === 1 ? 'day' : 'days'}</small></p></div><p><Sky sun cloud={!today} /><b>{today ? 'Kept today' : run ? 'Practise to keep it' : 'Practise to begin'}</b><span>{today} {today === 1 ? 'answer' : 'answers'} today</span></p></div>
+      <div className="head"><div><h2>Streak</h2><p className="big">{run}<small>{run === 1 ? 'day' : 'days'}</small></p></div><div className="now-there">
+        <button className="bare" aria-haspopup="dialog" aria-label={city ? `${city.name}${now ? `, ${now.name}, ${degrees(now.temp, city.f)}` : ''}. Change city` : undefined} title={now?.name} onClick={() => setAsking(true)}>{city ? <>{now && <><Sky kind={now.kind} /><b>{degrees(now.temp, city.f)}</b></>}<span>{city.name}</span></> : <span className="add">Add your city</span>}</button>
+        <b>{today ? 'Kept today' : run ? 'Practise to keep it' : 'Practise to begin'}</b><span>{today} {today === 1 ? 'answer' : 'answers'} today</span></div></div>
       <ol>{Array.from({ length: 7 }, (_, i) => {
-        const d = dayBefore(new Date(), 6 - i), n = days[dayKey(d)] ?? 0
-        return <li key={i}><small>{d.toLocaleDateString('en', { weekday: 'short' })}</small><Sky sun={n > 0 || i === 6} cloud={!n} /><b>{n}</b><span className="sr"> answers</span></li>
+        const d = dayBefore(new Date(), 6 - i), n = days[dayKey(d)] ?? 0, code = weather[dayKey(d)], sky = code === undefined ? undefined : skyOf(code)
+        return <li key={i} title={sky?.name}><small>{d.toLocaleDateString('en', { weekday: 'short' })}</small>{sky ? <Sky kind={sky.kind} /> : <i className={n ? 'sky no-sky full' : 'sky no-sky'} />}<b>{n}</b><span className="sr"> answers{sky && `, ${sky.name}`}</span></li>
       })}</ol>
     </section>
-  )
+    {asking && <CitySheet onClose={() => setAsking(false)} />}
+  </>
 }
 
 function Yesterday({ go }: { go: Go }) {

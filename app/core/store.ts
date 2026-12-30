@@ -51,7 +51,7 @@ export interface State {
   claimed: Record<string, string[]>
   /** Diary pages by day. They belong to the person, not to a course. */
   diary: Record<string, string>
-  settings: { accent: Accent; rate: number; textSize: number; goal: number; theme: 'system' | 'light' | 'dark'; effects: boolean; buzz: boolean; hindi: boolean; /** The dashboard's wallpaper. */ wall: string; /** Which main look these settings have seen. */ look: number }
+  settings: { accent: Accent; rate: number; textSize: number; goal: number; theme: 'system' | 'light' | 'dark'; effects: boolean; buzz: boolean; hindi: boolean; /** The dashboard's wallpaper. */ wall: string; /** Where the weather is shown for. Checked by `cityOf` before use. */ city: { name: string; area: string; lat: number; lon: number; f: boolean } | null; /** Which main look these settings have seen. */ look: number }
 }
 export const NAME_LENGTH = 40
 const KEY = 'your-english-is-good'
@@ -66,7 +66,7 @@ export function settled(b: State['settings'], s?: Partial<State['settings']>): S
   }
   return x
 }
-export const blank = (): State => ({ v: 1, name: '', courses: {}, days: {}, points: 0, log: [], past: [], tests: {}, claimed: {}, diary: {}, settings: { accent: 'auto', rate: 0.9, textSize: 1, goal: 20, theme: 'dark', effects: true, buzz: true, hindi: true, wall: 'hello', look: LOOK } })
+export const blank = (): State => ({ v: 1, name: '', courses: {}, days: {}, points: 0, log: [], past: [], tests: {}, claimed: {}, diary: {}, settings: { accent: 'auto', rate: 0.9, textSize: 1, goal: 20, theme: 'dark', effects: true, buzz: true, hindi: true, wall: 'hello', city: null, look: LOOK } })
 export const blankCourse = (): CourseState => ({ best: {}, placed: [], cards: {}, skills: {}, mistakes: [], mine: [] })
 
 export function isState(x: unknown): x is State {

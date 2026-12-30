@@ -75,8 +75,16 @@
 
 .week-sky { background: var(--cover); color: #fff; padding: 0.7em 0.95em 0.75em; }
 .week-sky .head { display: flex; justify-content: space-between; gap: 0.75em; }
-.week-sky .head > p { display: grid; justify-items: end; align-content: start; font-size: 0.76em; text-align: right; }
+.now-there { display: grid; justify-items: end; align-content: start; font-size: 0.76em; text-align: right; }
 .week-sky .head b { font-weight: 600; }
+.now-there { min-width: 0; }
+.now-there button { position: relative; display: flex; align-items: center; justify-content: end; gap: 0.35em; max-width: 100%; min-height: 1.9em; color: #fff; font-size: 1.05em; }
+.now-there button::after { content: ''; position: absolute; inset: -0.7em -0.5em -0.3em; }
+.now-there button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.now-there .add { border-bottom: 2px solid; line-height: 1.2; }
+.no-sky { display: grid; place-items: center; }
+.no-sky::before { content: ''; width: 0.62em; height: 0.62em; border-radius: 50%; border: 2px solid #a8c1f8; }
+.no-sky.full::before { background: #fff; border-color: #fff; }
 .desk .big { font-size: 2em; line-height: 1.1; font-weight: 300; }
 .desk .big small { font-size: 0.42em; font-weight: 500; margin-left: 0.35em; }
 .week-sky .big small { color: #fff; }

@@ -52,6 +52,16 @@ console.log(about)
 assert.equal(about.version, JSON.parse(readFileSync('package.json', 'utf8')).version)
 assert.equal(about.node, 'undefined', 'the page must not reach Node')
 assert.equal(about.outside, 'blocked')
+// The weather is the one thing the page may ask for. This looks at the rule, so it works without a connection too.
+const refused = await page.evaluate(async () => {
+  const seen = []
+  addEventListener('securitypolicyviolation', (e) => seen.push(e.blockedURI))
+  for (const host of ['api', 'geocoding-api']) await fetch(`https://${host}.open-meteo.com/v1/`).catch(() => {})
+  await new Promise((r) => setTimeout(r, 200))
+  return seen
+})
+wrong.splice(0, wrong.length, ...wrong.filter((m) => !m.includes('Failed to load resource') && !m.includes('open-meteo.com')))
+assert.deepEqual(refused, [])
 assert.ok(about.fonts > 0)
 await run.close()
 assert.equal(JSON.parse(readFileSync(join(data, 'progress.json'), 'utf8')).course, 'pro')
