@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import type { PageProps } from '../app-types'
-import { Icon, type IconName } from '../components/Icon'
+import { Icon, LESSON_ICON, type IconName } from '../components/Icon'
 import { Pip } from '../components/Pip'
 import { Sheet } from '../components/Sheet'
 import { SoundNotice } from '../components/Sound'
@@ -9,7 +9,7 @@ import { LEVELS } from '../content'
 import { sfx } from '../core/effects'
 import { dueItems, REVIEW_SIZE, reviewRound } from '../core/games'
 import { courseState, get, lessonDone, nextLesson, unitDone, unitOpen, useStore } from '../core/store'
-import type { Lesson, LessonKind, Unit } from '../core/types'
+import type { Lesson, Unit } from '../core/types'
 import { canPlay, useVoices } from '../core/voice'
 import { lessonSession } from '../player/session'
 import { Notebook } from './Notebook'
@@ -45,7 +45,6 @@ function Today({ course, start }: PageProps) {
   )
 }
 
-const LOOK: Record<LessonKind, IconName> = { letters: 'trace', words: 'flashcards', sentences: 'builder', dialogue: 'conversation', reading: 'reading', use: 'write', check: 'star', exam: 'trophy' }
 /** How far each step of the path sits from the middle. */
 const BEND = [0, 1, 1.5, 1, 0, -1, -1.5, -1]
 const stars = (best: number) => (best >= 1 ? 3 : best >= 0.85 ? 2 : 1)
@@ -87,7 +86,7 @@ function Path({ course, start, go }: PageProps) {
               return (
                 <li key={x.id} ref={at ? here : undefined} className={`spot ${done ? 'done' : ''} ${at ? 'here' : ''} ${isTest(x) ? 'big' : ''}`} style={{ '--bend': bend } as CSSProperties}>
                   {at && <><span className="start-flag" aria-hidden="true">Start</span><span className={`buddy ${bend > 0 ? 'left' : 'right'}`}><Pip size={78} /></span></>}
-                  <button className="dot" aria-haspopup="dialog" aria-label={`${x.title}${!open ? ', locked' : done ? ', done' : at ? ', next lesson' : ''}`} onClick={() => { sfx.tap(); setPicked({ unit: u, lesson: x }) }}><Icon name={!open ? 'lock' : done && !isTest(x) ? 'check' : LOOK[x.kind]} solid={open && x.kind === 'check'} /></button>
+                  <button className="dot" aria-haspopup="dialog" aria-label={`${x.title}${!open ? ', locked' : done ? ', done' : at ? ', next lesson' : ''}`} onClick={() => { sfx.tap(); setPicked({ unit: u, lesson: x }) }}><Icon name={!open ? 'lock' : done && !isTest(x) ? 'check' : LESSON_ICON[x.kind]} solid={open && x.kind === 'check'} /></button>
                   {got > 0 && <span className="stars" role="img" aria-label={`${got} of 3 stars`}>{[1, 2, 3].map((i) => <Icon key={i} name="star" solid={i <= got} />)}</span>}
                 </li>
               )

@@ -199,7 +199,7 @@ it('keeps the dashboard\'s style names to the dashboard', () => {
   for (const n of ['shell', 'on-desk', 'on-light', 'on-paper', 'worded', 'bare']) own.delete(n)
   expect(own.size).toBeGreaterThan(10)
   for (const [file, text] of ['app/screens', 'app/components', 'app/player'].flatMap(read)) {
-    if (file === 'Dashboard.tsx' || file === 'Wallpaper.tsx') continue
+    if (['Dashboard.tsx', 'Wallpaper.tsx', 'Art.tsx'].includes(file)) continue
     const used = [...text.matchAll(/className=(?:"([^"]*)"|\{([^}]*)\})/g)].flatMap((m) => (m[1] ?? m[2]).match(/[a-z][a-z-]*/g) ?? [])
     expect(used.filter((n) => own.has(n)), file).toEqual([])
   }

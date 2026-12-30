@@ -1,6 +1,7 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { InstallCard } from '../components/Install'
 import { Icon, type IconName } from '../components/Icon'
+import { CourseArt, LessonArt } from '../components/Art'
 import { CitySheet } from '../components/City'
 import { Bar } from '../components/Paper'
 import { Sheet } from '../components/Sheet'
@@ -55,21 +56,12 @@ function useClock() {
   return now
 }
 
-/* The course's cover: a heap of letters in the colours of the wallpaper. */
-const INKS = ['#fff', '#e5e7eb', '#a8c1f8', '#111827', '#7ea4f4', '#fff']
-const HEAP = Array.from({ length: 64 }, (_, i) => {
-  const r = (k: number) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x) }
-  return { x: (i % 8) * 14 + r(1) * 9 - 3, y: Math.floor(i / 8) * 14 + r(2) * 9 + 6, size: 11 + r(3) * 15, turn: r(4) * 90 - 45, ink: INKS[Math.floor(r(5) * 6)], c: 'AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz?!&'[Math.floor(r(6) * 55)] }
-})
-function Heap() {
-  return <svg className="heap" viewBox="0 0 108 108" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="108" height="108" fill="var(--cover)" />{HEAP.map((h, i) => <text key={i} x={h.x} y={h.y} fontSize={h.size} fill={h.ink} transform={`rotate(${h.turn} ${h.x} ${h.y})`}>{h.c}</text>)}</svg>
-}
 function Cover({ course, pick }: { course: Course; pick: () => void }) {
   const l = courseState(useStore())
   const passed = course.units.filter((u) => unitDone(l, u)).length
   return (
     <button className="bare widget book-now" aria-haspopup="dialog" onClick={pick}>
-      <Heap /><span className="caption"><b>{course.name}</b><small>{passed} of {course.units.length} units</small></span>
+      <CourseArt code={course.code} /><span className="caption"><b>{course.name}</b><small>{passed} of {course.units.length} units</small></span>
     </button>
   )
 }
@@ -115,7 +107,7 @@ function NowPlaying({ course, start, go }: PageProps) {
   const step = (d: number) => { sfx.tap(); setAt(at + d) }
   return (
     <section className="widget playing" aria-label="Your lesson">
-      <Heap />
+      <LessonArt kind={lesson.kind} />
       <div>
         <h2 aria-live="polite">{finished ? 'You finished every lesson!' : lesson.title}</h2>
         <p>{finished ? course.name : unit.title}</p>

@@ -24,10 +24,14 @@
 .desk h2, .name-of { font-size: 0.82em; font-weight: 600; line-height: 1.25; }
 .desk .sheet h2 { font-size: 1.55rem; font-weight: 800; }
 .widget small { color: var(--soft); font-size: 0.74em; }
-.heap { display: block; width: 100%; height: 100%; font: 700 12px var(--read); }
+.art { display: block; width: 100%; height: 100%; overflow: visible; }
+.book-now, .record { background: var(--cover); }
+.record { position: relative; display: grid; place-items: center; overflow: hidden; }
+.record svg { grid-area: 1 / 1; width: 92%; height: 92%; }
+.record .icon { width: 1.75em; height: 1.75em; color: #111827; }
 
 .book-now { position: relative; display: block; aspect-ratio: 1; }
-.book-now .caption { position: absolute; inset: auto 0 0; padding: 1.6em 0.8em 0.6em; text-align: left; color: #fff; background: linear-gradient(transparent, rgb(17 24 39 / 0.88) 55%); }
+.book-now .caption { position: absolute; inset: auto 0 0; padding: 1.6em 0.8em 0.6em; text-align: left; color: #fff; background: linear-gradient(transparent, rgb(17 24 39 / 0.9) 1.7em); }
 .book-now .caption small { color: #e5e7eb; }
 .book-now b, .book-now small { display: block; line-height: 1.25; }
 .book-now b { font-size: 0.88em; }

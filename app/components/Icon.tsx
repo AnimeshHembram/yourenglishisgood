@@ -1,3 +1,4 @@
+import type { LessonKind } from '../core/types'
 const PATHS = {
   learn: 'M12 6.5C10 5 7 4.5 3.5 4.5v13c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2v-13C17 4.5 14 5 12 6.5zM12 6.5v13',
   home: 'M4 11 12 4l8 7v9h-5v-6H9v6H4z',
@@ -40,3 +41,5 @@ export type IconName = keyof typeof PATHS
 export function Icon({ name, solid }: { name: IconName; solid?: boolean }) {
   return <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" fill={solid ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d={PATHS[name]} /></svg>
 }
+/** The picture for each kind of lesson. */
+export const LESSON_ICON: Record<LessonKind, IconName> = { letters: 'trace', words: 'flashcards', sentences: 'builder', dialogue: 'conversation', reading: 'reading', use: 'write', check: 'star', exam: 'trophy' }
