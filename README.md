@@ -74,6 +74,7 @@ Three for IELTS (one is the General Training letter), two for TOEFL, one for Ame
 
 | Folder | What is in it |
 |---|---|
+| `app/plans.ts` | What is free and what is paid. Nothing is paid yet. See [docs/PLANS.md](docs/PLANS.md) |
 | `app/content/` | Lessons, one text file per course. See [docs/EDITING-LESSONS.md](docs/EDITING-LESSONS.md) |
 | `app/core/` | Checking answers, building exercises, revision, games, progress, sounds, voices |
 | `app/screens/` | Dashboard, Learner, Games, Settings, Welcome |

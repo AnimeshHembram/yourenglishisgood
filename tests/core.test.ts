@@ -1,3 +1,8 @@
+import { comparison, enter, leftFor } from '../app/core/access'
+import { checkKey, running } from '../app/core/licence'
+import { FEATURES, PLUS, SELLING, type Feature } from '../app/plans'
+import { PUBLIC_KEY } from '../app/public-key'
+import { lastDay, makeKey, newPair } from '../tools/keys.mjs'
 import { COMPREHENSION, comprehensionRound, PARAGRAPHS, paragraphFor, PARTS, partsToday, stage } from '../app/core/comprehension'
 import { letterWord, LETTER_UNITS } from '../app/content/letters'
 import { checkPassage, dictationParts } from '../app/core/check'
@@ -352,5 +357,53 @@ describe('dictation, listening and writing', () => {
     const e = { id: 1, day: '2026-12-30', course: 'pro' as const, kind: 'lesson' as const, key: COMPREHENSION, title: '', right: 1, total: 1, seconds: 1, done: true, parts: ['words'] }
     expect([...partsToday([e], 'pro', '2026-12-30')]).toEqual(['words'])
     expect(partsToday([e], 'ielts', '2026-12-30').size).toBe(0)
+  })
+})
+
+describe('free and paid', () => {
+  const pair = newPair(), other = newPair()
+  const pub = (p: ReturnType<typeof newPair>) => { const { x, y } = p.publicKey.export({ format: 'jwk' }); return { x: x!, y: y! } }
+  it('is only on sale when buyers can pay and get a key', () => {
+    if (SELLING) { expect(PUBLIC_KEY, 'run npm run keys:setup').toBeTruthy(); expect(PLUS.price).toBeTruthy(); expect(PLUS.buy).toMatch(/^https:/); expect(PLUS.help).toBeTruthy() }
+  })
+  it('has a sensible rule for every feature', () => {
+    for (const [id, f] of Object.entries(FEATURES) as [string, Feature][]) {
+      if (typeof f.free === 'number') { expect(Number.isInteger(f.free) && f.free > 0, id).toBe(true); expect(f.onOff, id).toBeUndefined() }
+    }
+    for (const c of CODES) { expect(FEATURES).toHaveProperty([`course.${c}`]); for (const [, list] of games(COURSES[c], blankCourse(), true)) for (const g of list) expect(FEATURES, g.id).toHaveProperty([`game.${g.id}`]) }
+    for (const u of COURSES.pro.units) expect(FEATURES).toHaveProperty([`level.${u.section}`])
+  })
+  it('counts limited features by the day', () => {
+    const used = { day: '2026-12-30', n: { games: 2 } }
+    expect(leftFor(3, 'games', false, used, '2026-12-30')).toBe(1)
+    expect(leftFor(1, 'games', false, used, '2026-12-30')).toBe(0)
+    expect(leftFor(3, 'games', false, used, '2026-12-31')).toBe(3)
+    expect(leftFor(false, 'tests', false, used, '2026-12-30')).toBe(0)
+    for (const r of [false, 1]) expect(leftFor(r, 'games', true, used, '2026-12-30')).toBe(Infinity)
+  })
+  it('keeps everything open while nothing is on sale', () => {
+    if (SELLING) return
+    let ran = 0
+    enter(['tests', 'games', 'diary'], () => ran++)
+    expect(ran).toBe(1)
+  })
+  it('joins equal lines of a group in the comparison', () => {
+    const g = (free: boolean) => ({ name: `g${free}`, group: ['All games', 'The other games'] as [string, string], free })
+    expect(comparison({ a: g(true), b: g(true) })).toEqual([{ name: 'All games', free: true }])
+    expect(comparison({ a: g(true), b: g(true), c: g(false) })).toEqual([{ name: 'gfalse', free: false }, { name: 'The other games', free: true }])
+  })
+  it('accepts a real key and nothing else', async () => {
+    const key = makeKey(pair.privateKey, { id: 'ab12', name: 'Zoë अनु', until: '2027-01-31' })
+    expect(await checkKey(` ${key.slice(0, 40)}\n ${key.slice(40)} `, pub(pair), [])).toEqual({ ok: true, licence: { id: 'ab12', name: 'Zoë अनु', until: '2027-01-31' } })
+    expect(await checkKey(key, pub(pair), ['ab12'])).toEqual({ ok: false, why: 'stopped' })
+    const longer = Buffer.from(JSON.stringify({ id: 'ab12', name: 'x' })).toString('base64url')
+    for (const bad of [makeKey(other.privateKey, { id: 'ab12', name: 'x' }), key.replace(/\.[^.]+\./, `.${longer}.`), key.slice(0, -4), 'PLUS.a.b', 'hello', ''])
+      expect((await checkKey(bad, pub(pair), [])).ok, bad).toBe(false)
+    expect((await checkKey(key, undefined, [])).ok).toBe(false)
+  })
+  it('runs to the end of the last day', () => {
+    const l = { id: 'a', name: 'b', until: '2027-01-31' }
+    expect([running(l, '2027-01-31'), running(l, '2027-02-01'), running({ id: 'a', name: 'b' }, '2099-01-01'), running(undefined)]).toEqual([true, false, true, false])
+    expect(lastDay(365, new Date(2026, 11, 30))).toBe('2027-12-30')
   })
 })

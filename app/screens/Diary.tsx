@@ -2,8 +2,10 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import type { PageProps } from '../app-types'
 import { Icon } from '../components/Icon'
 import { Sheet } from '../components/Sheet'
+import { PlusMark } from '../components/Plus'
 import { TopBar } from '../components/TopBar'
 import { PROMPTS } from '../content/prompts'
+import { enter, useAccess } from '../core/access'
 import { usesWord } from '../core/check'
 import { sfx } from '../core/effects'
 import { sample } from '../core/exercises'
@@ -16,6 +18,8 @@ const long = (key: string) => dateOf(key).toLocaleDateString('en-GB', { weekday:
 /** One page for each day. It is saved while the learner writes, and only on this device. */
 export function Diary({ course, go }: PageProps) {
   const s = useStore()
+  // Pages that were written stay readable and can be deleted, whatever the plan.
+  const { open: writing } = useAccess('diary')
   // The page stays the same when the clock passes midnight, so nobody loses their place.
   const [day, setDay] = useState(() => dayKey())
   const [idea, setIdea] = useState(() => new Date().getDate() - 1)
@@ -40,8 +44,9 @@ export function Diary({ course, go }: PageProps) {
           <h2 aria-live="polite">{day === today ? <>Today<small>{long(day)}</small></> : <>{long(day)}</>}</h2>
           <button className="round dy-next" aria-label="Day after" disabled={day >= today} onClick={() => move(1)}><Icon name="down" /></button>
         </header>
-        <textarea ref={box} className="dy-text" value={text} maxLength={DIARY_LENGTH} lang="en" placeholder="Dear diary," aria-label={`Diary for ${long(day)}`} onChange={(e) => setDiary(day, e.target.value)} />
+        <textarea ref={box} className="dy-text" value={text} maxLength={DIARY_LENGTH} readOnly={!writing} onClick={() => { if (!writing) enter(['diary'], () => {}) }} lang="en" placeholder="Dear diary," aria-label={`Diary for ${long(day)}`} onChange={(e) => setDiary(day, e.target.value)} />
         <footer>
+          <PlusMark needs={['diary']} />
           <span role="status">{didSaveFail() ? 'Not saved: storage is full or blocked on this device.' : n ? `${n} ${n === 1 ? 'word' : 'words'}, saved` : 'Empty page'}</span>
           {n > 0 && <button className="link" onClick={() => setRemoving(true)}>Delete page</button>}
         </footer>

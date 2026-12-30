@@ -17,6 +17,9 @@ import { degrees, skyOf, useWeather, type SkyKind } from '../core/weather'
 import { claim, countWords, courseState, dayBefore, dayKey, dayTotals, gameTotals, levelOf, minutes, quests, streak, unitDone, useStore } from '../core/store'
 import { comprehensionRound, PARTS, partsToday, type PartId } from '../core/comprehension'
 import type { Course } from '../core/types'
+import { PlusMark } from '../components/Plus'
+import { enter, useAccess } from '../core/access'
+import { courseFeature } from '../plans'
 import { canPlay } from '../core/voice'
 
 const times = (n: number) => `${n} ${n === 1 ? 'round' : 'rounds'}`
@@ -114,10 +117,10 @@ function NowPlaying({ course, start }: PageProps) {
         <p className="feature">Listening and writing comprehension</p>
         <div className="keys">
           <button className="bare key" aria-label="Part before" disabled={!at} onClick={() => step(-1)}><Glyph d="M12 5v14L3 12zM21 5v14l-9-7z" /></button>
-          <button className="bare key main-key" aria-label={`Start: ${part.name}`} onClick={() => start(() => comprehensionRound(course, l, s.log, part.id, canPlay()))}><Glyph d="M7 4.5v15L20 12z" /></button>
+          <button className="bare key main-key" aria-label={`Start: ${part.name}`} onClick={() => start(['dictation'], () => comprehensionRound(course, l, s.log, part.id, canPlay()))}><Glyph d="M7 4.5v15L20 12z" /></button>
           <button className="bare key" aria-label="Next part" disabled={at === PARTS.length - 1} onClick={() => step(1)}><Glyph d="M12 5v14l9-7zM3 5v14l9-7z" /></button>
         </div>
-        <p className="part-now" aria-live="polite">{at + 1}. {part.name}{done.has(part.id) && <Icon name="check" />}</p>
+        <p className="part-now" aria-live="polite">{at + 1}. {part.name}{done.has(part.id) && <Icon name="check" />}<PlusMark needs={[courseFeature(course.code), 'dictation']} /></p>
         <div className="track"><small>{have} done</small><small>{PARTS.length - have} left</small></div>
         <Bar value={have / PARTS.length} label="Parts done today" />
       </div>
@@ -195,13 +198,14 @@ function Sky({ kind }: { kind: SkyKind }) {
 /** The streak and each day's answers, with the real weather of the person's city. */
 function Week() {
   const { days } = useStore()
-  const { city, now, days: weather } = useWeather()
+  const paid = !useAccess('weather').open
+  const { city, now, days: weather } = useWeather(!paid)
   const [asking, setAsking] = useState(false)
   const run = streak(days), today = days[dayKey()] ?? 0
   return <>
     <section className="widget week-sky" aria-label="This week">
       <div className="head"><div><h2>Streak</h2><p className="big">{run}<small>{run === 1 ? 'day' : 'days'}</small></p></div><div className="now-there">
-        <button className="bare" aria-haspopup="dialog" aria-label={city ? `${city.name}${now ? `, ${now.name}, ${degrees(now.temp, city.f)}` : ''}. Change city` : undefined} title={now?.name} onClick={() => setAsking(true)}>{city ? <>{now && <><Sky kind={now.kind} /><b>{degrees(now.temp, city.f)}</b></>}<span>{city.name}</span></> : <span className="add">Add your city</span>}</button>
+        <button className="bare" aria-haspopup="dialog" aria-label={city ? `${city.name}${now ? `, ${now.name}, ${degrees(now.temp, city.f)}` : ''}. Change city` : undefined} title={now?.name} onClick={() => enter(['weather'], () => setAsking(true))}>{city ? <>{now && <><Sky kind={now.kind} /><b>{degrees(now.temp, city.f)}</b></>}<span>{city.name}</span></> : <span className="add">Add your city</span>}</button>
         <b>{today ? 'Kept today' : run ? 'Practise to keep it' : 'Practise to begin'}</b><span>{today} {today === 1 ? 'answer' : 'answers'} today</span></div></div>
       <ol>{Array.from({ length: 7 }, (_, i) => {
         const d = dayBefore(new Date(), 6 - i), n = days[dayKey(d)] ?? 0, code = weather[dayKey(d)], sky = code === undefined ? undefined : skyOf(code)

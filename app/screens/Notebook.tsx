@@ -31,7 +31,7 @@ export function Notebook({ course, start }: PageProps) {
   const mine = tab === 'mine' ? [...l.mine].reverse().filter((m) => has(m.word, m.text)) : []
   const count = list.length + notes.length + mine.length
   const pick = (t: Tab) => { setTab(t); setShown(PAGE) }
-  const drill = (unit: Unit, title: string) => start(() => ({ title, game: 'skill:grammar', steps: shuffle([...unit.sentences.map(ex.missing), ...sample(unit.sentences.filter(canBuild), 4).map(ex.build)]) }))
+  const drill = (unit: Unit, title: string) => start(['practice'], () => ({ title, game: 'skill:grammar', steps: shuffle([...unit.sentences.map(ex.missing), ...sample(unit.sentences.filter(canBuild), 4).map(ex.build)]) }))
 
   return (
     <section className="notebook" aria-label="Notebook">

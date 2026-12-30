@@ -3,6 +3,7 @@ import type { PageProps } from '../app-types'
 import { Icon, LESSON_ICON, type IconName } from '../components/Icon'
 import { Pip } from '../components/Pip'
 import { Sheet } from '../components/Sheet'
+import { PlusMark } from '../components/Plus'
 import { SoundNotice } from '../components/Sound'
 import { TopBar } from '../components/TopBar'
 import { LEVELS } from '../content'
@@ -10,6 +11,7 @@ import { sfx } from '../core/effects'
 import { dueItems, REVIEW_SIZE, reviewRound } from '../core/games'
 import { courseState, get, lessonDone, nextLesson, unitDone, unitOpen, useStore } from '../core/store'
 import type { Lesson, Unit } from '../core/types'
+import { courseFeature, type FeatureId } from '../plans'
 import { canPlay, useVoices } from '../core/voice'
 import { lessonSession } from '../player/session'
 import { Notebook } from './Notebook'
@@ -40,7 +42,7 @@ function Today({ course, start }: PageProps) {
     <section className="review-now">
       <Icon name="revision" />
       <div><h2>Today's review</h2><p>{due.length === 1 ? '1 thing is' : `${due.length} things are`} ready to review{due.length > REVIEW_SIZE && `. This round takes ${REVIEW_SIZE}`}.</p></div>
-      <button className="primary" onClick={() => start(() => reviewRound(course, dueItems(course, courseState(get())), canPlay()))}>Review</button>
+      <button className="primary" onClick={() => start(['review'], () => reviewRound(course, dueItems(course, courseState(get())), canPlay()))}>Review</button>
     </section>
   )
 }
@@ -101,11 +103,13 @@ function Path({ course, start, go }: PageProps) {
   function LessonSheet({ unit, lesson, onClose }: { unit: Unit; lesson: Lesson; onClose: () => void }) {
     const open = unitOpen(l, course, course.units.indexOf(unit))
     const best = l.best[lesson.id]
+    const needs: FeatureId[] = [...(course.inOrder ? [`level.${unit.section}` as FeatureId] : []), 'lessons']
     const jump = lesson.kind === 'check' && !lessonDone(l, lesson) && next?.lesson !== lesson
     return (
       <Sheet title={lesson.title} tone={open ? 'tinted' : undefined} onClose={onClose}>
         <p>{!open ? 'Pass the unit before this one to open it.' : jump ? 'Know this already? Pass it to jump ahead.' : best !== undefined ? `Your best is ${Math.round(best * 100)}%. ${best < 1 ? 'Get everything right for 3 stars.' : 'Perfect!'}` : `${unit.goal.replace(/\.$/, '')}.`}</p>
-        {open ? <button autoFocus onClick={() => start(lessonSession(course, unit, lesson))}>{lessonDone(l, lesson) ? 'Play again' : 'Start'}</button> : <button autoFocus onClick={onClose}>OK</button>}
+        {open && <PlusMark needs={[courseFeature(course.code), ...needs]} />}
+        {open ? <button autoFocus onClick={() => start(needs, lessonSession(course, unit, lesson))}>{lessonDone(l, lesson) ? 'Play again' : 'Start'}</button> : <button autoFocus onClick={onClose}>OK</button>}
       </Sheet>
     )
   }

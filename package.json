@@ -18,7 +18,10 @@
     "version": "npm run build && git add index.html sw.js",
     "make-installer": "npm run build && electron-builder --publish never",
     "try-installed": "node desktop/try.mjs",
-    "release": "node desktop/release.mjs"
+    "release": "node desktop/release.mjs",
+    "try:plans": "vite --mode selling --open",
+    "keys:setup": "node tools/keys.mjs setup",
+    "keys:new": "node tools/keys.mjs new"
   },
   "dependencies": {
     "electron-updater": "^6.8.11"

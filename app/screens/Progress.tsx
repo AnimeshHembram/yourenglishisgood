@@ -42,7 +42,7 @@ export function Progress({ course, start }: PageProps) {
               {score === undefined ? <small>{mute ? 'Needs an English voice on this device' : answers ? `${5 - answers} more ${answers === 4 ? 'answer' : 'answers'} to see your score` : 'Not practised yet'}</small>
                 : <><Bar value={score} label={`${SKILL_NAMES[skill]}, right on the first try`} /><small>{Math.round(score * 100)}% right</small></>}
             </div>
-            <button className={skill === weak ? 'primary' : ''} disabled={mute} aria-label={`Practise ${SKILL_NAMES[skill].toLowerCase()}`} onClick={() => start(() => skillRound(course, courseState(get()), skill, canPlay()))}>Practise</button>
+            <button className={skill === weak ? 'primary' : ''} disabled={mute} aria-label={`Practise ${SKILL_NAMES[skill].toLowerCase()}`} onClick={() => start(['practice'], () => skillRound(course, courseState(get()), skill, canPlay()))}>Practise</button>
           </li>
         )
       })}</ul>

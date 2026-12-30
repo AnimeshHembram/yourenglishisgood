@@ -8,6 +8,11 @@ import { AboutApp } from '../components/Updates'
 import { SoundNotice } from '../components/Sound'
 import { Sheet } from '../components/Sheet'
 import { TopBar } from '../components/TopBar'
+import { PLANS_PAGE } from '../components/Plus'
+import { enter, selling } from '../core/access'
+import { running, useLicence } from '../core/licence'
+import { PLUS } from '../plans'
+import { Plans } from './Plans'
 import { desktop, giveFile } from '../core/device'
 import { canBuzz, sfx } from '../core/effects'
 import { dayKey, didSaveFail, eraseAll, get, isState, replaceState, setSettings, useStore, type Accent } from '../core/store'
@@ -19,8 +24,11 @@ const accentName = (code: string) => ACCENTS.find(([a]) => a.toLowerCase() === c
 const Row = ({ name, children }: { name: string; children: ReactNode }) => <label className="set"><b>{name}</b>{children}</label>
 const Switch = ({ on, set }: { on: boolean; set: (on: boolean) => void }) => <input type="checkbox" role="switch" checked={on} onChange={(e) => set(e.target.checked)} />
 
-export function Settings({ course, go }: PageProps) {
-  const { settings: x, diary } = useStore()
+export function Settings(p: PageProps) { return selling && p.sub === 'plans' ? <Plans {...p} /> : <Options {...p} /> }
+
+function Options({ course, go }: PageProps) {
+  const plus = running(useLicence())
+  const { settings: x, diary, licence } = useStore()
   const pages = Object.keys(diary).length
   useVoices()
   const file = useRef<HTMLInputElement>(null)
@@ -39,6 +47,7 @@ export function Settings({ course, go }: PageProps) {
     <div className="page settings">
       <TopBar title="Settings" />
       <InstallCard />
+      {selling && <section><h2>Your plan</h2><Row name={plus ? `${PLUS.name} is on` : 'Free'}><button onClick={() => { window.location.hash = PLANS_PAGE.slice(1) }}>{plus ? 'See your plan' : `See ${PLUS.name}`}</button></Row></section>}
       <section><h2>Learning</h2>
         <Row name="Your name"><NameField /></Row>
         <Row name="Daily goal"><select value={x.goal} onChange={(e) => setSettings({ goal: Number(e.target.value) })}>{[10, 20, 40, 60].map((n) => <option key={n} value={n}>{n} answers</option>)}</select></Row>
@@ -55,12 +64,12 @@ export function Settings({ course, go }: PageProps) {
       <section><h2>Display</h2>
         <Row name="Text size"><input type="range" min="0.9" max="1.4" step="0.1" value={x.textSize} onChange={(e) => setSettings({ textSize: Number(e.target.value) })} aria-valuetext={`${Math.round(x.textSize * 100)}%`} /></Row>
         <Row name="Wallpaper"><button aria-haspopup="dialog" onClick={() => setChoosing(true)}>Choose</button></Row>
-        <Row name="City for the weather"><button aria-haspopup="dialog" onClick={() => setMoving(true)}>{city?.name ?? 'Choose'}</button></Row>
+        <Row name="City for the weather"><button aria-haspopup="dialog" onClick={() => enter(['weather'], () => setMoving(true))}>{city?.name ?? 'Choose'}</button></Row>
         <Row name="Theme"><select value={x.theme} onChange={(e) => setSettings({ theme: e.target.value as typeof x.theme })}><option value="system">Match device</option><option value="light">Light</option><option value="dark">Dark</option></select></Row>
       </section>
       <section><h2>Your progress</h2>
         <p>{desktop ? 'Progress is kept on this computer.' : 'Progress is kept on this device, in this browser.'} There is no account, and your progress is never uploaded.{city && ` Only the location of ${city.name} is sent, to get its weather.`}</p>
-        <p>To move it to another phone or computer, save a backup in one place and restore it in the other.{pages > 0 && ' The backup includes your diary, and anyone with the file can read it.'}</p>
+        <p>To move it to another phone or computer, save a backup in one place and restore it in the other.{pages > 0 && ' The backup includes your diary, and anyone with the file can read it.'}{licence && ` It also holds your ${PLUS.name} key, so do not share the file.`}</p>
         {didSaveFail() && <p className="notice">Storage is blocked here, so progress will be lost when you close the page. Save a backup first.</p>}
         <div className="row start">
           <button onClick={() => void giveFile(`english-progress-${dayKey()}.json`, JSON.stringify(get())).catch(() => setMsg('The backup could not be saved. Try again.'))}>Save backup</button>

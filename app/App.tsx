@@ -1,12 +1,15 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import type { Go, Page } from './app-types'
 import { Icon } from './components/Icon'
+import { PlusSheet } from './components/Plus'
 import { NameField } from './components/NameField'
 import { UpdateReady } from './components/Updates'
 import { COURSES } from './content'
 import { wallOf } from './content/walls'
-import { courseStage, courseState, levelOf, useStore } from './core/store'
+import { enter, selling } from './core/access'
+import { courseStage, courseState, get, levelOf, useStore } from './core/store'
 import type { Course, Mock } from './core/types'
+import { courseFeature, type FeatureId } from './plans'
 import { Player, type Session } from './player/Player'
 import { Diary } from './screens/Diary'
 import { Dashboard } from './screens/Dashboard'
@@ -48,7 +51,7 @@ function Menu({ page, course }: { page: Page; course: Course }) {
 export function App() {
   const s = useStore()
   const [path, setPath] = useState(here)
-  const [active, setActive] = useState<{ make: () => Session; session: Session; key: number }>()
+  const [active, setActive] = useState<{ needs: FeatureId[]; make: () => Session; session: Session; key: number }>()
 
   const [test, setTest] = useState<{ mock: Mock; key: number }>()
 
@@ -82,18 +85,18 @@ export function App() {
     return () => { for (const m of [dark, wide]) m.removeEventListener('change', paint) }
   }, [onCover, home, wall, theme, s.course])
 
-  const start = useCallback((make: () => Session) => {
+  const start = useCallback((needs: FeatureId[], make: () => Session) => enter([courseFeature(get().course!), ...needs], () => {
     void navigator.storage?.persist?.()
-    setActive({ make, session: make(), key: Date.now() })
+    setActive({ needs, make, session: make(), key: Date.now() })
     go('session')
-  }, [])
+  }), [])
 
-  const openTest = useCallback((mock: Mock) => { setTest({ mock, key: Date.now() }); go('test') }, [])
+  const openTest = useCallback((mock: Mock) => enter([courseFeature(mock.course), 'tests'], () => { setTest({ mock, key: Date.now() }); go('test') }), [])
 
   if (!s.course) return <Welcome onReady={() => go('learn')} onTest={() => go('placement')} />
   const course = COURSES[s.course]
   if (path === 'placement') return <Placement onDone={() => go('learn')} />
-  if (path === 'session' && active) return <Player key={active.key} session={active.session} course={s.course} onAgain={() => setActive({ ...active, session: active.make(), key: Date.now() })} />
+  if (path === 'session' && active) return <><Player key={active.key} session={active.session} course={s.course} onAgain={() => start(active.needs, active.make)} /><PlusSheet /></>
   if (path === 'test' && test) return <Test key={test.key} mock={test.mock} />
   const View = diary ? Diary : PAGES[page]
   return (
@@ -102,6 +105,7 @@ export function App() {
       <Menu page={page} course={course} />
       <main id="main" tabIndex={-1}><View sub={sub} course={course} start={start} go={go} openTest={openTest} /></main>
       <UpdateReady />
+      {selling && <PlusSheet />}
     </div>
   )
 }

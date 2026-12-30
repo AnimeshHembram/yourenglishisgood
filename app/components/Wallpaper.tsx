@@ -2,8 +2,10 @@ import type { CSSProperties } from 'react'
 import { useEffect, useMemo } from 'react'
 import { greetingFor, partOf } from '../content/greetings'
 import { MEADOW, WALLS, wallOf, type Wall } from '../content/walls'
+import { enter } from '../core/access'
 import { sfx } from '../core/effects'
 import { setSettings, useStore } from '../core/store'
+import { PlusMark } from './Plus'
 import { Sheet } from './Sheet'
 
 export function Words({ wall }: { wall: Wall }) {
@@ -33,9 +35,10 @@ export function Greeting({ wall, now }: { wall: Wall; now: Date }) {
 
 export function WallSheet({ onClose }: { onClose: () => void }) {
   const now = wallOf(useStore().settings.wall)?.id ?? MEADOW
-  const pick = (wall: string) => { sfx.tap(); setSettings({ wall }) }
+  const pick = (wall: string) => enter(['wallpapers'], () => { sfx.tap(); setSettings({ wall }) })
   return (
     <Sheet title="Choose a wallpaper" onClose={onClose}>
+      <PlusMark needs={['wallpapers']} />
       <ul className="walls">
         {WALLS.map((w) => <li key={w.id}><button className={w.paper ? 'bare paper-tile' : 'bare'} aria-label={w.name} aria-pressed={now === w.id} style={{ '--paper': w.bg } as CSSProperties} onClick={() => pick(w.id)}><Words wall={w} /></button></li>)}
         <li><button className="bare" aria-label="Pip in the meadow" aria-pressed={now === MEADOW} onClick={() => pick(MEADOW)}><i className="meadow-tile" /></button></li>

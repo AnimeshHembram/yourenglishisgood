@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { CODES, COURSES } from '../content'
 import { courseStage, courseState, dayKey, levelOf, setCourse, streak, useStore } from '../core/store'
 import { Icon } from './Icon'
+import { courseFeature } from '../plans'
+import { PlusMark } from './Plus'
 import { Sheet } from './Sheet'
 
 /** The course on the left, the learner's streak, XP and level on the right. */
@@ -27,7 +29,7 @@ export function CourseSheet({ onClose }: { onClose: () => void }) {
     <Sheet title="Choose a course" onClose={onClose}>
       <ul className="books">{CODES.map((c) => {
         const l = s.courses[c]
-        return <li key={c}><button data-book={c} aria-pressed={s.course === c} onClick={() => { setCourse(c); onClose() }}><span><b>{COURSES[c].name}</b><small>{l ? courseStage(courseState({ ...s, course: c }), COURSES[c]) : 'Not started'}</small></span>{s.course === c && <Icon name="check" />}</button></li>
+        return <li key={c}><button data-book={c} aria-pressed={s.course === c} onClick={() => { setCourse(c); onClose() }}><span><b>{COURSES[c].name}</b><small>{l ? courseStage(courseState({ ...s, course: c }), COURSES[c]) : 'Not started'}</small><PlusMark needs={[courseFeature(c)]} /></span>{s.course === c && <Icon name="check" />}</button></li>
       })}</ul>
       <p className="quiet">Each course keeps its own progress. Your streak and XP count for all of them.</p>
     </Sheet>

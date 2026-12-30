@@ -66,8 +66,8 @@ export function readWeather(place: string, j: any, now: number): Weather {
 }
 
 /** The weather in the chosen city. Without the internet, the last answer stays. */
-export function useWeather() {
-  const city = cityOf(useStore().settings.city)
+export function useWeather(on = true) {
+  const chosen = cityOf(useStore().settings.city), city = on ? chosen : undefined
   const place = city && placeOf(city)
   const [w, setW] = useState(() => (place ? kept(place) : undefined))
   useEffect(() => {
