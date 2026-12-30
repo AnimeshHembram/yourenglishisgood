@@ -124,6 +124,9 @@
   .rings .collect { min-height: 44px; }
 }
 
+/* Phones and tablets held upright have no room for the greeting. A narrow window on a computer keeps it. */
+@media (max-width: 899px) and (pointer: coarse) { .greeting { display: none; } }
+
 /* Computer: the words in the middle of the screen, and the widgets in one centred block below them. */
 @media (min-width: 900px) {
   .shell.on-desk { display: block; }

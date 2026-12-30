@@ -3,7 +3,7 @@ import { InstallCard } from '../components/Install'
 import { Icon, type IconName } from '../components/Icon'
 import { Bar } from '../components/Paper'
 import { Sheet } from '../components/Sheet'
-import { Words } from '../components/Wallpaper'
+import { Greeting, Words } from '../components/Wallpaper'
 import { CourseSheet } from '../components/TopBar'
 import type { Go, PageProps } from '../app-types'
 import { COURSES } from '../content'
@@ -25,7 +25,7 @@ export function Dashboard(p: PageProps) {
   return (
     <div className="desk">
       <h1 className="sr">Dashboard</h1>
-      {wall && <Words wall={wall} />}
+      {wall && (wall.id === 'hello' ? <Greeting wall={wall} now={now} /> : <Words wall={wall} />)}
       <div className="side-a">
         <Cover course={p.course} pick={() => setPicking(true)} />
         <Calendar now={now} />

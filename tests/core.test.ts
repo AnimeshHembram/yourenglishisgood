@@ -1,3 +1,4 @@
+import { BY_TIME, CASUAL, greetingFor, partOf } from '../app/content/greetings'
 import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { allItems, CODES, COURSES, HINDI } from '../app/content'
@@ -276,4 +277,11 @@ it('never loses diary pages when a backup is put back', () => {
   expect(joinDiaries({ a: 'One' }, { a: 'Two' })).toEqual({ a: 'One\n\nTwo' })
   expect(joinDiaries({ a: 'One' }, { a: 'One' })).toEqual({ a: 'One' })
   expect([countWords(''), countWords('  I  am\nhappy. ')]).toEqual([0, 3])
+})
+
+it('the dashboard greets by the time of day, then casually', () => {
+  expect([4, 5, 11, 12, 16, 17, 21, 22].map(partOf)).toEqual(['night', 'morning', 'morning', 'afternoon', 'afternoon', 'evening', 'evening', 'night'])
+  expect(greetingFor('morning', 0)).toBe(BY_TIME.morning)
+  expect(greetingFor('evening', 6)).toBe(BY_TIME.evening)
+  expect(new Set(CASUAL.map((_, i) => greetingFor('night', i * 2 + 1))).size).toBe(CASUAL.length)
 })
