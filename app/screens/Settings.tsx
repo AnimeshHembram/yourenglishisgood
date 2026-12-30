@@ -80,7 +80,7 @@ export function Settings({ course, go }: PageProps) {
       {moving && <CitySheet onClose={() => setMoving(false)} />}
       {choosing && <WallSheet onClose={() => setChoosing(false)} />}
       {erasing && <Sheet title="Erase progress?" onClose={() => setErasing(false)}>
-        <p>Your streak, XP and lessons in all five courses will be gone. This cannot be undone.</p>
+        <p>Your streak, XP and lessons in every course will be gone. This cannot be undone.</p>
         {pages > 0 && <label className="set"><b>Erase my diary too ({pages} {pages === 1 ? 'page' : 'pages'})</b><input type="checkbox" role="switch" checked={diaryToo} onChange={(e) => setDiaryToo(e.target.checked)} /></label>}
         <button autoFocus onClick={() => setErasing(false)}>Keep my progress</button>
         <button className="danger" onClick={() => { eraseAll(diaryToo); go('home') }}>Erase progress</button>

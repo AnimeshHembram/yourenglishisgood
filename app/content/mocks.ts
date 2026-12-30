@@ -576,4 +576,62 @@ export const MOCKS: Mock[] = [
       },
     ],
   },
+  {
+    id: 'uk-1', course: 'uk', title: 'British English check', about: 'Listening, reading and speaking, about 15 minutes',
+    parts: [
+      {
+        kind: 'listen', minutes: 5, title: 'A weekend visit', intro: 'Two friends plan a visit by phone.',
+        lines: [
+          'a: Hiya, it\'s Nadia. Are you still coming up this weekend?',
+          'b: Yes, definitely. I was a bit poorly on Monday, but I\'m fine now.',
+          'a: Brilliant. Are you driving?',
+          'b: No, the car\'s in the garage, so I\'ll get the coach. It\'s cheaper than the train anyway.',
+          'a: Good idea. It stops by the car park behind the theatre. I\'ll meet you there.',
+          'b: Lovely. It gets in at twenty past eleven.',
+          'a: Perfect. I thought we could have lunch at the pub, then walk by the river if it stays dry.',
+          'b: Sounds great. Shall I bring anything?',
+          'a: Just an umbrella! Oh, and my flat\'s on the fourth floor and the lift\'s out of order, so don\'t pack too much.',
+          'b: Right, one small bag, then. See you on Saturday!',
+        ],
+        questions: [
+          { q: 'How was the visitor on Monday?', options: ['Ill', 'Busy at work', 'On holiday', 'Very happy'] },
+          { q: 'How will the visitor travel?', options: ['By coach', 'By car', 'By train', 'On foot'] },
+          { q: 'Where will they meet?', options: ['By the car park behind the theatre', 'At the pub', 'At the garage', 'By the river'] },
+          { q: 'What time does the coach arrive?', typed: ['11:20', '11.20', 'twenty past eleven', '11:20 am'] },
+          { q: 'Why should the visitor pack a small bag?', options: ['The lift is not working', 'The coach is full', 'It is a short walk', 'The flat is tiny'] },
+        ],
+      },
+      {
+        kind: 'listen', minutes: 3, title: 'Choose a Response', intro: 'Play each line once and choose the best reply.', lines: [],
+        questions: [
+          { q: 'Choose the best reply.', say: 'You all right?', options: ['Yeah, not bad. You?', 'No, I am left.', 'My knee has hurt since March.', 'Yes, you are right.'] },
+          { q: 'Choose the best reply.', say: 'Would you mind closing the door?', options: ['Not at all.', 'Yes, I mind it is closed.', 'The door is brown.', 'I am closing at six.'] },
+          { q: 'Choose the best reply.', say: 'Fancy a cuppa?', options: ['Ooh, yes please.', 'It is very fancy.', 'I have two cups.', 'No, it is a plate.'] },
+          { q: 'Choose the best reply.', say: 'Bit chilly today, isn\'t it?', options: ['It is, isn\'t it?', 'Yes, it does.', 'No, I am not Chile.', 'It is on Tuesday.'] },
+        ],
+      },
+      {
+        kind: 'read', minutes: 5, title: 'A notice and a message',
+        text: [
+          'PARK ROAD SURGERY. We will be closed on Monday for the bank holiday. If you need medical help that cannot wait, call 111. In an emergency, call 999. Repeat prescriptions ordered by Thursday will be ready at the chemist\'s on Friday afternoon.',
+          'Message from Tom: Hi both, change of plan. The motorway is closed, so I\'m coming the long way round and won\'t be there till half seven. Start without me, but save me some pudding! I\'ve got the tickets for Saturday, by the way, so it\'s your round. Cheers, Tom',
+        ],
+        questions: [
+          { q: 'Why is the surgery closed on Monday?', options: ['It is a public day off', 'The doctor is ill', 'The building is being painted', 'It is always closed on Mondays'] },
+          { q: 'When can people collect the medicine they ordered?', options: ['On Friday afternoon', 'On Thursday morning', 'On Monday', 'At any time'] },
+          { q: 'When will Tom arrive?', options: ['At 7:30', 'At 6:30', 'At 7:00', 'At 8:30'] },
+          { q: 'What does Tom mean by "it\'s your round"?', options: ['You should buy the drinks', 'You should drive', 'You are at the wrong place', 'You should walk round'] },
+        ],
+      },
+      {
+        kind: 'speak', title: 'Everyday speaking',
+        prompts: [
+          { q: 'Lovely day, isn\'t it?', seconds: 15, model: 'It is, isn\'t it? Makes a nice change after all that rain. Are you doing anything nice this weekend?' },
+          { q: 'You are in a cafe. Your soup is cold. Tell the waiter politely.', seconds: 30, model: 'Excuse me, I\'m sorry to bother you, but I\'m afraid my soup\'s a bit cold. Would you mind heating it up? Thanks very much.' },
+          { q: 'A friend is moving to your town. Say what is good about it and what is not.', seconds: 60, model: 'I think you\'ll like it. The centre\'s quite small, so you can walk nearly everywhere, and there\'s a brilliant market on Saturdays. The parks are lovely in summer too. The buses aren\'t great in the evening, to be honest, so I\'d look for a flat near the station. And rents have gone up a bit. But people are friendly, and you can always come round to ours for tea.' },
+        ],
+        checklist: ['I sounded polite and relaxed', 'I used British words', 'I softened requests with a bit, I\'m afraid or would you mind', 'I kept my answers short for small talk'],
+      },
+    ],
+  },
 ]

@@ -243,3 +243,37 @@
 .plans .key-box { width: 100%; height: 6.5rem; min-height: 6.5rem; padding: 0.7rem 0.9rem; border: 2px solid var(--rule); border-radius: 14px; background: var(--ground); color: inherit; font: 1rem/1.4 ui-monospace, Consolas, monospace; word-break: break-all; resize: vertical; }
 a.button { --up: 4px; display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0.45rem 1.2rem; border-radius: 14px; background: var(--line); color: var(--on-line); box-shadow: 0 var(--up) 0 var(--line-edge); font-weight: 700; text-decoration: none; }
 a.button:active { transform: translateY(var(--up)); box-shadow: none; }
+
+/* The roadmap */
+.roadmap { width: 100%; max-width: 42rem; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.rm-now { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; padding: 1rem 1.2rem; border-radius: 18px; background: var(--surface); border: 2px solid var(--line); }
+.rm-now > div { flex: 1 1 12rem; min-width: 0; }
+.rm-now small { color: var(--line); font-weight: 700; }
+.roadmap ol, .roadmap ul { list-style: none; margin: 0; padding: 0; }
+.roadmap ol > li { position: relative; display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 0.7rem; padding-bottom: 0.8rem; }
+.roadmap ol > li:not(:last-child)::before { content: ''; position: absolute; left: calc(1.1rem - 2px); top: 1.2rem; bottom: -0.8rem; width: 4px; background: var(--rule); }
+.roadmap ol > li.done:not(:last-child)::before { background: var(--line); }
+.rm-mark { position: relative; width: 2.2rem; height: 2.2rem; margin-top: 0.8rem; display: grid; place-items: center; border-radius: 50%; background: var(--ground); border: 4px solid var(--rule); }
+.done > .rm-mark, .here > .rm-mark { background: var(--line); border-color: var(--line); color: var(--on-line); }
+.roadmap details { background: var(--surface); border: 2px solid var(--rule); border-radius: 18px; }
+.roadmap .here details { border-color: var(--line); }
+.roadmap summary { display: grid; gap: 0.35rem; padding: 0.8rem 1rem; cursor: pointer; border-radius: 16px; line-height: 1.3; }
+.roadmap summary b { font-size: 1.15rem; }
+.roadmap summary b::after { content: ' ▾'; color: var(--soft); }
+.roadmap details[open] summary b::after { content: ' ▴'; }
+.roadmap summary small, .roadmap summary > span { color: var(--soft); }
+.roadmap .bar { height: 10px; }
+.roadmap ul { padding: 0 1rem 0.9rem; display: grid; gap: 0.35rem; }
+.roadmap ul li { display: flex; align-items: center; gap: 0.6rem; }
+.roadmap ul .icon { width: 1.1rem; height: 1.1rem; color: var(--line); flex: none; }
+.roadmap ul i { width: 0.7rem; height: 0.7rem; margin: 0 0.2rem; border: 2px solid var(--soft); border-radius: 50%; flex: none; }
+/* The last seven days */
+.pg-week { display: grid; gap: 0.8rem; padding: 1rem 1.2rem; background: var(--surface); border: 2px solid var(--rule); border-radius: 18px; }
+.pg-week ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.4rem; text-align: center; }
+.pg-week li { display: grid; justify-items: center; gap: 0.2rem; }
+.pg-week .col { width: 100%; max-width: 2.4rem; height: 5rem; display: flex; align-items: flex-end; background: var(--ground); border-radius: 8px; overflow: hidden; }
+.pg-week .col i { width: 100%; background: var(--line); border-radius: 8px 8px 0 0; }
+.pg-week small, .pg-week dt { color: var(--soft); }
+.pg-week dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(6.4rem, 1fr)); gap: 0.6rem; }
+.pg-week dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.pg-week dd { margin: 0; font-size: 1.35rem; font-weight: 800; line-height: 1.2; }

@@ -38,6 +38,7 @@ npm run release     # sends a new version to every phone and every Windows app
 | IELTS | The test, Listening, Reading, Writing Task 1 and 2, Speaking Parts 1 to 3 |
 | TOEFL | The format used since January 2026, by section |
 | American English | Words, spelling, sounds, small talk, restaurants, idioms, errands |
+| British English | Words, spelling, sounds, small talk, politeness, food, getting around, idioms, doctors, school and the year |
 | Business and profession | Email, meetings, calls, interviews, resumes, presentations, negotiating, finance, culture |
 
 Hindi meanings show under the English ones in levels A0 to A2 of Scratch to Pro. Settings turns them off.
@@ -47,8 +48,9 @@ Every unit ends with **Use it**: type sentences you hear, write your own and say
 ## In the Learner
 
 - **Today's review** brings back words and sentences just before you would forget them.
+- **Roadmap** shows every stage of the course, what is finished, where you are and how many lessons are left.
 - **Notebook** keeps what you have learned: words, sentences, grammar notes and the sentences you wrote. Search looks through the whole course.
-- **Progress** shows six skills, from vocabulary to writing, with a practice round for each.
+- **Progress** shows your last seven days. It also shows six skills, from vocabulary to writing, with a practice round for each.
 
 ## Diary
 

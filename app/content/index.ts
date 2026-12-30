@@ -6,6 +6,7 @@ import pro from './pro.txt?raw'
 import ielts from './ielts.txt?raw'
 import toefl from './toefl.txt?raw'
 import us from './us.txt?raw'
+import uk from './uk.txt?raw'
 import work from './work.txt?raw'
 
 export const LEVELS: Record<string, string> = { A0: 'Letters and sounds', A1: 'First words', A2: 'Everyday English', B1: 'Independent', B2: 'Confident', C1: 'Pro' }
@@ -53,6 +54,7 @@ export const COURSES: Record<CourseCode, Course> = {
   ielts: build('ielts', 'IELTS', 'Words, question types and model answers for all four parts.', 'en-GB', ielts),
   toefl: build('toefl', 'TOEFL', 'Practice for the test format used since January 2026.', 'en-US', toefl),
   us: build('us', 'American English', 'The words, sounds and small talk of the United States.', 'en-US', us),
+  uk: build('uk', 'British English', 'The words, sounds and small talk of the United Kingdom.', 'en-GB', uk),
   work: build('work', 'Business and profession', 'Emails, meetings, interviews and deals.', 'en-GB', work),
 }
 export const CODES = Object.keys(COURSES) as CourseCode[]

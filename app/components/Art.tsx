@@ -38,6 +38,14 @@ const SCENES: Record<CourseCode, ReactNode> = {
     <path d="M-100 52h312v80h-312z" fill={MID} /><path d="M50 52h8l46 80H4z" fill={INK} />
     <path d="M53.4 55h1.200l.6 5h-2.400zM52.4 63h3.200l1 8h-5.200zM51 75h6l1.5 12h-9z" fill={WHITE} />
   </>,
+  // A row of brick houses after the rain.
+  uk: <>
+    <path d="M-100 78h312v60h-312z" fill={INK} />
+    {range(-5, 9).map((i) => { const x = i * 27, body = [DEEP, PALE, MID][((i % 3) + 3) % 3]; return <g key={i}>
+      <path d={`M${x + 18} 26h6v16h-6z`} fill={INK} /><path d={`M${x} 44 13.5 28 27 44z`.replace('13.5 28 27 44', `${x + 13.5} 28 ${x + 27} 44`)} fill={INK} />
+      <path d={`M${x} 44h27v35h-27z`} fill={body} /><path d={`M${x + 4} 49h7v8h-7zM${x + 16} 49h7v8h-7zM${x + 15} 63h8v8h-8z`} fill={WHITE} /><path d={`M${x + 4} 62h8v17h-8z`} fill={INK} /></g> })}
+    <path d="M30 24a8 8 0 0 1 2-15.5 11 11 0 0 1 21-1A8.5 8.5 0 0 1 54 24z" fill={WHITE} />
+  </>,
   // A city of offices.
   work: <>
     <circle cx="80" cy="22" r="10" fill={WHITE} />

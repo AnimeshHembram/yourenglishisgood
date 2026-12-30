@@ -1,6 +1,6 @@
 # Editing lessons and practice tests
 
-Practice tests are in `app/content/mocks.ts`, explained at the end of this page. Each course is one file in `app/content/`: `pro.txt`, `ielts.txt`, `toefl.txt`, `us.txt`, `work.txt`. Any text editor works; save as UTF-8.
+Practice tests are in `app/content/mocks.ts`, explained at the end of this page. Each course is one file in `app/content/`: `pro.txt`, `ielts.txt`, `toefl.txt`, `us.txt`, `uk.txt`, `work.txt`. Any text editor works; save as UTF-8.
 
 | Line starts with | Meaning |
 |---|---|

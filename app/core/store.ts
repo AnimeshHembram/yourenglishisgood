@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { CODES } from '../content'
+import { CODES, COURSES } from '../content'
 import { desktop } from './device'
 import { review, type Card } from './srs'
 import type { Course, CourseCode, Item, Lesson, Skill, Unit } from './types'
@@ -79,10 +79,16 @@ export function isState(x: unknown): x is State {
   const s = x as State
   return !!s && s.v === 1 && !!s.courses && typeof s.courses === 'object' && !!s.days && typeof s.days === 'object' && !!s.settings && typeof s.settings === 'object' && Array.isArray(s.log)
 }
+/** Units are added to levels now and then. Someone who passed a level's test before keeps the level, and finds the new units open. */
+export function catchUp(c: Course, l: CourseState): CourseState {
+  if (!c.inOrder) return l
+  const missing = c.units.filter((u) => u.lessons[0].kind === 'exam' && unitDone(l, u)).flatMap((x) => c.units.filter((u) => u.section === x.section && !unitDone(l, u))).map((u) => u.id)
+  return missing.length ? { ...l, placed: [...l.placed, ...missing] } : l
+}
 function merge(s: State): State {
   const b = blank()
   const courses: State['courses'] = {}
-  for (const k of CODES) if (s.courses[k]) courses[k] = { ...blankCourse(), ...s.courses[k] }
+  for (const k of CODES) if (s.courses[k]) courses[k] = catchUp(COURSES[k], { ...blankCourse(), ...s.courses[k] })
   return compact({
     ...b, ...s, courses,
     course: s.course && CODES.includes(s.course) ? s.course : undefined,
@@ -261,6 +267,15 @@ export function dayTotals(log: Entry[], day: string): (GameTotal & { kind: Entry
     m.set(k, g)
   }
   return [...m.values()].sort((a, b) => b.seconds - a.seconds)
+}
+/** The basic report: the last seven days in all courses. */
+export function weekReport(s: State, today = new Date()) {
+  const days = Array.from({ length: 7 }, (_, i) => dayBefore(today, 6 - i)).map((date) => ({ date, answers: s.days[dayKey(date)] ?? 0 }))
+  const from = dayKey(days[0].date), log = s.log.filter((e) => e.day >= from && e.day <= dayKey(today))
+  return {
+    days, active: days.filter((d) => d.answers).length, answers: days.reduce((n, d) => n + d.answers, 0), seconds: log.reduce((n, e) => n + e.seconds, 0),
+    lessons: log.filter((e) => e.kind === 'lesson' && e.done).length, games: log.filter((e) => e.kind === 'game' && e.done).length,
+  }
 }
 export const minutes = (sec: number) => (sec < 60 ? 'under a minute' : sec < 5400 ? `${Math.round(sec / 60)} min` : `${(sec / 3600).toFixed(1)} hours`)
 

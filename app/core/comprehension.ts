@@ -26,7 +26,7 @@ for (const block of text.split(/^== /m).slice(1)) {
   PARAGRAPHS[level.trim()] = lines.filter((l) => l.includes(' = ')).map((l) => { const at = l.indexOf(' = '); return { title: l.slice(0, at).trim(), text: l.slice(at + 3).trim() } }).sort((a, b) => count(a.text) - count(b.text))
 }
 /** Where the other courses begin, and the level their second half moves to. */
-const COURSE_LEVELS: Record<string, [string, string]> = { ielts: ['B2', 'C1'], toefl: ['B2', 'C1'], us: ['B1', 'B2'], work: ['B2', 'C1'] }
+const COURSE_LEVELS: Record<string, [string, string]> = { ielts: ['B2', 'C1'], toefl: ['B2', 'C1'], us: ['B1', 'B2'], uk: ['B1', 'B2'], work: ['B2', 'C1'] }
 /** The learner's level, and how far through it they are, from 0 to 1. */
 export function stage(course: Course, l: CourseState): { level: string; far: number } {
   const units = course.units.filter((u) => u.items.length)

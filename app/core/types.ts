@@ -1,4 +1,4 @@
-export type CourseCode = 'pro' | 'ielts' | 'toefl' | 'us' | 'work'
+export type CourseCode = 'pro' | 'ielts' | 'toefl' | 'us' | 'uk' | 'work'
 export type Skill = 'reading' | 'writing' | 'listening' | 'speaking' | 'vocabulary' | 'grammar'
 
 /** Anything a learner can study and revise: a letter, a word or a sentence. */

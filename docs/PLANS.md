@@ -15,15 +15,15 @@ Changing a word in the table never changes a lock, and changing a lock never cha
 
 | Row | What works today | What Plus still needs |
 |---|---|---|
-| Personal learning roadmap | A level test and one fixed path | A path made for the person |
+| Personal learning roadmap | A level test and a roadmap of every stage, the same for everyone | A path made for the person |
 | Smart revision system | Spaced review and a mistakes game | Advanced revision |
-| Progress reports | Six skill scores and totals | Detailed reports |
+| Progress reports | The last seven days, six skill scores and totals | Detailed reports |
 | IELTS and TOEFL preparation | 21 units and 5 practice tests, all free | A lock that leaves the introductory part open |
 | Career English toolkit | 12 units and 1 interview practice, all free | The same kind of lock |
 | Advanced mock tests and analytics | The tests, with the last score kept | Analytics, and a lock for some of the tests |
 | Speaking and conversation practice | Recording and comparing, and conversations with choices | Advanced practice |
 
-Always free, by decision: every level of Scratch to Pro, American English, grammar, vocabulary, games, the diary, the weather and wallpapers. A test checks this.
+Always free, by decision: every level of Scratch to Pro, American and British English, grammar, vocabulary, games, the diary, the weather and wallpapers. A test checks this.
 
 ## Choose what is free
 

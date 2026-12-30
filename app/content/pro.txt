@@ -1121,3 +1121,334 @@ Nouns carry the ideas in formal writing: people disagree becomes disagreement; p
 ? What does the story illustrate? = Rewards can have unintended results | Snakes are dangerous | Governments should breed cobras | Numbers always fall
 ? What does the writer say about the truth of the story? = It may not be true | It is well documented | It happened recently | It was proved false
 ? What does the last sentence suggest? = People will aim at the measure, not the goal | Numbers are more useful than snakes | Paying people never works | Rewards should be bigger
+
+== weather | A1 | The weather | Sunny | Say what it is like outside
++ sun = ☀️ the big bright star that gives us light
++ rain = 🌧️ water that falls from the sky
++ cloud = ☁️ a white or gray shape high in the sky
++ wind = 💨 air that moves outside ; say: WIND, like the start of window.
++ snow = ❄️ soft white ice that falls in winter
++ umbrella = ☂️ the thing you hold over your head to stay dry
++ wet = covered with water, not dry
++ outside = not in a building
+> It [is|are|has|does] raining now = Say that you can see water falling from the sky
+~ Now it is raining
+> It [rains|rain|raining|to rain] a lot in July = Say which month has the most wet days
+~ In July it rains a lot
+> What is the weather [like|look|how|as] today? = Ask if the day is sunny or cloudy
+> It is [too|two|to|many] hot to walk = Say you will not go on foot because of the heat
+> Take an umbrella [with|from|of|by] you = Tell a friend to carry something for the rain
+! It is for the weather
+Start with it: It is hot. It is cold. It is sunny. It is raining.
+Do not say "The weather is raining" or "Is raining".
+Add -y to make many weather words: sun, sunny. Rain, rainy. Cloud, cloudy. Wind, windy.
+@ Before a walk
+- Let's go to the park!
+* Is it cold outside? | Is cold outside? | It cold is outside? = Ask about the temperature
+- A little, and it's windy.
+* OK, I'll wear my new shirt and shoes. | OK, I wear will my shirt. | OK, I am wear my shoes. = Say what you will put on
+- Good. Take an umbrella too.
+* Why? Is it raining? | Why? Does it raining? | Why? Is rain it? = Ask if there is rain
+
+== calendar | A1 | Days, months and birthdays | Monday | Say when things happen
++ day = 24 hours
++ month = 📅 about 30 days ; There are twelve in a year.
++ year = 365 days
++ birthday = 🎂 the date when you were born, every time it comes again
++ tonight = this evening, after it gets dark
++ next = coming after this one
++ often = many times
++ sometimes = now and then, not always
+> My birthday is [in|on|at|to] May = Say the month when you were born
+> The party is [on|in|at|of] Friday = Say which day people will dance and eat together
+> There are twelve [months|month|month's|monthly] in a year = Say how long it is from January to January
+~ In a year there are twelve months
+> When [is|are|does|do] your birthday? = Ask someone for the date they were born
+> See you [next|near|after|then] week! = Say goodbye until seven days from now
+! Months and days
+Days and months start with a capital letter: Monday, June.
+The days are Monday, Tuesday, Wednesday, Thursday, Friday, Saturday and Sunday.
+We write 5 May but we say "the fifth of May" or "May fifth".
+# Lina's birthday
+- Lina's birthday is on 12 March. This year it is a Friday.
+- She works on Friday, so the party is on Saturday.
+- Ten friends are coming. Her brother is making the food.
+- The party starts at six and ends at eleven.
+? When is the party? = On Saturday | On Friday | On Sunday | On Monday
+? Why is it not on Friday? = Lina works | Her brother is sick | It is raining | The food is late
+? Who is making the food? = Her brother | Lina | Her friends | Her mother
+
+== body | A1 | My body | Hand | Name parts of the body and say what hurts
++ head = the part of you with your eyes, nose and mouth
++ hand = ✋ the part of you with five fingers
++ eye = 👁️ you see with this ; say: EYE, like the word I.
++ ear = 👂 you hear with this
++ mouth = 👄 you eat and speak with this
++ leg = 🦵 the long part of you that you stand on
++ foot = 🦶 the part inside your shoe ; Two of them are feet.
++ hair = it grows on top of you, and you can cut it
+> My leg [hurts|hurt|hurting|is hurt me] = Say there is pain below your body
+> She [has|have|is|does] brown eyes = Say what color a girl's eyes are
+> Wash your [hands|hand's|foots|handses] before dinner = Tell a child to get clean before eating
+~ Before dinner wash your hands
+> His hair is very [long|length|longs|tall] = Say he has not cut it for a year
+> Open [your|you|yours|you're] mouth, please = What a dentist asks you to do
+~ Please open your mouth
+! One foot, two feet
+Most words add -s for more than one: hand, hands. Eye, eyes.
+A few change: foot, feet. Tooth, teeth. Man, men. Woman, women. Child, children.
+Hair has no -s when we mean all of it: Her hair is black.
+@ At the doctor's
+- Hello. What's the problem?
+* My ear hurts. | My ear hurt me is. | I am ear hurt. = Say you have pain in your ear
+- Which ear? Left or right?
+* The left one. | The left once. | Left it is one. = Say it is not the right ear
+- Does your head hurt too?
+* No, it doesn't. | No, it don't. | No, it hurts not me. = Say your head is fine
+
+== celebrate | A2 | Parties and celebrations | Congratulations | Invite, thank and celebrate
++ gift = 🎁 something you give a person on a special day
++ guest = a person you invite to your home or party
++ wedding = 💒 the day two people get married
++ candle = 🕯️ a stick of wax that burns and gives light
++ decorate = to make a room look pretty
++ celebrate = to do something fun because it is a special day ; say: SEL-uh-brate
++ congratulations = 🎉 what you say when something good happens to someone
++ tradition = something people have done the same way for many years
+> Thank you for [coming|come|to come|came] to my party = Be polite to someone who visited on your special day
+> We [are going to|going to|are go to|will to] get married in June = Tell people about your plan for the summer
+~ In June we are going to get married
+> [Would|Do|Are|Will to] you like to dance? = Invite someone to move to the music
+> I gave [her|she|hers|to her] a book for her birthday = Say what present a woman got from you
+~ For her birthday I gave her a book
+> Everybody [was|were|are|be] very happy = Describe the mood of all the people at a party
+! Giving something to someone
+There are two ways: I gave her a book. I gave a book to her.
+Do not mix them: "I gave to her a book" is wrong.
+The same works for send, show, tell, bring and buy. With buy, use for: I bought a cake for him.
+Everybody, somebody and nobody take he and she forms: Everybody is here.
+@ An invitation
+- We're having a party on Saturday. Can you come?
+* I'd love to! What time does it start? | I love to! What time it starts? | I'd love! When starts? = Accept with joy and ask about the time
+- At seven. My sister just got a new job.
+* That's great! Should I bring anything? | That's great! I should bring anything? | Great! Do I bring thing? = Offer to help
+- Just yourself.
+* OK, see you on Saturday then. | OK, see you in Saturday then. | OK, I see you to Saturday. = Confirm the day
+
+== hobbies | A2 | Free time and hobbies | Hobby | Talk about what you enjoy and how often
++ hobby = something you do for fun in your free time
++ team = a group of people who play or work together
++ win = 🏆 to come first in a game
++ lose = to not win ; say: LOOZ. It has one o.
++ paint = 🎨 to make a picture with colors and a brush
++ collect = to find and keep many things of one kind
++ outdoors = in the open air, for example in a park
++ boring = not interesting at all
+> I'm interested [in|on|at|for] old cars = Say what kind of vehicle you like to learn about
+> She is good [at|in|on|for] painting = Say that a woman makes nice pictures
+> How [often|soon|many|long time] do you play? = Ask if someone plays every day or once a week
+> I used to [play|playing|played|plays] chess at school = Say what game you enjoyed long ago but not now
+~ At school I used to play chess
+> He'd rather [read|to read|reading|reads] than watch TV = Say that books are more fun for him
+! Like doing, would like to do
+After like, love, enjoy and hate use -ing: I enjoy swimming.
+After would like and want use to: I would like to swim today.
+Used to is for old habits: I used to play football. In a question: Did you use to play?
+# The Sunday club
+- Our photo club meets outdoors every second Sunday. We began with four people and now there are thirty.
+- You don't need an expensive camera. Half of us use a phone.
+- Each month we choose one picture, and the winner picks the next place to visit.
+- I used to think photos were boring. Now I wake up at five to catch the first light!
+? How often does the club meet? = Every two weeks | Every day | Every Sunday | Once a year
+? What does the winner do? = Chooses the next place | Gets a camera | Pays for lunch | Leaves the club
+? What did the writer think before? = Photos were not interesting | Phones were too expensive | Five was too late | The club was too big
+
+== repairs | A2 | Problems at home | Broken | Explain what is wrong and get it fixed
++ broken = not working, or in pieces
++ fix = 🔧 to make something work again
++ leak = water coming out where it should not
++ neighbor = a person who lives next to you ; say: NAY-ber. British: neighbour.
++ rent = the money you pay every month to live in someone's house
++ noisy = too loud
++ key = 🔑 the small thing that opens a lock
++ upstairs = on a higher floor of the house
+> The light [doesn't|don't|isn't|not] work = Say it stays dark when you press the switch
+> There is [something|anything|some|any thing] wrong with the door = Say the door has a problem
+> Could you [send|to send|sending|sent] someone today? = Ask politely for a person to come and help
+> The kitchen [needs|need|is need|needing] cleaning = Say it is dirty in the place where you cook
+> I've [lost|lose|losed|losing] my keys = Say why you can't get into your home
+! Something, anything, nothing
+Use something in positive sentences: There is something under the bed.
+Use anything in questions and negatives: Is there anything here? There isn't anything here.
+Nothing is already negative: There is nothing here. Do not say "There isn't nothing".
+@ Calling the owner
+- Hello, how can I help?
+* Hi, there's a leak in the bathroom. | Hi, there have a leak in bathroom. | Hi, bathroom is leak. = Say where water is coming out
+- Oh no. When did it start?
+* It started last night. | It has started last night. | It start last night. = Say it began yesterday evening
+- I can send someone at four. Will you be home?
+* Yes, I'll be here all afternoon. | Yes, I be here all afternoon. | Yes, I'm here will. = Say you will not go out
+
+== banking | B1 | Money and the bank | Account | Manage an account and avoid tricks
++ account = the arrangement that lets a bank keep your money
++ savings = money you have kept and not spent
++ borrow = to take something that you will give back later
++ owe = to have to give someone money ; say: OH
++ interest = the extra money you pay a bank for a loan
++ withdraw = to take cash out of a bank
++ fee = money you pay for a service
++ scam = a trick to steal people's money
+> I'd like to [open|do|put|start up] an account = Tell a bank clerk that you are a new customer
+> How much will I have to [pay|paying|paid|payment] each month? = Ask about the cost of a loan
+> If I save a little every week, I [will have|have had|would had|having] enough by May = Say what will happen if you are careful with money
+> Never tell [anyone|someone's|no one|nobody] your password = Warn a friend to keep a secret
+> The money [was sent|was send|has send|is sending] yesterday = Say a payment left the bank one day ago
+~ Yesterday the money was sent
+! Borrow and lend
+You borrow from someone: I borrowed ten dollars from Ana.
+You lend to someone: Ana lent me ten dollars.
+Do not say "Can you borrow me a pen?" Say "Can you lend me a pen?" or "Can I borrow a pen?"
+# A message that was not from the bank
+- Last week I got a message saying my account would be closed within an hour unless I pressed a link.
+- The logo looked right, but the address had a spelling mistake, and my bank never writes at midnight.
+- I didn't press anything. Instead, I called the number printed on the back of my card.
+- The clerk told me that hundreds of customers had received the same message, and that a real bank never asks for a full password.
+? What did the message threaten? = Closing the account | Raising a fee | Calling the police | Selling the card
+? What first showed that it was false? = A mistake in the address | A missing logo | A strange voice | A phone call
+? How did the writer check? = By calling the number on the card | By pressing the link | By asking a friend | By writing back
+
+== films | B1 | Films, books and shows | Plot | Say what a story is about and why you liked it
++ plot = the main events of a story
++ character = a person in a book or film ; say: KAR-ik-ter
++ review = an article that says how good something is
++ recommend = to tell someone that something is good for them
++ scene = one part of a film, in one place ; say: SEEN
++ predictable = easy to guess before it happens
++ disappointed = sad because something was not as good as you hoped
++ be based on = to take the idea from a real event or a book
+> The film [is set|sets|is setting|has set] in Kerala = Say where the story happens
+> It's about a woman [who|which|whose|she] builds boats = Say what the main person in the story does
+> I was so [bored|boring|bore|bores] that I fell asleep = Say how a dull film made you feel
+> You should [watch|to watch|watching|watched] it with the sound on = Advise a friend how to enjoy a video
+> It's one of the best books I [have ever read|ever read had|am ever reading|have ever readed] = Praise a novel more than almost all others
+! Bored or boring?
+-ing describes the thing: The film is boring. The news is surprising.
+-ed describes how a person feels: I am bored. We were surprised.
+Tell a story's plot in the present: A boy finds a map and leaves home.
+Do not give away the ending unless you ask first: "Do you mind spoilers?"
+@ After the film
+- So, what did you think?
+* The acting was great, but the plot was predictable. | The acting was great, but the plot was predicted me. | Acting is good, plot I predict. = Praise the actors and say the story was easy to guess
+- Really? I didn't see the ending coming.
+* I guessed it when the brother disappeared. | I guess it when the brother was disappear. | I have guessed when disappeared brother. = Say at what moment you knew
+- Would you recommend it?
+* Yes, especially to people who like mysteries. | Yes, especially people which like mystery. | Yes, I recommend them mysteries like. = Say who would enjoy it
+
+== fitness | B1 | Sport and healthy habits | Exercise | Talk about habits, goals and progress
++ exercise = 🏃 activity that makes your body strong
++ habit = something you do regularly, often without thinking
++ stretch = to make your arms or legs as long as you can
++ injury = damage to the body, for example from sport
++ sweat = the water that comes out of your skin when you are hot ; say: SWET
++ balanced = with the right amount of each thing
++ warm up = to prepare your body with easy movements
++ keep up = to continue at the same good level
+> I've been [running|run|ran|to run] since January = Say what sport you began at the start of the year and still do
+~ Since January I've been running
+> The more you practice, the [easier|easy|easiest|more easy] it gets = Encourage someone who finds a new sport hard
+> I'm trying to cut [down on|off to|up of|out from] sugar = Say you want to eat fewer sweet things
+> You don't have to [be|being|been|are] fast to join us = Tell a slow runner that everyone is welcome
+~ To join us you don't have to be fast
+> I managed [to finish|finishing|finish|finished] the race = Say you got to the end although it was hard
+! How long?
+Use have been + -ing for something that began in the past and still continues: I've been swimming for two years.
+Use for with a length of time: for ten minutes. Use since with a starting point: since Monday.
+Do not say "I am swimming since two years".
+# Ten minutes is enough
+- When Omar's doctor told him to move more, he bought an expensive gym card and used it twice.
+- Then a colleague suggested something smaller: ten minutes of walking after lunch, every day, with no special clothes.
+- Because it was so easy, he had no excuse to skip it. After a month he was walking for half an hour without noticing.
+- He says the secret isn't effort. It's choosing a habit so small that you can do it on your worst day.
+? What went wrong with the gym? = He hardly ever went | It closed | He got an injury | It was too far
+? Why did the walks work? = They were easy to do | They were expensive | His doctor came too | He wore special clothes
+? What is his advice? = Start with something very small | Train hard every day | Buy good clothes | Exercise only when you feel well
+
+== cities | B2 | Life in the city | Commute | Weigh up city life and suggest changes
++ commute = to travel regularly between home and work
++ outskirts = the parts of a city that are farthest from the center
++ congestion = so much traffic that it hardly moves
++ infrastructure = the roads, power and water systems a place needs
++ affordable = cheap enough for most people
++ resident = a person who lives in a particular place
++ overcrowded = with more people than there is space for
++ sprawl = the uncontrolled spread of a city over the land around it
+> Rents have risen, [which|what|that|it] has forced families to move = Explain the result of more expensive housing
+> The city would be quieter if fewer people [drove|drive|will drive|driven] = Imagine streets with less traffic
+> The old factory [is being turned|is turning|has being turned|be turned] into flats = Say what builders are doing to an empty building
+> Not only [is|does|it is|has] the park free, but it is also safe at night = Praise a green space for two reasons
+> People tend [to move|moving|move|for moving] out once they have children = Describe a common pattern among young parents
+! Adding emphasis with not only
+After not only at the start, the verb comes before the subject: Not only is it cheap, but it is also fast.
+With other verbs, add do, does or did: Not only does it save money, but it also saves time.
+Which can refer to a whole idea: The bus was cancelled, which made me late. Use a comma before it.
+@ A public meeting
+- The council wants to close Mill Street to cars. What's your view?
+* I'm in favor, provided that buses can still use it. | I'm in favor, provided buses still using. | I favor it, if only buses can to use. = Support the plan with one condition
+- Shop owners fear they'll lose customers.
+* That's understandable, but studies elsewhere suggest the opposite. | It's understand, but studies suggest opposite. | That's understanding, but study says no. = Accept the worry, then answer it with evidence
+- So what would you suggest?
+* Why don't we try it for six months and measure the effect? | Why we don't try six months and measure? | Let's trying it and to measure the effect. = Propose a test period
+
+== justice | B2 | Law and fairness | Witness | Discuss rules, crimes and consequences
++ witness = a person who saw what happened
++ guilty = having done something against the law
++ suspect = a person the police believe may have done a crime
++ commit = to do something wrong or illegal
++ sentence = the punishment a judge gives
++ victim = a person who has been harmed by a crime
++ ban = to say officially that something is not allowed
++ get away with = to do something bad without being punished
+> He is believed [to have left|that he left|having left|to leaving] the country = Report what people think a wanted man did
+> She was accused [of|for|with|about] stealing data = Say what crime a worker was blamed for
+> The law should apply to everyone, [regardless|despite|although|unless] of income = Argue that rich and poor must be treated alike
+> By the time the police arrived, the thief [had gone|has gone|went|was go] = Say who was too late, and why
+> You can't be punished [unless|if|until when|except] there is proof = State a basic rule of a fair court
+! Reporting without saying who said it
+Use the passive with to: He is said to be rich. She is thought to have lied.
+Use to have + past participle when the event was earlier: They are believed to have escaped.
+News writers use this when a fact has not been proved. It is also why they write "the suspect", not "the criminal".
+# The empty chair
+- In a small town court, a man was accused of breaking a shop window. Three witnesses were sure they had recognized him.
+- His lawyer asked them to describe the man's jacket. One said green, one said brown, and one said he hadn't been wearing any.
+- She did not suggest they were lying. Instead, she explained that people who feel certain are often mistaken, especially at night.
+- The case was dropped the following week, when a camera across the road showed a branch falling in the wind.
+? What did the lawyer show? = That the witnesses' memories differed | That the witnesses were paid | That the window was old | That her client had moved
+? How did she explain the mistakes? = Certain people can still be wrong | The witnesses hated him | The street was empty | The jacket was stolen
+? What really broke the window? = A branch | The man | A camera | A witness
+
+== persuade | C1 | Persuasion and leadership | Compelling case | Win people over without pushing them
++ rapport = a relaxed relationship in which people understand each other ; say: ra-POR. The t is silent.
++ concede = to admit that the other side is right about something
++ rhetoric = language used to impress or influence people
++ pragmatic = dealing with a problem in a practical way
++ consensus = an opinion that everyone in a group accepts
++ credibility = the quality that makes people believe you
++ galvanize = to shock or excite people into taking action
++ win over = to gain the support of someone who disagreed
+> Were we [to delay|delaying|delays|delay], the costs would double = Warn formally about waiting too long
+> I take your [point|idea up|side view|word], but the figures tell another story = Accept an argument politely before disagreeing
+> Under no circumstances [should we|we should|should be we|we must] mislead our customers = Forbid something in the strongest formal way
+> It is high time we [listened|listen|will listen|have listened] to the people on the ground = Say that hearing from local staff is long overdue
+> What we need is not more data [but|than|and|rather] a decision = Contrast what is missing with what is not
+! Moving words for effect
+After a negative phrase at the start, put the verb before the subject: Never have I seen such care. Under no circumstances should you sign.
+Were we to... and Should you... are formal ways to say if: Should you need help, call me.
+It is high time is followed by a past form, though the meaning is present.
+Use one of these in a speech, not five. An effect repeated is an effect lost.
+@ Persuading the board
+- With respect, we tried something similar in 2019 and it failed.
+* You're right, and it's worth asking why it failed. | You're right, and it worths to ask why. | Right, but failing is past. = Concede the point and turn it into a question
+- The staff simply didn't want it.
+* Precisely, because nobody had consulted them beforehand. | Precisely, because nobody has consulted before them. | Precise, nobody were consulted. = Give the cause you see
+- And you think this time would be different?
+* I do, provided we involve them from the outset. | I do, provided to involve them at outset. | I am, if providing we involve. = Say yes, on one condition

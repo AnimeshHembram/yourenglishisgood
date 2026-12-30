@@ -32,6 +32,7 @@ export const FEATURES = {
   'course.ielts': course('IELTS course'),
   'course.toefl': course('TOEFL course'),
   'course.us': course('American English course'),
+  'course.uk': course('British English course'),
   'course.work': course('Business and profession course'),
 
   'level.A0': level('A0, letters'),

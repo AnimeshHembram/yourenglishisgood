@@ -16,15 +16,16 @@ import { canPlay, useVoices } from '../core/voice'
 import { lessonSession } from '../player/session'
 import { Notebook } from './Notebook'
 import { Progress } from './Progress'
+import { Roadmap } from './Roadmap'
 
-const PARTS: [string, string, IconName][] = [['', 'Lessons', 'learn'], ['notebook', 'Notebook', 'notebook'], ['progress', 'Progress', 'progress']]
+const PARTS: [string, string, IconName][] = [['', 'Lessons', 'learn'], ['roadmap', 'Roadmap', 'map'], ['notebook', 'Notebook', 'notebook'], ['progress', 'Progress', 'progress']]
 export function Learner(p: PageProps) {
   const part = PARTS.some(([id]) => id === p.sub) ? p.sub! : ''
   return (
     <div className="page learner">
       <TopBar title="Learner" />
       <div className="learn-parts" role="navigation" aria-label="Learner">{PARTS.map(([id, name, icon]) => <a key={id} href={`#/learn${id && `/${id}`}`} aria-current={part === id ? 'page' : undefined}><Icon name={icon} /><span>{name}</span></a>)}</div>
-      {part === 'notebook' ? <Notebook key={p.course.code} {...p} /> : part === 'progress' ? <Progress key={p.course.code} {...p} /> : <>
+      {part === 'roadmap' ? <Roadmap key={p.course.code} {...p} /> : part === 'notebook' ? <Notebook key={p.course.code} {...p} /> : part === 'progress' ? <Progress key={p.course.code} {...p} /> : <>
         <SoundNotice />
         <Today {...p} />
         <Path key={p.course.code} {...p} />

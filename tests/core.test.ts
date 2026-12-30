@@ -1,3 +1,5 @@
+import { roadmap, GOALS } from '../app/core/roadmap'
+import { catchUp, weekReport } from '../app/core/store'
 import { PLAN_TABLE } from '../app/content/plan-table'
 import { enter, leftFor } from '../app/core/access'
 import { checkKey, running } from '../app/core/licence'
@@ -390,7 +392,7 @@ describe('free and paid', () => {
   })
   it('never locks basic learning, games or small comforts', () => {
     for (const [id, f] of Object.entries(FEATURES) as [string, Feature][])
-      if (/^(level|game)\.|^course\.(pro|us)$|^(lessons|practice|games|diary|weather|wallpapers)$/.test(id)) expect(f.free, id).toBe(true)
+      if (/^(level|game)\.|^course\.(pro|us|uk)$|^(lessons|practice|games|diary|weather|wallpapers)$/.test(id)) expect(f.free, id).toBe(true)
   })
   it('shows the agreed table, and says what is not built', () => {
     expect(PLAN_TABLE.map((f) => [f.name, f.free, f.plus].join(' | '))).toEqual([
@@ -428,5 +430,35 @@ describe('free and paid', () => {
     const l = { id: 'a', name: 'b', until: '2027-01-31' }
     expect([running(l, '2027-01-31'), running(l, '2027-02-01'), running({ id: 'a', name: 'b' }, '2099-01-01'), running(undefined)]).toEqual([true, false, true, false])
     expect(lastDay(365, new Date(2026, 11, 30))).toBe('2027-12-30')
+  })
+})
+
+describe('roadmap and week', () => {
+  const pro = COURSES.pro
+  it('knows every stage and where the learner is', () => {
+    const start = roadmap(pro, blankCourse())
+    expect(start.stages.map((s) => s.id)).toEqual(['A0', 'A1', 'A2', 'B1', 'B2', 'C1'])
+    expect(start.stages.map((s) => s.state)).toEqual(['here', 'ahead', 'ahead', 'ahead', 'ahead', 'ahead'])
+    for (const s of start.stages) expect(GOALS[s.id]).toBeTruthy()
+    const l = { ...blankCourse(), placed: pro.units.filter((u) => u.section === 'A0').map((u) => u.id) }
+    const later = roadmap(pro, l)
+    expect(later.stages.slice(0, 2).map((s) => [s.state, s.lessonsLeft > 0])).toEqual([['done', false], ['here', true]])
+    expect(later.lessonsLeft).toBe(start.lessonsLeft - start.stages[0].lessonsLeft)
+    const all = roadmap(pro, { ...blankCourse(), placed: pro.units.map((u) => u.id) })
+    expect([all.next, all.lessonsLeft]).toEqual([undefined, 0])
+    for (const c of CODES) expect(roadmap(COURSES[c], blankCourse()).stages.filter((s) => s.state === 'here')).toHaveLength(1)
+  })
+  it('never sends someone back when units are added to a level they passed', () => {
+    const a1 = pro.units.filter((u) => u.section === 'A1'), a0 = pro.units.filter((u) => u.section === 'A0')
+    const before = { ...blankCourse(), placed: [...a0, ...a1].filter((u) => !['weather', 'calendar', 'body'].includes(u.id)).map((u) => u.id) }
+    expect(nextLesson(before, pro.units)!.unit.id).toBe('weather')
+    expect(nextLesson(catchUp(pro, before), pro.units)!.unit.section).toBe('A2')
+    const middle = { ...blankCourse(), placed: a0.map((u) => u.id) }
+    expect(catchUp(pro, middle)).toBe(middle)
+  })
+  it('adds up the last seven days only', () => {
+    const e = (day: string, kind: 'game' | 'lesson', done = true) => ({ id: Math.random(), day, course: 'pro' as const, kind, key: 'x', title: 'x', right: 1, total: 1, seconds: 60, done })
+    const w = weekReport({ ...blank(), days: { '2026-12-23': 9, '2026-12-24': 4, '2026-12-30': 6 }, log: [e('2026-12-23', 'game'), e('2026-12-24', 'lesson'), e('2026-12-30', 'game'), e('2026-12-30', 'lesson', false)] }, new Date(2026, 11, 30))
+    expect([w.days.length, w.active, w.answers, w.seconds, w.lessons, w.games]).toEqual([7, 2, 10, 180, 1, 1])
   })
 })
