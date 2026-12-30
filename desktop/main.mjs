@@ -48,7 +48,7 @@ function openWindow() {
   const seen = Number.isInteger(last.x) && screen.getAllDisplays().some(({ workArea: a }) => last.x < a.x + a.width - 100 && last.x + last.width > a.x + 100 && last.y >= a.y - 10 && last.y < a.y + a.height - 100)
   win = new BrowserWindow({
     width: last.width ?? 1200, height: last.height ?? 800, ...(seen && { x: last.x, y: last.y }),
-    minWidth: 420, minHeight: 560, show: false, backgroundColor: '#f3f4f6', autoHideMenuBar: true,
+    minWidth: 420, minHeight: 560, show: false, backgroundColor: '#dcdcd6', autoHideMenuBar: true,
     webPreferences: { preload: join(import.meta.dirname, 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false },
   })
   if (last.maximized) win.maximize()

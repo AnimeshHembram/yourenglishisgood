@@ -5,7 +5,7 @@ import { MOCKS } from '../app/content/mocks'
 import { checkDictation, checkOrder, checkTyped, isRight, sentencePoints, usesWord, normalize, pieces, rightAnswer, spokenParts, tokens } from '../app/core/check'
 import { canDictate, lessonSteps } from '../app/core/exercises'
 import { DAY, review } from '../app/core/srs'
-import { blankCourse, holdOf, SKILLS, skillScores, dayTotals, gameTotals, levelOf, compact, nextLesson, quests, blank, streak, unitOpen, type Entry } from '../app/core/store'
+import { settled, blankCourse, holdOf, SKILLS, skillScores, dayTotals, gameTotals, levelOf, compact, nextLesson, quests, blank, streak, unitOpen, type Entry } from '../app/core/store'
 import type { Exercise, Item } from '../app/core/types'
 import { games, reviewRound, skillRound } from '../app/core/games'
 
@@ -259,4 +259,13 @@ describe('review, skills and rounds', () => {
   it('gives every unit a Use it lesson just before its check', () => {
     for (const c of CODES) for (const u of COURSES[c].units) if (u.sentences.length) expect(u.lessons.at(-2)?.kind, u.id).toBe('use')
   })
+})
+
+it('moves settings to the main look once and keeps later choices', () => {
+  const b = blank().settings
+  expect([b.wall, b.theme]).toEqual(['hello', 'dark'])
+  const pick = (s: object) => { const x = settled(b, s); return [x.wall, x.theme] }
+  expect(pick({ wall: 'work', theme: 'system' })).toEqual(['hello', 'dark'])
+  expect(pick({ wall: 'dream', theme: 'light' })).toEqual(['dream', 'light'])
+  expect(pick({ wall: 'work', theme: 'system', look: b.look })).toEqual(['work', 'system'])
 })

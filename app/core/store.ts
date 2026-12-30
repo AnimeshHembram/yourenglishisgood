@@ -49,11 +49,22 @@ export interface State {
   tests: Record<string, { right: number; total: number }>
   /** Quests whose reward was collected, per day. */
   claimed: Record<string, string[]>
-  settings: { accent: Accent; rate: number; textSize: number; goal: number; theme: 'system' | 'light' | 'dark'; effects: boolean; buzz: boolean; hindi: boolean; /** The dashboard's wallpaper. */ wall: string }
+  settings: { accent: Accent; rate: number; textSize: number; goal: number; theme: 'system' | 'light' | 'dark'; effects: boolean; buzz: boolean; hindi: boolean; /** The dashboard's wallpaper. */ wall: string; /** Which main look these settings have seen. */ look: number }
 }
 export const NAME_LENGTH = 40
 const KEY = 'your-english-is-good'
-export const blank = (): State => ({ v: 1, name: '', courses: {}, days: {}, points: 0, log: [], past: [], tests: {}, claimed: {}, settings: { accent: 'auto', rate: 0.9, textSize: 1, goal: 20, theme: 'system', effects: true, buzz: true, hindi: true, wall: 'work' } })
+/** The main look: the hello wallpaper with dark cards. Raise the number when the main look changes. */
+const LOOK = 2
+/** Settings still on the first look move to the main one, once. Anything the learner picked since stays. */
+export function settled(b: State['settings'], s?: Partial<State['settings']>): State['settings'] {
+  const x = { ...b, ...s, look: LOOK }
+  if (s && s.look !== LOOK) {
+    if (!s.wall || s.wall === 'work') x.wall = b.wall
+    if (!s.theme || s.theme === 'system') x.theme = b.theme
+  }
+  return x
+}
+export const blank = (): State => ({ v: 1, name: '', courses: {}, days: {}, points: 0, log: [], past: [], tests: {}, claimed: {}, settings: { accent: 'auto', rate: 0.9, textSize: 1, goal: 20, theme: 'dark', effects: true, buzz: true, hindi: true, wall: 'hello', look: LOOK } })
 export const blankCourse = (): CourseState => ({ best: {}, placed: [], cards: {}, skills: {}, mistakes: [], mine: [] })
 
 export function isState(x: unknown): x is State {
@@ -74,7 +85,7 @@ function merge(s: State): State {
     tests: { ...Object.fromEntries(s.log.filter((e) => e?.key?.startsWith('test:')).map((e) => [e.key.slice(5), { right: e.right, total: e.total }])), ...s.tests },
     past: Array.isArray(s.past) ? s.past : [],
     log: s.log.filter((e) => e && CODES.includes(e.course) && typeof e.title === 'string'),
-    settings: { ...b.settings, ...s.settings },
+    settings: settled(b.settings, s.settings),
   })
 }
 /** Keep 45 days of detail and fold older rounds into totals, so saving stays quick on a phone after years of use. */
