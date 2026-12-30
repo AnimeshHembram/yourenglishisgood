@@ -72,8 +72,15 @@
 .rings li { display: grid; justify-items: center; align-content: start; }
 .ring { position: relative; display: grid; place-items: center; width: 3.5em; height: 3.5em; margin-bottom: 0.4em; }
 .ring svg:first-child { position: absolute; inset: 0; rotate: -90deg; fill: none; stroke: var(--rule); stroke-width: 5; }
-.ring .fill { stroke: var(--line); stroke-linecap: round; transition: stroke-dasharray 0.5s; }
+.ring .fill { stroke: var(--soft); stroke-linecap: round; transition: stroke-dasharray 0.5s; }
 .ring .icon { width: 1.35em; height: 1.35em; stroke-width: 1.8; }
+.lit.yellow { --glow: var(--sun); }
+.lit.green { --glow: var(--leaf); }
+.lit.blue { --glow: var(--line); }
+.lit circle { stroke: color-mix(in srgb, var(--glow) 32%, var(--surface)); transition: stroke 0.5s; }
+.lit .fill, .lit .on { stroke: var(--glow); }
+.lit .icon { color: var(--glow); }
+.lit.rgb .icon path { stroke: url(#rgb-icon); }
 .rings b { font-size: 0.92em; line-height: 1.5em; font-weight: 500; }
 .rings .collect { background: var(--line); color: var(--on-line); border-radius: 1em; padding: 0 0.6em; font-size: 0.8em; line-height: 1.68em; font-weight: 700; white-space: nowrap; box-shadow: none; animation: none; }
 

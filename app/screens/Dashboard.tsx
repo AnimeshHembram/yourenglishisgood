@@ -139,21 +139,31 @@ function DiaryCard({ now }: { now: Date }) {
     </a>
   )
 }
-function Ring({ value, icon, children }: { value: number; icon: IconName; children: ReactNode }) {
+/* The games circle glows like a gaming keyboard: red, green and blue run into each other in small pieces. */
+const TURN = 48
+const glow = (hue: number) => `hsl(${hue} 88% 57%)`
+type Hue = 'yellow' | 'green' | 'blue' | 'rgb'
+/** Grey until a streak begins. Then the whole circle takes its colour, and the part that is done is bright. */
+function Ring({ value, icon, hue, children }: { value: number; icon: IconName; hue?: Hue; children: ReactNode }) {
   const v = Math.max(0, Math.min(1, value))
-  return <li><span className="ring"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" />{v > 0 && <circle className="fill" cx="30" cy="30" r="26" pathLength="100" strokeDasharray={`${v * 100} 100`} />}</svg><Icon name={icon} /></span>{children}</li>
+  return <li><span className={hue ? `ring lit ${hue}` : 'ring'}><svg viewBox="0 0 60 60" aria-hidden="true">
+    {hue === 'rgb' ? <>
+      <defs><linearGradient id="rgb-icon">{[0, 50, 130, 185, 220].map((hue, i) => <stop key={hue} offset={0.1 + i * 0.2} stopColor={glow(hue)} />)}</linearGradient></defs>
+      {Array.from({ length: TURN }, (_, i) => <circle key={i} cx="30" cy="30" r="26" pathLength={TURN} strokeDasharray={`1.1 ${TURN}`} transform={`rotate(${(i * 360) / TURN} 30 30)`} style={{ '--glow': glow((i * 360) / TURN) } as CSSProperties} className={i < v * TURN ? 'on' : undefined} />)}
+    </> : <><circle cx="30" cy="30" r="26" />{v > 0 && <circle className="fill" cx="30" cy="30" r="26" pathLength="100" strokeDasharray={`${v * 100} 100`} />}</>}
+  </svg><Icon name={icon} /></span>{children}</li>
 }
-const QUEST: Record<string, [IconName, string]> = { answers: ['check', 'Answers'], lesson: ['learn', 'Lesson'], games: ['games', 'Games'] }
+const QUEST: Record<string, [IconName, string, Hue]> = { answers: ['check', 'Answers', 'green'], lesson: ['learn', 'Lesson', 'blue'], games: ['games', 'Games', 'rgb'] }
 /** The level, and the three quests of the day. */
 function Rings() {
   const s = useStore()
-  const lv = levelOf(s.points)
+  const lv = levelOf(s.points), lit = streak(s.days) > 0
   return (
     <section className="widget rings" aria-label="Level and today's quests">
       <ul>
-        <Ring value={lv.into / lv.need} icon="star"><b>{Math.floor((lv.into / lv.need) * 100)}%</b><small>Level {lv.level}</small></Ring>
+        <Ring value={lv.into / lv.need} icon="star" hue={lit ? 'yellow' : undefined}><b>{Math.floor((lv.into / lv.need) * 100)}%</b><small>Level {lv.level}</small></Ring>
         {quests(s).map((q) => (
-          <Ring key={q.id} value={q.have / q.need} icon={q.claimed ? 'check' : QUEST[q.id][0]}>
+          <Ring key={q.id} value={q.have / q.need} icon={q.claimed ? 'check' : QUEST[q.id][0]} hue={lit ? QUEST[q.id][2] : undefined}>
             {q.have >= q.need && !q.claimed ? <button className="bare collect" aria-label={`Collect ${q.reward} XP: ${q.title}`} onClick={() => { claim(q.id); sfx.reward() }}>+{q.reward} XP</button> : <b>{q.claimed ? 'Done' : `${q.have}/${q.need}`}</b>}
             <small title={q.title}>{QUEST[q.id][1]}<span className="sr">: {q.title}</span></small>
           </Ring>
