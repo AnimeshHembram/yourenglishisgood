@@ -6,8 +6,9 @@ import { report, testReport } from '../app/core/report'
 import { choose, dueWeek, known, memory, smartSteps, type Choice } from '../app/core/revision'
 import { measure, talkAdvice } from '../app/core/talk'
 import { attemptOf } from '../app/screens/Test'
+import { notices } from '../app/core/notices'
 import { roadmap, GOALS } from '../app/core/roadmap'
-import { catchUp, weekReport } from '../app/core/store'
+import { catchUp, weekReport, type State } from '../app/core/store'
 import { PLAN_TABLE } from '../app/content/plan-table'
 import { enter, leftFor } from '../app/core/access'
 import { checkKey, running } from '../app/core/licence'
@@ -585,5 +586,38 @@ describe('secrets', () => {
     expect(files.filter((f) => /\.(pem|key|pfx|p12|jks|keystore)$|(^|\/)\.env|keys-sold/.test(f))).toEqual([])
     // Only the file is named, so the secret does not end up in a log.
     expect(files.filter((f) => !/\.(png|webp|woff2|ico)$/.test(f) && SECRET.test(readFileSync(f, 'utf8')))).toEqual([])
+  })
+})
+
+describe('notifications', () => {
+  const now = new Date(2026, 11, 30, 12), today = '2026-12-30', pro = COURSES.pro
+  const ids = (s: State, x = {}) => notices(s, pro, { now, ...x }).map((n) => n.id.split(':')[0])
+  const base = (): State => ({ ...blank(), course: 'pro', courses: { pro: blankCourse() } })
+  it('is empty for someone who has just begun', () => expect(ids(base())).toEqual([]))
+  it('warns about a streak only while it can be lost, and celebrates round numbers', () => {
+    expect(notices({ ...base(), days: { '2026-12-29': 4, '2026-12-28': 1 } }, pro, { now })[0].title).toBe('Keep your 2-day streak')
+    expect(ids({ ...base(), days: { [today]: 1, '2026-12-29': 4 } })).toEqual([])
+    expect(ids({ ...base(), days: { [today]: 1, '2026-12-29': 4, '2026-12-28': 1 } })).toEqual(['milestone'])
+  })
+  it('lists rewards until they are collected', () => {
+    const s = { ...base(), days: { [today]: 20 } }
+    expect(ids(s)).toEqual(['reward-answers'])
+    expect(ids({ ...s, claimed: { [today]: ['answers'] } })).toEqual([])
+  })
+  it('follows the plan, on its days and only for those who have it', () => {
+    const tasks = [0, 1].map(() => ({ kind: 'lesson' as const, minutes: 5, title: 'a', why: 'b' }))
+    const s: State = { ...base(), study: { pro: { days: [3], minutes: 20, target: '2027-01-02', today: { day: today, tasks } } } }
+    expect(notices(s, pro, { now }).map((n) => n.title)).toEqual(["2 tasks left in today's plan", '3 days until your date'])
+    expect(ids(s, { plan: false })).toEqual([])
+    expect(ids({ ...s, study: { pro: { days: [4], minutes: 20 } } })).toEqual([])
+    expect(notices({ ...s, study: { pro: { days: [3], minutes: 20 } } }, pro, { now })[0].title).toContain('ready')
+  })
+  it('counts what is due and what went wrong in this course', () => {
+    const l = blankCourse(), some = pro.units[8].items.slice(0, 6)
+    for (const i of some) l.cards[i.id] = { due: now.getTime() - 1, ivl: 1, reps: 1, ease: 2.5, lapses: 0 } as (typeof l.cards)[string]
+    l.mistakes = some.map((i) => ({ id: i.id, at: 1 }))
+    const list = notices({ ...base(), courses: { pro: l } }, pro, { now })
+    expect(list.map((n) => n.title)).toEqual(['6 words and sentences to review', '6 mistakes to fix'])
+    for (const n of list) expect(['home', 'learn', 'games']).toContain(n.to)
   })
 })

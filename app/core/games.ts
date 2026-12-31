@@ -27,9 +27,9 @@ export function skillRound(course: Course, l: CourseState, skill: Skill, sound: 
 }
 /** What is due today, oldest first, a comfortable number at a time. */
 export const REVIEW_SIZE = 15
-export function dueItems(course: Course, l: CourseState): Item[] {
+export function dueItems(course: Course, l: CourseState, now = Date.now()): Item[] {
   const all = allItems(course.code)
-  return dueIds(l).map((id) => all.get(id)).filter((x): x is Item => !!x)
+  return dueIds(l, now).map((id) => all.get(id)).filter((x): x is Item => !!x)
 }
 export function reviewRound(course: Course, due: Item[], sound: boolean) {
   return { title: 'Revision', game: 'revision', steps: mixed(due.slice(0, REVIEW_SIZE), Math.min(REVIEW_SIZE, due.length), sound, [...allItems(course.code).values()]) }

@@ -84,6 +84,10 @@ When Plus goes on sale, these tools need it, and so do the IELTS, TOEFL and busi
 
 A page for every day, opened from the dashboard. It saves while you write, suggests ideas and lets you practise words from your lessons. The diary stays on your device and in the backups you save yourself. It is not locked with a password.
 
+## Notifications
+
+On computers, a bell at the top right lists what needs you: a finished goal to collect, a streak you could lose, today's plan, words to review, mistakes to fix and a new version. Its number counts what you have not looked at. The bell shows only inside the app; it does not send Windows messages.
+
 ## Weather
 
 The streak card shows the real weather of the last seven days and the temperature now, once a city is chosen. It comes from [Open-Meteo](https://open-meteo.com/), which is free for apps that do not make money. Only the city is sent, never progress or the diary.

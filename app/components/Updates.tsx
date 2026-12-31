@@ -10,7 +10,9 @@ let later = false
 const subs = new Set<() => void>()
 const tell = () => subs.forEach((f) => f())
 updates?.watch((s) => { now = { ...s }; tell() })
-const useUpdate = () => useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f) }, () => now)
+export const INSTALL_NOW = desktop ? 'Restart now' : 'Update now'
+export const installUpdate = () => updates?.install()
+export const useUpdate = () => useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f) }, () => now)
 
 /** Shown on the main pages only, so it never interrupts a lesson or a test. */
 export function UpdateReady() {
@@ -20,7 +22,7 @@ export function UpdateReady() {
     <aside className="update" role="status">
       <Icon name="star" solid />
       <p><b>{s.version ? `Version ${s.version}` : 'A new version'} is ready.</b> Your progress stays as it is.</p>
-      <button className="primary" onClick={() => updates!.install()}>{desktop ? 'Restart now' : 'Update now'}</button>
+      <button className="primary" onClick={installUpdate}>{INSTALL_NOW}</button>
       <button onClick={() => { later = true; now = { ...now }; tell() }}>Later</button>
     </aside>
   )
@@ -41,7 +43,7 @@ export function AboutApp() {
     <section><h2>This app</h2>
       <p>Version {desktop?.version ?? __APP_VERSION__}. <span role="status">{text}</span></p>
       <div className="row start">{s.kind === 'ready'
-        ? <button className="primary" onClick={() => updates!.install()}>{desktop ? 'Restart now' : 'Update now'}</button>
+        ? <button className="primary" onClick={installUpdate}>{INSTALL_NOW}</button>
         : <button disabled={s.kind === 'checking' || s.kind === 'downloading'} onClick={() => updates!.check()}>Check for updates</button>}</div>
     </section>
   )

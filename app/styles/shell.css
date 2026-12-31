@@ -20,7 +20,7 @@ nav a .icon { width: 1.75rem; height: 1.75rem; }
 nav a:active .icon { scale: 0.88; }
 nav a[aria-current] { color: var(--line); background: color-mix(in srgb, var(--line) 13%, var(--surface)); }
 nav a[aria-current] .icon { animation: pop 0.3s; }
-.burger, nav .label { display: none; }
+.burger, nav .label, .bell { display: none; }
 .scrim { display: none; }
 
 .sheet { border: 0; padding: 0; margin: auto 0 0; width: 100%; max-width: none; max-height: 88dvh; background: var(--surface); color: var(--ink); border-radius: 24px 24px 0 0; animation: rise 0.25s cubic-bezier(0.25, 1.2, 0.5, 1); }
@@ -40,7 +40,7 @@ nav a[aria-current] .icon { animation: pop 0.3s; }
 .books button[aria-pressed='true'] small { color: inherit; }
 
 @media (min-width: 900px) {
-  .shell { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); min-height: 100dvh; }
+  .shell { position: relative; display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); min-height: 100dvh; }
   .shell > main { padding-bottom: 0; }
   .page { padding: 0 2.5rem 4rem; gap: 1.4rem; width: 100%; }
   .topbar { position: static; margin: 0; padding: 1.5rem 0 0; background: none; color: var(--ink); justify-content: flex-start; gap: 1.1rem; }
@@ -73,6 +73,22 @@ nav a[aria-current] .icon { animation: pop 0.3s; }
   nav dt, nav dd { padding: 0.25rem 0 0; border-bottom: 1px solid #e5e7eb; }
   nav dt { color: #6b7280; padding-right: 0.6rem; }
   nav dd { font-weight: 700; }
+
+  /* The bell sits in the corner of the page, clear of what is in the middle. */
+  .bell { display: block; position: absolute; z-index: 6; top: 1.25rem; right: 1.25rem; }
+  .bell > button { --up: 0px; position: relative; width: 2.9rem; height: 2.9rem; min-height: 0; padding: 0; border-radius: 50%; font-size: 1.3rem; background: var(--surface); color: var(--ink); border: 2px solid var(--rule); box-shadow: none; }
+  .bell > button:hover, .bell > button[aria-expanded='true'] { border-color: var(--line); color: var(--line); }
+  .bell-count { position: absolute; top: -0.35rem; right: -0.35rem; min-width: 1.4rem; padding: 0 0.3rem; border-radius: 1rem; background: #dc2626; color: #fff; font: 700 0.9rem/1.4rem var(--read); text-align: center; }
+  .bell > section { position: absolute; top: calc(100% + 0.6rem); right: 0; width: 22rem; max-width: calc(100vw - 7rem); max-height: min(32rem, calc(100dvh - 6rem)); overflow: auto; padding: 1rem; display: grid; gap: 0.6rem; background: var(--surface); color: var(--ink); border: 2px solid var(--rule); border-radius: 18px; box-shadow: 0 12px 34px rgb(10 16 30 / 0.28); animation: pop 0.15s; }
+  .bell h2 { font-size: 1.2rem; }
+  .bell ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+  .bell li > * { width: 100%; min-height: 48px; display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.6rem 0.7rem; border-radius: 12px; background: var(--ground); color: var(--ink); text-align: left; text-decoration: none; }
+  .bell li > :hover { background: color-mix(in srgb, var(--line) 14%, var(--surface)); }
+  .bell li .icon { flex: none; margin-top: 0.1rem; font-size: 1.25rem; color: var(--line); }
+  .bell li b, .bell li small { display: block; line-height: 1.35; }
+  .bell li small { font-weight: 500; color: color-mix(in srgb, var(--soft) 75%, var(--ink)); }
+  .is-new { display: inline-block; width: 0.55rem; height: 0.55rem; margin-left: 0.45rem; border-radius: 50%; background: #dc2626; }
+  .topbar { padding-right: max(0px, 2.4rem - max(0px, (100vw - 72.25rem) / 2)); }
 
   .sheet { margin: auto; width: 26rem; border-radius: 24px; animation: pop 0.2s; }
   .sheet > div { padding: 1.6rem; }
