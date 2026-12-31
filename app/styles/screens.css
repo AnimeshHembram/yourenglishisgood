@@ -225,7 +225,7 @@
   .dy-page h2 em { margin-left: 0.35rem; padding: 0 0.35rem; font-size: 0.85rem; }
   .dy-text { padding-left: 2.6rem; padding-right: 0.8rem; background-position: -0.8rem 0, 0 0.4rem; }
   .dy-page footer { padding-inline: 0.9rem; }
-  .dy-x { display: none; }
+  .dy-page header .round { width: 2.5rem; }
 }
 /* The ribbon that keeps the place. */
 .dy-ribbon { position: absolute; left: 2.2rem; bottom: -1.9rem; width: 1.1rem; height: 2.1rem; background: linear-gradient(#a3192f, #c92a42 45%); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%); }
@@ -238,6 +238,13 @@
 .dy-past li span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--soft); font-weight: 500; }
 .dy-done { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; }
 .dy-done button { flex: 0 1 16rem; }
+/* Closing by hand. The left page turns round the spine with the cover on its back. --turn is how far, from 0 to 180 degrees. */
+.dy-book { touch-action: pan-y pinch-zoom; perspective: 2400px; }
+.dy-help { user-select: none; -webkit-user-select: none; }
+.dy-tip, .dy-book .dy-lid { display: none; }
+.dy-closed .dy-shut.folded { animation: carry-shut 0.45s ease-out; }
+.dy-closed .folded .dy-cover { animation: none; }
+@keyframes carry-shut { from { translate: 50% 0; scale: 1.25; } to { translate: 0 0; scale: 1; } }
 /* The closed book: the pages, and the front cover that swings over them from the left. */
 .dy-closed { display: grid; justify-items: center; gap: 2.4rem; padding: 1.2rem 0 0.6rem; text-align: center; }
 .dy-closed .dy-shut { position: relative; width: min(21rem, 78vw); aspect-ratio: 3 / 4; perspective: 1800px; border-radius: 6px 16px 16px 6px; box-shadow: 0 20px 44px rgb(10 16 30 / 0.4); animation: carry-in 0.75s ease-in-out; }
@@ -268,6 +275,19 @@
   .dy-text { min-height: calc(var(--row) * 12 + 0.6rem); }
   .dy-ribbon { left: calc(50% - 0.55rem); }
   .dy-leaf { left: 50%; }
+  .dy-tip { display: inline; }
+  .dy-help { cursor: grab; }
+  .dy-book[data-fold] { background: linear-gradient(90deg, transparent 50%, #1e3f8f 50%); box-shadow: none; cursor: grabbing; user-select: none; -webkit-user-select: none; }
+  .dy-book[data-fold]::before { left: 50%; }
+  .dy-book[data-fold] .dy-spread { background: linear-gradient(90deg, transparent 50%, var(--paper) 50%); }
+  .dy-book[data-fold] .dy-spread::before { left: 50%; }
+  .dy-book[data-fold] .dy-help { cursor: grabbing; }
+  .dy-book[data-fold] :is(.dy-help, .dy-lid) { display: flex; transform-origin: 100% 50%; transform: rotateY(var(--turn, 0deg)); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .dy-book[data-fold] .dy-lid { position: absolute; inset: 0 50% 0 0; animation: none; }
+  .dy-book[data-fold] .dy-lid.inside { border-radius: 16px 0 0 16px; background: #1e3f8f; }
+  /* The outside of the cover looks the other way, so it is seen once the page is past the middle. */
+  .dy-book[data-fold] .dy-lid.dy-cover { inset: 0 0 0 50%; z-index: 3; transform-origin: 0 50%; transform: rotateY(calc(var(--turn, 0deg) - 180deg)); }
+  .dy-book[data-fold='falls'] :is(.dy-help, .dy-lid) { transition: transform 0.42s ease-in-out; }
 }
 
 /* Choosing a city */
