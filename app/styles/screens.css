@@ -176,32 +176,77 @@
 
 /* Diary: a ruled page, with ideas beside it */
 .dy h2 { font-size: 1.4rem; font-weight: 800; }
-.dy-page, .dy-help { min-width: 0; background: var(--surface); border: 2px solid var(--rule); border-radius: 18px; }
-.dy-page { overflow: hidden; }
-.dy-page header { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; padding: 0.8rem 1rem; border-bottom: 2px solid var(--rule); }
-.dy-page h2 { text-align: center; line-height: 1.2; }
-.dy-page h2 small { display: block; font-weight: 500; }
+/* The paper is light in both themes, only dimmer at night. Everything on it takes its colours from here. */
+.dy-book, .dy-past li button { --paper: #fbfaf5; --surface: var(--paper); --ground: #f1efe7; --ink: #1f2937; --soft: #565e6b; --rule: #dcdad0; --edge: #c5c3b8; --line: #1d4ed8; --on-line: #fff; --good: #0b6a40; --bad: #a11d35; --lines: #bfd0ee; --margin: #eda3ac; color-scheme: light; color: var(--ink); }
+:root[data-theme='dark'] :is(.dy-book, .dy-past li button) { --paper: #e9e6dc; --ground: #dfdbcf; --rule: #cbc7ba; --edge: #aca899; --soft: #4d5460; --lines: #a9bbdc; --margin: #d98f99; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) :is(.dy-book, .dy-past li button) { --paper: #e9e6dc; --ground: #dfdbcf; --rule: #cbc7ba; --edge: #aca899; --soft: #4d5460; --lines: #a9bbdc; --margin: #d98f99; } }
+/* The cover, seen around the pages, with its stitching. */
+.dy-book { position: relative; min-width: 0; padding: 0.8rem; border-radius: 16px; background: linear-gradient(100deg, rgb(255 255 255 / 0.1), transparent 30%, rgb(0 0 0 / 0.16)), #1e3f8f; box-shadow: 0 2px 0 #15306f, 0 18px 40px rgb(10 16 30 / 0.35); margin-bottom: 1.6rem; }
+.dy-book::before { content: ''; position: absolute; inset: 0.28rem; border: 1.5px dashed rgb(255 255 255 / 0.3); border-radius: 12px; pointer-events: none; }
+/* The edges of the pages underneath. */
+.dy-spread { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); padding: 0 6px 6px; border-radius: 6px; perspective: 2400px; background: repeating-linear-gradient(90deg, var(--paper) 0 1.5px, var(--edge) 1.5px 2.5px); }
+.dy-spread::before { content: ''; position: absolute; inset: auto 0 0; height: 6px; border-radius: 0 0 6px 6px; background: repeating-linear-gradient(0deg, var(--paper) 0 1.5px, var(--edge) 1.5px 2.5px); }
+.dy-page, .dy-help, .dy-leaf { position: relative; min-width: 0; background: url('../assets/paper-grain.webp') 0 0 / 300px, var(--paper); background-blend-mode: multiply; }
+.dy-page { display: flex; flex-direction: column; border-radius: 4px 4px 0 0; }
+.dy-help { border-radius: 0 0 4px 4px; border-top: 1px solid var(--edge); }
+.dy-page header { display: flex; align-items: center; gap: 0.6rem; padding: 0.9rem 1rem 0.7rem 1.2rem; border-bottom: 3px double var(--lines); }
+.dy-page h2 { flex: 1; min-width: 0; display: flex; align-items: center; gap: 0.7rem; line-height: 1.15; }
+.dy-page h2 b { font-size: 3.2rem; line-height: 0.9; color: var(--line); }
+.dy-page h2 small { display: block; font-weight: 500; font-size: 1.05rem; color: var(--soft); }
+.dy-page h2 em { display: inline-block; margin-left: 0.5rem; padding: 0 0.5rem; border-radius: 6px; background: var(--line); color: var(--on-line); font-style: normal; font-size: 0.95rem; line-height: 1.5; vertical-align: 0.15em; }
+.dy-page header .round { --up: 0px; background: none; border: 0; box-shadow: none; color: var(--ink); }
+.dy-page header .round:not(:disabled):hover { background: var(--ground); }
 .dy-back .icon { rotate: 90deg; }
 .dy-next .icon { rotate: -90deg; }
-.dy-text { --row: 2.3rem; display: block; width: 100%; min-height: calc(var(--row) * 10 + 0.6rem); padding: 0.6rem 1.2rem 0 3.4rem; border: 0; border-radius: 0; outline: 0; resize: none; overflow: hidden; color: inherit; font: 400 1.45rem/var(--row) var(--read);
-  background: linear-gradient(90deg, transparent 2.5rem, color-mix(in srgb, var(--line) 55%, transparent) 2.5rem calc(2.5rem + 2px), transparent calc(2.5rem + 2px)), repeating-linear-gradient(transparent 0 calc(var(--row) - 1px), var(--rule) calc(var(--row) - 1px) var(--row)) 0 0.35rem, var(--surface); }
+.dy-text { --row: 2.3rem; flex: 1 0 auto; display: block; width: 100%; min-height: calc(var(--row) * 10 + 0.6rem); padding: 0.6rem 1.2rem 0 3.4rem; border: 0; border-radius: 0; outline: 0; resize: none; overflow: hidden; color: #1e3a8a; font: 400 1.45rem/var(--row) var(--read);
+  background: linear-gradient(90deg, transparent 2.6rem, var(--margin) 2.6rem calc(2.6rem + 1.5px), transparent calc(2.6rem + 1.5px)), repeating-linear-gradient(transparent 0 calc(var(--row) - 1px), var(--lines) calc(var(--row) - 1px) var(--row)) 0 0.4rem; }
 .dy-text::placeholder { color: var(--soft); opacity: 1; }
-.dy-page:focus-within { border-color: var(--line); }
-.dy-page footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 52px; padding: 0.3rem 1.2rem; border-top: 2px solid var(--rule); color: var(--soft); }
-.dy-help { padding: 1rem 1.2rem 1.2rem; display: grid; gap: 0.7rem; align-content: start; justify-items: start; }
-.dy-help > p.english { font-size: 1.3rem; line-height: 1.35; }
-.dy-help ul { display: grid; gap: 0.6rem; }
-.dy-help li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 0.7rem; align-items: center; }
+.dy-page:focus-within h2 b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.12em; }
+.dy-page footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 52px; padding: 0.3rem 1.2rem; border-top: 1px solid var(--lines); color: var(--soft); }
+.dy-help { padding: 1.4rem 1.4rem 1.2rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+.dy-help .quiet { margin-top: auto; padding-top: 0.8rem; font-size: 0.95rem; color: var(--soft); }
+/* The idea is a yellow note stuck on the page. */
+.dy-note { align-self: center; width: min(100%, 21rem); margin: 0.2rem 0 0.8rem; padding: 1.1rem 1.2rem 0.5rem; display: grid; gap: 0.4rem; justify-items: start; rotate: -1.6deg; background: linear-gradient(#f3df7c, #f9ea9b 1.6rem); color: #3a3105; box-shadow: 0 10px 14px -8px rgb(40 34 5 / 0.45); border-radius: 2px 2px 14px 3px; }
+.dy-note p { font-size: 1.35rem; line-height: 1.35; }
+.dy-note .link { min-height: 44px; color: #3a3105; }
+.dy-help ul { width: 100%; }
+.dy-help li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 0.7rem; align-items: center; padding: 0.45rem 0; border-bottom: 1px solid var(--lines); }
 .dy-help li b { font-size: 1.2rem; }
-.dy-help li small { grid-column: 2; }
+.dy-help li small { grid-column: 2; color: var(--soft); }
 .dy-help .done .icon, .dy-help .done b { color: var(--good); }
-.dy-past ul { display: grid; gap: 0.6rem; margin: 0.6rem 0; }
-.dy-past li button { width: 100%; display: grid; justify-items: start; text-align: left; padding: 0.6rem 1rem; }
+.dy-help .done b { text-decoration: line-through; text-decoration-thickness: 2px; }
+@media (max-width: 899px) { .dy-spread { overflow: clip; } }
+@media (max-width: 559px) {
+  .dy-book { margin-inline: -0.5rem; padding: 0.55rem; }
+  .dy-page header { gap: 0; padding: 0.7rem 0.3rem 0.6rem 0.9rem; }
+  .dy-page h2 { gap: 0.55rem; font-size: 1.25rem; }
+  .dy-page h2 b { font-size: 2.6rem; }
+  .dy-page h2 small { font-size: 0.95rem; }
+  .dy-page h2 em { margin-left: 0.35rem; padding: 0 0.35rem; font-size: 0.85rem; }
+  .dy-text { padding-left: 2.6rem; padding-right: 0.8rem; background-position: -0.8rem 0, 0 0.4rem; }
+  .dy-page footer { padding-inline: 0.9rem; }
+}
+/* The ribbon that keeps the place. */
+.dy-ribbon { position: absolute; left: 2.2rem; bottom: -1.9rem; width: 1.1rem; height: 2.1rem; background: linear-gradient(#a3192f, #c92a42 45%); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%); }
+/* A leaf turns over when the day changes. It is only there while it moves. */
+.dy-leaf { position: absolute; inset: 0 6px 6px; z-index: 2; visibility: hidden; pointer-events: none; transform-origin: 0 50%; background-image: repeating-linear-gradient(transparent 0 calc(2.3rem - 1px), var(--lines) calc(2.3rem - 1px) 2.3rem); background-size: auto; animation: turn 0.62s cubic-bezier(0.45, 0.05, 0.35, 1); }
+.dy-leaf.back { animation-direction: reverse; }
+@keyframes turn { from { visibility: visible; transform: rotateY(0); filter: brightness(1); } 50% { filter: brightness(0.82); } to { visibility: visible; transform: rotateY(-180deg); filter: brightness(1); } }
+.dy-past ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 0.8rem; margin: 0.6rem 0; }
+.dy-past li button { width: 100%; height: 100%; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; text-align: left; padding: 0.6rem 1rem; }
 .dy-past li span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--soft); font-weight: 500; }
 .dy-done { justify-self: center; min-width: min(20rem, 100%); }
 @media (min-width: 900px) {
-  .dy { grid-template-columns: minmax(0, 1fr) 17rem; align-items: start; }
-  .dy > .topbar, .dy-past, .dy-done { grid-column: 1 / -1; }
+  /* On a wide screen the diary lies open: ideas on the left page, writing on the right. */
+  .dy-spread { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dy-help { order: -1; border: 0; border-radius: 4px 0 0 4px; padding: 1.8rem 2rem 1.3rem; }
+  .dy-page { border-radius: 0 4px 4px 0; }
+  .dy-help::after, .dy-page::before { content: ''; position: absolute; inset: 0 0 0 auto; width: 3.2rem; pointer-events: none; background: linear-gradient(270deg, rgb(50 42 20 / 0.32), rgb(50 42 20 / 0.08) 35%, transparent); }
+  .dy-page::before { inset: 0 auto 0 0; background: linear-gradient(90deg, rgb(50 42 20 / 0.32), rgb(50 42 20 / 0.08) 35%, transparent); }
+  .dy-page header { padding-left: 2rem; }
+  .dy-text { min-height: calc(var(--row) * 12 + 0.6rem); }
+  .dy-ribbon { left: calc(50% - 0.55rem); }
+  .dy-leaf { left: 50%; }
 }
 
 /* Choosing a city */

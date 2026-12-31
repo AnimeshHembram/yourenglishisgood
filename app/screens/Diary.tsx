@@ -25,12 +25,15 @@ export function Diary({ course, go }: PageProps) {
   const [idea, setIdea] = useState(() => new Date().getDate() - 1)
   const [words] = useState(() => sample(material(course, courseState(s)).words, 3))
   const [shown, setShown] = useState(10)
+  /** The leaf that is turning over right now. */
+  const [leaf, setLeaf] = useState<{ way: 'on' | 'back'; n: number }>()
   const [removing, setRemoving] = useState(false)
   const box = useRef<HTMLTextAreaElement>(null)
   const text = s.diary[day] ?? ''
-  const n = countWords(text), today = dayKey()
-  const move = (by: number) => { sfx.tap(); setDay(dayKey(dayBefore(dateOf(day), -by))) }
-  const open = (key: string) => { setDay(key); window.scrollTo(0, 0); box.current?.focus({ preventScroll: true }) }
+  const n = countWords(text), today = dayKey(), at = dateOf(day)
+  const turnTo = (key: string) => { if (key !== day) { setLeaf({ way: key > day ? 'on' : 'back', n: Date.now() }); setDay(key) } }
+  const move = (by: number) => { sfx.tap(); turnTo(dayKey(dayBefore(dateOf(day), -by))) }
+  const open = (key: string) => { turnTo(key); window.scrollTo(0, 0); box.current?.focus({ preventScroll: true }) }
   // The page grows with the writing.
   useLayoutEffect(() => { const b = box.current; if (b) { b.style.height = 'auto'; b.style.height = `${b.scrollHeight}px` } }, [text, day, s.settings.textSize])
   const pages = Object.keys(s.diary).filter((k) => k !== day).sort().reverse()
@@ -38,30 +41,38 @@ export function Diary({ course, go }: PageProps) {
   return (
     <div className="page dy">
       <TopBar title="Diary" />
-      <section className="dy-page" aria-label={long(day)}>
-        <header>
-          <button className="round dy-back" aria-label="Day before" onClick={() => move(-1)}><Icon name="down" /></button>
-          <h2 aria-live="polite">{day === today ? <>Today<small>{long(day)}</small></> : <>{long(day)}</>}</h2>
-          <button className="round dy-next" aria-label="Day after" disabled={day >= today} onClick={() => move(1)}><Icon name="down" /></button>
-        </header>
-        <textarea ref={box} className="dy-text" value={text} maxLength={DIARY_LENGTH} readOnly={!writing} onClick={() => { if (!writing) enter(['diary'], () => {}) }} lang="en" placeholder="Dear diary," aria-label={`Diary for ${long(day)}`} onChange={(e) => setDiary(day, e.target.value)} />
-        <footer>
-          <PlusMark needs={['diary']} />
-          <span role="status">{didSaveFail() ? 'Not saved: storage is full or blocked on this device.' : n ? `${n} ${n === 1 ? 'word' : 'words'}, saved` : 'Empty page'}</span>
-          {n > 0 && <button className="link" onClick={() => setRemoving(true)}>Delete page</button>}
-        </footer>
-      </section>
+      <div className="dy-book">
+        <div className="dy-spread">
+          <section className="dy-page" aria-label={long(day)}>
+            <header>
+              <h2 aria-live="polite"><b>{at.getDate()}</b><span>{at.toLocaleDateString('en-GB', { weekday: 'long' })}{day === today && <em>Today</em>}<small>{at.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}</small></span></h2>
+              <button className="round dy-back" aria-label="Day before" onClick={() => move(-1)}><Icon name="down" /></button>
+              <button className="round dy-next" aria-label="Day after" disabled={day >= today} onClick={() => move(1)}><Icon name="down" /></button>
+            </header>
+            <textarea ref={box} className="dy-text" value={text} maxLength={DIARY_LENGTH} readOnly={!writing} onClick={() => { if (!writing) enter(['diary'], () => {}) }} lang="en" placeholder="Dear diary," aria-label={`Diary for ${long(day)}`} onChange={(e) => setDiary(day, e.target.value)} />
+            <footer>
+              <PlusMark needs={['diary']} />
+              <span role="status">{didSaveFail() ? 'Not saved: storage is full or blocked on this device.' : n ? `${n} ${n === 1 ? 'word' : 'words'}, saved` : 'Empty page'}</span>
+              {n > 0 && <button className="link" onClick={() => setRemoving(true)}>Delete page</button>}
+            </footer>
+          </section>
 
-      <section className="dy-help">
-        <h2>Need an idea?</h2>
-        <p className="english">{PROMPTS[idea % PROMPTS.length]}</p>
-        <button onClick={() => { sfx.tap(); setIdea(idea + 1) }}>Another idea</button>
-        {words.length > 0 && <>
-          <h2>Try to use</h2>
-          <ul>{words.map((w) => { const ok = !!text && usesWord(text, w.s); return <li key={w.id} className={ok ? 'done' : ''}><Icon name={ok ? 'check' : 'write'} /><b className="english">{w.s}</b><small className="english">{w.en}</small>{ok && <span className="sr">, used</span>}</li> })}</ul>
-        </>}
-        <p className="quiet">Your diary stays on this device. It is not locked, so anyone who uses this device can open it.</p>
-      </section>
+          <section className="dy-help">
+            <div className="dy-note">
+              <h2>Need an idea?</h2>
+              <p className="english">{PROMPTS[idea % PROMPTS.length]}</p>
+              <button className="link" onClick={() => { sfx.tap(); setIdea(idea + 1) }}>Another idea</button>
+            </div>
+            {words.length > 0 && <>
+              <h2>Try to use</h2>
+              <ul>{words.map((w) => { const ok = !!text && usesWord(text, w.s); return <li key={w.id} className={ok ? 'done' : ''}><Icon name={ok ? 'check' : 'write'} /><b className="english">{w.s}</b><small className="english">{w.en}</small>{ok && <span className="sr">, used</span>}</li> })}</ul>
+            </>}
+            <p className="quiet">Your diary stays on this device. It is not locked, so anyone who uses this device can open it.</p>
+          </section>
+          {leaf && <i key={leaf.n} className={`dy-leaf ${leaf.way}`} aria-hidden="true" onAnimationEnd={() => setLeaf(undefined)} />}
+        </div>
+        <i className="dy-ribbon" aria-hidden="true" />
+      </div>
 
       {pages.length > 0 && <section className="dy-past">
         <h2>Other pages</h2>

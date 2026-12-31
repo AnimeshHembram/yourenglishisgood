@@ -82,7 +82,7 @@ When Plus goes on sale, these tools need it, and so do the IELTS, TOEFL and busi
 
 ## Diary
 
-A page for every day, opened from the dashboard. It saves while you write, suggests ideas and lets you practise words from your lessons. The diary stays on your device and in the backups you save yourself. It is not locked with a password.
+An open paper diary with a page for every day, opened from the dashboard. Pages turn when you change the day. It saves while you write, suggests ideas and lets you practise words from your lessons. The diary stays on your device and in the backups you save yourself. It is not locked with a password.
 
 ## Notifications
 
