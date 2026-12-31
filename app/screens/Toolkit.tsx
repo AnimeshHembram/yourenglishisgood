@@ -8,7 +8,7 @@ import { sfx } from '../core/effects'
 export function Toolkit() {
   const [open, setOpen] = useState<Tool>()
   const pick = (t?: Tool) => { setOpen(t); window.scrollTo(0, 0) }
-  return <section className="tool" aria-label="Career toolkit">{open ? <button className="link back-to" onClick={() => pick()}>‹ Career toolkit</button> : <BackTo to="learn" name="Lessons" />}<h1>{open ? open.title : 'Career toolkit'}</h1>
+  return <section className="tool" aria-label="Career toolkit">{open ? <button className="link back-to" onClick={() => pick()}>‹ Career toolkit</button> : <BackTo to="learn" name="Lessons" />}<h2 className="tool-name">{open ? open.title : 'Career toolkit'}</h2>
     <PlusOnly need="plus.toolkit" about="Twelve texts you need at work, from a cover letter to a polite reminder. Fill in the gaps, copy the result and send it.">
       {open ? <Fill key={open.id} tool={open} /> : <>
         <p className="quiet">Choose a text, fill in the gaps and copy it. What you type stays on this device.</p>

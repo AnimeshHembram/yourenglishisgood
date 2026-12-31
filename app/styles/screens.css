@@ -280,7 +280,7 @@ a.button:active { transform: translateY(var(--up)); box-shadow: none; }
 
 /* Plus tools */
 .tool { width: 100%; max-width: 46rem; margin: 0 auto; padding-top: 0.8rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-.tool h1 { font-size: 1.8rem; line-height: 1.2; }
+.tool-name { font-size: 1.8rem; line-height: 1.2; }
 .back-to { justify-self: start; min-height: 44px; display: inline-flex; align-items: center; color: var(--line); font-weight: 700; text-decoration: none; }
 .panel, .my-plan, .plus-only { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.8rem; padding: 1rem 1.2rem; background: var(--surface); border: 2px solid var(--rule); border-radius: 18px; }
 .panel h2, .my-plan h2 { font-size: 1.2rem; line-height: 1.3; }

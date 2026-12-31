@@ -14,7 +14,7 @@ function Change({ now, before, unit = '' }: { now?: number; before?: number; uni
   return <span className={by > 0 ? 'chg up' : 'chg down'}>{by > 0 ? '▲' : '▼'} {Math.abs(by)}{unit}<span className="sr"> {by > 0 ? 'more' : 'less'} than before</span></span>
 }
 export function Report(p: PageProps) {
-  return <section className="tool" aria-label="Detailed report"><BackTo to="learn/progress" name="Progress" /><h1>Detailed report</h1>
+  return <section className="tool" aria-label="Detailed report"><BackTo to="learn/progress" name="Progress" /><h2 className="tool-name">Detailed report</h2>
     <PlusOnly need="plus.report" about="Compare this week or month with the one before, see every skill over time, where your hours go and what your practice tests say about you."><Inner {...p} /></PlusOnly></section>
 }
 function Inner({ course }: PageProps) {

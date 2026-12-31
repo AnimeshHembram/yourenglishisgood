@@ -10,7 +10,7 @@ const FROM: [From, string, string][] = [['fading', 'Fading', 'Before you forget 
 const STYLE: [Style, string][] = [['mixed', 'Fits your memory'], ['choose', 'Choose answers'], ['recall', 'Type and build'], ['listen', 'Listen and write']]
 
 export function Revision(p: PageProps) {
-  return <section className="tool" aria-label="Smart revision"><BackTo to="learn" name="Lessons" /><h1>Smart revision</h1>
+  return <section className="tool" aria-label="Smart revision"><BackTo to="learn" name="Lessons" /><h2 className="tool-name">Smart revision</h2>
     <PlusOnly need="plus.revision" about="See which words are fading, what comes back this week and what you forget most. Then build a round from exactly those."><Inner {...p} /></PlusOnly></section>
 }
 function Inner({ course, start }: PageProps) {

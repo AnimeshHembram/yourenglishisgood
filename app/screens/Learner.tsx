@@ -27,7 +27,7 @@ const PARTS: [string, string, IconName][] = [['', 'Lessons', 'learn'], ['roadmap
 /** The larger tools have a page of their own, without the tabs. */
 const TOOLS = { revision: Revision, report: Report, speaking: Speaking, toolkit: Toolkit }
 export function Learner(p: PageProps) {
-  if (p.sub && Object.hasOwn(TOOLS, p.sub)) { const Tool = TOOLS[p.sub as keyof typeof TOOLS]; return <div className="page learner"><Tool key={p.course.code} {...p} /></div> }
+  if (p.sub && Object.hasOwn(TOOLS, p.sub)) { const Tool = TOOLS[p.sub as keyof typeof TOOLS]; return <div className="page learner"><TopBar title="Learner" /><Tool key={p.course.code} {...p} /></div> }
   const part = PARTS.some(([id]) => id === p.sub) ? p.sub! : ''
   return (
     <div className="page learner">

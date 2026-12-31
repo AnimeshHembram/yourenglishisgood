@@ -21,7 +21,7 @@ export function Speaking(p: PageProps) {
   const [job, setJob] = useState<Job>()
   const pick = (j?: Job) => { stop(); setJob(j); window.scrollTo(0, 0) }
   useEffect(() => stop, [])
-  return <section className="tool" aria-label="Speaking studio">{job ? <button className="link back-to" onClick={() => pick()}>‹ Speaking studio</button> : <BackTo to="learn" name="Lessons" />}<h1>{!job ? 'Speaking studio' : job.kind === 'topic' ? 'Talk about it' : job.kind === 'role' ? job.unit.dialogue!.title : 'Repeat after the voice'}</h1>
+  return <section className="tool" aria-label="Speaking studio">{job ? <button className="link back-to" onClick={() => pick()}>‹ Speaking studio</button> : <BackTo to="learn" name="Lessons" />}<h2 className="tool-name">{!job ? 'Speaking studio' : job.kind === 'topic' ? 'Talk about it' : job.kind === 'role' ? job.unit.dialogue!.title : 'Repeat after the voice'}</h2>
     <PlusOnly need="plus.speaking" about="Timed topics with follow-up questions, whole conversations where you speak your part, and a look at how long you spoke and where you stopped.">
       {!job ? <Choose {...p} onPick={pick} /> : job.kind === 'topic' ? <TopicTalk key={job.topic.id} topic={job.topic} course={p.course} onDone={() => pick()} /> : job.kind === 'role' ? <Role unit={job.unit} course={p.course} onDone={() => pick()} /> : <Echo lines={job.lines} course={p.course} onDone={() => pick()} />}
     </PlusOnly></section>

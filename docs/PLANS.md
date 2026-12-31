@@ -7,7 +7,7 @@ Two files, kept apart on purpose:
 | `app/content/plan-table.ts` | The Free and Plus table people read on the Plus page. It locks nothing |
 | `app/plans.ts` | The real locks. They do nothing while `SELLING` is `false` |
 
-**Plus** is in the menu, and in Settings on phones. While `SELLING` is `false` the page says that Plus is coming soon, and nothing is locked.
+**Plus** is in the menu, on phones too. While `SELLING` is `false` the page says that Plus is coming soon, and nothing is locked.
 
 ## The table
 
