@@ -63,3 +63,5 @@ export const GARDEN: string[] = [
   // moon
   '<path d="M25 5C12 6 7 17 11 26C15 34 26 36 32 30C22 30 16 17 25 5Z" fill="#ffcf4a"/><path d="M28 10L28.9 12.1L31 13L28.9 13.9L28 16L27.1 13.9L25 13L27.1 12.1Z" fill="#7fa7f0" stroke="#7fa7f0" stroke-width="2"/><path d="M33 18L33.9 20.1L36 21L33.9 21.9L33 24L32.1 21.9L30 21L32.1 20.1Z" fill="#7fa7f0" stroke="#7fa7f0" stroke-width="2"/>',
 ]
+/** How each drawing moves while it is the large one of today, in the same order. The styles are in styles/motion.css. */
+export const MOVES = 'sway sway swing sway sway swing swing sway sway buzz swing float creep float swing sway sway creep swing sway swing hop swing rain sway float flap sway sway swing shine'.split(' ')

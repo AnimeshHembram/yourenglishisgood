@@ -10,7 +10,7 @@ import { CourseSheet } from '../components/TopBar'
 import type { Go, PageProps } from '../app-types'
 import { COURSES } from '../content'
 import { PROMPTS } from '../content/prompts'
-import { GARDEN } from '../content/garden'
+import { GARDEN, MOVES } from '../content/garden'
 import { wallOf } from '../content/walls'
 import { sfx } from '../core/effects'
 import { degrees, skyOf, useWeather, type SkyKind } from '../core/weather'
@@ -70,7 +70,7 @@ function Cover({ course, pick }: { course: Course; pick: () => void }) {
   )
 }
 
-const Doodle = ({ n }: { n: number }) => <svg viewBox="0 0 40 40" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: GARDEN[n % GARDEN.length] }} />
+const Doodle = ({ n, moves }: { n: number; moves?: boolean }) => <svg className={moves ? `move-${MOVES[n % MOVES.length]}` : undefined} viewBox="0 0 40 40" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: GARDEN[n % GARDEN.length] }} />
 /** A garden for the month: every day of practice grows its own drawing. */
 function Calendar({ now }: { now: Date }) {
   const { days } = useStore()
@@ -84,7 +84,7 @@ function Calendar({ now }: { now: Date }) {
       <div className={done ? 'today grown' : 'today'}>
         <h2>{now.toLocaleDateString('en', { month: 'long' })}</h2>
         <p>{grown} {grown === 1 ? 'day' : 'days'}</p>
-        <Doodle n={doodle(today)} />
+        <Doodle n={doodle(today)} moves={done} />
         <p>{done ? 'Day complete' : 'Practise to grow'}</p>
       </div>
       <ol style={{ '--skip': ((new Date(y, m, 1).getDay() + 6) % 7) + 1 } as CSSProperties}>

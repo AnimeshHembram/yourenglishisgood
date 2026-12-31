@@ -6,6 +6,7 @@ import { report, testReport } from '../app/core/report'
 import { choose, dueWeek, known, memory, smartSteps, type Choice } from '../app/core/revision'
 import { measure, talkAdvice } from '../app/core/talk'
 import { attemptOf } from '../app/screens/Test'
+import { GARDEN, MOVES } from '../app/content/garden'
 import { notices } from '../app/core/notices'
 import { roadmap, GOALS } from '../app/core/roadmap'
 import { catchUp, weekReport, type State } from '../app/core/store'
@@ -619,5 +620,13 @@ describe('notifications', () => {
     const list = notices({ ...base(), courses: { pro: l } }, pro, { now })
     expect(list.map((n) => n.title)).toEqual(['6 words and sentences to review', '6 mistakes to fix'])
     for (const n of list) expect(['home', 'learn', 'games']).toContain(n.to)
+  })
+})
+
+describe('calendar drawings', () => {
+  it('has a movement for each drawing, and a style for each movement', () => {
+    const css = readFileSync('app/styles/motion.css', 'utf8')
+    expect(MOVES.length).toBe(GARDEN.length)
+    for (const m of new Set(MOVES)) expect(css, m).toContain(`.move-${m} `)
   })
 })
