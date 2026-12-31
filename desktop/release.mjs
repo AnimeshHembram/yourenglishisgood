@@ -12,6 +12,8 @@ if (git('status', '--porcelain')) stop('Some changes are not committed yet. Run 
 if (git('branch', '--show-current') !== 'main') stop('Switch to the main branch first: git switch main')
 git('fetch', '--tags', 'origin', 'main')
 if (git('rev-list', '--count', 'HEAD..origin/main') !== '0') stop('GitHub has changes you do not have yet. Run: git pull --rebase')
+// Tested before anything leaves this computer, because what is pushed is public at once. This also looks for keys and passwords.
+try { execFileSync('npm test', { stdio: 'inherit', shell: true }) } catch { stop('A test failed, so nothing was sent. The reason is above.') }
 // The version in package.json goes out as it is when it was never released before.
 const now = JSON.parse(readFileSync('package.json', 'utf8')).version
 if (git('tag', '--list', `v${now}`)) execFileSync(`npm version ${kind} -m "Version %s"`, { stdio: 'inherit', shell: true })

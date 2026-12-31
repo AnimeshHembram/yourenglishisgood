@@ -7,3 +7,10 @@ Claude outputs/
 # Private keys never belong in the project
 *.pem
 keys-sold.csv
+your-english-is-good-keys
+*.key
+*.pfx
+*.p12
+*.jks
+*.keystore
+.env*

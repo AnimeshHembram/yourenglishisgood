@@ -19,7 +19,8 @@ import { letterWord, LETTER_UNITS } from '../app/content/letters'
 import { checkPassage, dictationParts } from '../app/core/check'
 import { cityOf, degrees, namesFor, readWeather, skyOf } from '../app/core/weather'
 import { BY_TIME, CASUAL, greetingFor, partOf } from '../app/content/greetings'
-import { readdirSync, readFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { allItems, CODES, COURSES, HINDI } from '../app/content'
 import { MOCKS } from '../app/content/mocks'
@@ -566,5 +567,23 @@ describe('Plus tools', () => {
       expect(full.some((p) => p.gap)).toBe(false)
       expect(full.map((p) => p.text).join('')).not.toMatch(/\.\.|[{}[\]]/)
     }
+  })
+})
+
+describe('secrets', () => {
+  // Everything in this project is public. `npm run release` runs this first, so a secret stops the release.
+  const SECRET = /AIza[\w-]{30}|\bsk-[\w-]{20}|\b[srp]k_live_\w+|rzp_(?:live|test)_\w+|\bgh[pousr]_\w{30}|github_pat_\w+|AKIA[0-9A-Z]{16}|xox[bp]-\w+|-----BEGIN [A-Z ]*PRIVATE KEY|PLUS\.[\w-]{30,}\.[\w-]{60,}|(?:api[_-]?key|secret|passw(?:or)?d|token)\w*["']?\s*[:=]\s*["'][^"'\s]{8,}/i
+  it('knows a secret when it sees one', () => {
+    for (const x of ['AI' + 'za' + 'x'.repeat(35), 'rzp_' + 'live_abc123', '-----BEGIN ' + 'PRIVATE KEY-----', 'api' + "Key: 'abcdef1234'"]) expect(SECRET.test(x), x).toBe(true)
+    expect(SECRET.test(makeKey(newPair().privateKey, { id: 'a1', name: 'Asha', until: '2027-01-31' }))).toBe(true)
+    expect(SECRET.test("const name = 'your-english-is-good'")).toBe(false)
+  })
+  it('never lets a secret into the project', () => {
+    // What is there now and what the next `git add .` would take.
+    const files = execFileSync('git', ['ls-files', '-co', '--exclude-standard', '-z'], { encoding: 'utf8', maxBuffer: 1e8 }).split('\0').filter((f) => f && existsSync(f))
+    expect(files.length).toBeGreaterThan(50)
+    expect(files.filter((f) => /\.(pem|key|pfx|p12|jks|keystore)$|(^|\/)\.env|keys-sold/.test(f))).toEqual([])
+    // Only the file is named, so the secret does not end up in a log.
+    expect(files.filter((f) => !/\.(png|webp|woff2|ico)$/.test(f) && SECRET.test(readFileSync(f, 'utf8')))).toEqual([])
   })
 })
