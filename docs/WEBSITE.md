@@ -13,13 +13,14 @@ npm run release
 This updates the Windows app and the phone app together. To update only the website and phones:
 
 ```
+npm test
 npm run build
 git add .
 git commit -m "What you changed"
 git push
 ```
 
-GitHub Pages shows it after a minute or two. **Always build first:** the site is the `index.html` and `sw.js` you push, not the files in `app/`.
+GitHub Pages shows it after a minute or two. `npm test` also makes sure no key or password goes online; only `npm run release` runs it for you. **Always build first:** the site is the `index.html` and `sw.js` you push, not the files in `app/`.
 
 ## How phones install it
 
